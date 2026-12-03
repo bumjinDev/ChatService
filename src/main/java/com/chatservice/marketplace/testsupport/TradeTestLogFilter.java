@@ -48,6 +48,8 @@ public class TradeTestLogFilter extends OncePerRequestFilter {
         long startedNanos = System.nanoTime();
         TradeTestLog.begin(request.getHeader(TradeTestLog.TEST_NAME_HEADER),
                 request.getHeader(TradeTestLog.RUN_ID_HEADER), request.getHeader(TradeTestLog.REQUEST_ID_HEADER));
+        // 서버 자원 사용량 로그가 테스트 요청이 들어오는 동안에만 기록하도록, 이 요청을 가장 최근에 수신한 테스트 요청으로 보관한다
+        TradeTestLog.rememberLastTestRequest();
         TradeTestLog.event(logger, FEATURE, FILE, METHOD, "요청수신",
                 "HTTP메소드", request.getMethod(), "경로", request.getRequestURI(),
                 "스레드", Thread.currentThread().getName());
