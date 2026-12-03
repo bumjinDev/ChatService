@@ -18,7 +18,12 @@ import com.chatservice.marketplace.common.error.BusinessException;
  * 거래 정합성 테스트의 공통 로그.
  *
  * 한 사건을 한 줄로 남긴다. 형식은 다음과 같다.
- * {@code 시각 - 테스트명 - 기능명 - 파일명 - 메소드명 | 실행ID=... 요청ID=... 단계=... | 테스트별 확인 항목...}
+ * {@code 시각 - 테스트명 - 기능명 - 파일명 - 메소드명 | 실행ID=... 요청ID=... 단계=... | 테스트별 확인 항목... nanoTime=...}
+ *
+ * 맨 앞의 시각은 날짜와 시각을 나타내는 벽시계 값이다(한국 표준시, 마이크로초까지).
+ * 마지막 항목 {@code nanoTime}은 그 줄을 조립하기 시작한 순간의 모노토닉 클럭 값({@link System#nanoTime()})이다.
+ * 이 서버 프로세스의 모든 스레드가 같은 클럭을 조회하므로, 서로 다른 스레드가 기록한 두 줄의 {@code nanoTime} 차이가 두 사건 사이의 경과 시간(나노초)이다.
+ * 값 하나만으로는 날짜나 시각을 알 수 없고, 서버를 다시 시작하면 기준 시점이 달라질 수 있으므로 같은 서버 프로세스가 기록한 줄끼리만 비교한다.
  *
  * 테스트명, 실행 ID, 요청 ID 는 {@link TradeTestLogFilter}가 요청 헤더에서 읽어 요청을 처리하는 스레드에 묶어 두고(MDC),
  * 요청이 끝나면 지운다. 이 값이 없는 요청(테스트 헤더가 없는 요청, 테스트 설정이 꺼진 서버의 요청, 스케줄러 호출)에서는
@@ -47,6 +52,20 @@ public final class TradeTestLog {
     private static final int MAX_HEADER_LENGTH = 64;
     private static final String NONE = "-";
 
+    /**
+     * 가장 최근에 수신한 테스트 요청의 정보. {@link ServerResourceUsageLog}가 요청에 속하지 않는 로그에 테스트명과 실행 ID 를 기록하고,
+     * 테스트 요청이 들어오는 동안에만 기록하는 데 사용한다.
+     *
+     * @param testName      그 요청의 테스트명
+     * @param runId         그 요청의 실행 ID
+     * @param receivedNanos 그 요청을 수신한 순간의 모노토닉 클럭 값({@link System#nanoTime()})
+     */
+    record LastTestRequest(String testName, String runId, long receivedNanos) {
+    }
+
+    // 여러 요청 처리 스레드가 값을 바꾸고 서버 자원 사용량 로그 스레드가 조회하므로 volatile 로 둔다. 테스트 요청을 한 번도 수신하지 않았으면 null 이다
+    private static volatile LastTestRequest lastTestRequest;
+
     private TradeTestLog() {
     }
 
@@ -66,6 +85,19 @@ public final class TradeTestLog {
         MDC.put(MDC_TEST_NAME, clean(decode(encodedTestName)));
         MDC.put(MDC_RUN_ID, clean(runId));
         MDC.put(MDC_REQUEST_ID, clean(requestId));
+    }
+
+    /**
+     * 지금 스레드가 처리하는 테스트 요청을 가장 최근에 수신한 테스트 요청으로 보관한다.
+     * {@link TradeTestLogFilter}가 {@link #begin}을 호출한 직후에 호출한다.
+     */
+    static void rememberLastTestRequest() {
+        lastTestRequest = new LastTestRequest(MDC.get(MDC_TEST_NAME), MDC.get(MDC_RUN_ID), System.nanoTime());
+    }
+
+    /** 가장 최근에 수신한 테스트 요청의 정보. 테스트 요청을 한 번도 수신하지 않았으면 {@code null}. */
+    static LastTestRequest lastTestRequest() {
+        return lastTestRequest;
     }
 
     /** 지금 스레드에 묶은 값을 모두 지운다. 다음 요청이 같은 스레드를 다시 쓸 때 값이 섞이지 않게 한다. */
@@ -144,6 +176,24 @@ public final class TradeTestLog {
     }
 
     /**
+     * 요청 하나에 속하지 않는 사건을 공통 형식으로 기록한다. 요청 처리 스레드가 아닌 스레드가 호출하므로 테스트명과 실행 ID 를 인자로 받고,
+     * 요청 ID 는 {@code -}로 기록한다.
+     *
+     * @param logger   호출한 클래스의 로거
+     * @param testName 테스트명
+     * @param runId    실행 ID
+     * @param feature  기능명
+     * @param file     로그를 기록하는 파일명
+     * @param method   로그를 기록하는 메소드명
+     * @param stage    단계
+     * @param items    확인 항목. 이름과 값을 번갈아 넣는다
+     */
+    static void eventOutsideRequest(Logger logger, String testName, String runId,
+                                    String feature, String file, String method, String stage, Object... items) {
+        logger.info(line(testName, runId, NONE, feature, file, method, stage, items));
+    }
+
+    /**
      * 지금 진행 중인 트랜잭션이 실제로 끝난 뒤에 결과를 남기도록 등록한다.
      *
      * - DB 커밋이 끝난 직후: 단계 {@code 커밋완료}
@@ -180,19 +230,28 @@ public final class TradeTestLog {
     }
 
     private static String line(String feature, String file, String method, String stage, Object... items) {
+        return line(MDC.get(MDC_TEST_NAME), MDC.get(MDC_RUN_ID), MDC.get(MDC_REQUEST_ID), feature, file, method, stage, items);
+    }
+
+    private static String line(String testName, String runId, String requestId,
+                               String feature, String file, String method, String stage, Object... items) {
+        // 줄을 조립하기 전에 모노토닉 클럭 값을 먼저 조회한다. 문자열 조립과 로그 출력에 걸리는 시간이 이 값에 들어가지 않게 한다
+        long nanoTime = System.nanoTime();
         StringBuilder sb = new StringBuilder(256);
         sb.append(OffsetDateTime.now(LOG_ZONE).format(LOG_TIME))
-                .append(" - ").append(MDC.get(MDC_TEST_NAME))
+                .append(" - ").append(testName)
                 .append(" - ").append(feature)
                 .append(" - ").append(file)
                 .append(" - ").append(method)
-                .append(" | 실행ID=").append(MDC.get(MDC_RUN_ID))
-                .append(" 요청ID=").append(MDC.get(MDC_REQUEST_ID))
+                .append(" | 실행ID=").append(runId)
+                .append(" 요청ID=").append(requestId)
                 .append(" 단계=").append(stage)
                 .append(" |");
         for (int i = 0; i + 1 < items.length; i += 2) {
             sb.append(' ').append(items[i]).append('=').append(items[i + 1]);
         }
+        // 마지막 항목. 로그 종류와 관계없이 모든 줄에 붙는다
+        sb.append(" nanoTime=").append(nanoTime);
         return sb.toString();
     }
 
