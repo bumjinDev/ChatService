@@ -1,0 +1,1 @@
+select to_char(systimestamp at time zone '+09:00','YYYY-MM-DD"T"HH24:MI:SS.FF3TZH:TZM'), name, value from v$sysstat where name in ('user commits', 'user rollbacks', 'execute count', 'session logical reads', 'physical reads', 'physical writes', 'redo size');

@@ -1,0 +1,1709 @@
+SAMPLE_TIME,EVENT,WAIT_CLASS,TOTAL_WAITS,TIME_WAITED_MICRO
+"2026-12-04T21:16:15.629+09:00","Parameter File I/O","User I/O",96,59874
+"2026-12-04T21:16:15.629+09:00","Disk file operations I/O","User I/O",51744,3540146
+"2026-12-04T21:16:15.629+09:00","Disk file Mirror/Media Repair Write","User I/O",1,1425
+"2026-12-04T21:16:15.629+09:00","direct path sync","User I/O",1436,2774371
+"2026-12-04T21:16:15.629+09:00","Data file init write","User I/O",742,228488
+"2026-12-04T21:16:15.629+09:00","Log archive I/O","System I/O",1,4
+"2026-12-04T21:16:15.629+09:00","OFS operation completion","Administrative",1,177
+"2026-12-04T21:16:15.629+09:00","control file sequential read","System I/O",16837947,161457120
+"2026-12-04T21:16:15.629+09:00","control file parallel write","System I/O",2321437,21876585015
+"2026-12-04T21:16:15.629+09:00","latch: cache buffers chains","Concurrency",2152,177026
+"2026-12-04T21:16:15.629+09:00","local write wait","User I/O",4222,15393574
+"2026-12-04T21:16:15.629+09:00","checkpoint completed","Configuration",1,45723
+"2026-12-04T21:16:15.629+09:00","buffer busy waits","Concurrency",35623,4847345
+"2026-12-04T21:16:15.629+09:00","read by other session","User I/O",530,1367984
+"2026-12-04T21:16:15.629+09:00","recovery read","System I/O",6,9433
+"2026-12-04T21:16:15.629+09:00","enq: RO - fast object reuse","Application",12294,43319145
+"2026-12-04T21:16:15.629+09:00","enq: KO - fast object checkpoint","Application",343,64456257
+"2026-12-04T21:16:15.629+09:00","log file sequential read","System I/O",4672,47399
+"2026-12-04T21:16:15.629+09:00","log file single write","System I/O",4664,4288200
+"2026-12-04T21:16:15.629+09:00","log file parallel write","System I/O",1364504,2258947148
+"2026-12-04T21:16:15.629+09:00","latch: redo writing","Configuration",1,96
+"2026-12-04T21:16:15.629+09:00","latch: redo copy","Configuration",127,17104
+"2026-12-04T21:16:15.629+09:00","log file switch (checkpoint incomplete)","Configuration",2464,1866907503
+"2026-12-04T21:16:15.629+09:00","log file switch completion","Configuration",3962,143264976
+"2026-12-04T21:16:15.629+09:00","log file sync","Commit",370622,812815006
+"2026-12-04T21:16:15.629+09:00","db file sequential read","User I/O",6469788,52865081
+"2026-12-04T21:16:15.629+09:00","db file scattered read","User I/O",774658,13540038
+"2026-12-04T21:16:15.629+09:00","db file single write","User I/O",18707,20983300
+"2026-12-04T21:16:15.629+09:00","db file async I/O submit","System I/O",323709,2688600175
+"2026-12-04T21:16:15.629+09:00","db file parallel read","User I/O",7415,677319
+"2026-12-04T21:16:15.629+09:00","direct path read","User I/O",9805735,533527660
+"2026-12-04T21:16:15.629+09:00","direct path read temp","User I/O",20914470,668667591
+"2026-12-04T21:16:15.629+09:00","direct path write","User I/O",16148,22566704
+"2026-12-04T21:16:15.629+09:00","direct path write temp","User I/O",20481657,14414020678
+"2026-12-04T21:16:15.629+09:00","undo segment extension","Configuration",1418,20780940
+"2026-12-04T21:16:15.629+09:00","enq: TX - row lock contention","Application",200,23693790
+"2026-12-04T21:16:15.629+09:00","enq: TX - index contention","Concurrency",498,259081
+"2026-12-04T21:16:15.629+09:00","latch: In memory undo latch","Concurrency",74,27801
+"2026-12-04T21:16:15.629+09:00","enq: HW - contention","Configuration",40,43394
+"2026-12-04T21:16:15.629+09:00","sort segment request","Configuration",1,1000106
+"2026-12-04T21:16:15.629+09:00","enq: SQ - contention","Configuration",8636,11234025
+"2026-12-04T21:16:15.629+09:00","index (re)build lock or pin object","Administrative",996,9202
+"2026-12-04T21:16:15.629+09:00","row cache mutex","Concurrency",3162,469577
+"2026-12-04T21:16:15.629+09:00","row cache lock","Concurrency",118,20732
+"2026-12-04T21:16:15.629+09:00","row cache read","Concurrency",1,10
+"2026-12-04T21:16:15.629+09:00","cursor: mutex X","Concurrency",25,10904
+"2026-12-04T21:16:15.629+09:00","cursor: mutex S","Concurrency",5,5429
+"2026-12-04T21:16:15.629+09:00","cursor: pin X","Concurrency",2,8
+"2026-12-04T21:16:15.629+09:00","cursor: pin S","Concurrency",113,124175
+"2026-12-04T21:16:15.629+09:00","cursor: pin S wait on X","Concurrency",220,1895534034
+"2026-12-04T21:16:15.629+09:00","latch: shared pool","Concurrency",24087,10621198
+"2026-12-04T21:16:15.629+09:00","library cache lock","Concurrency",82,1225588
+"2026-12-04T21:16:15.629+09:00","library cache load lock","Concurrency",266,1438942
+"2026-12-04T21:16:15.629+09:00","library cache: mutex X","Concurrency",6951,2396482
+"2026-12-04T21:16:15.629+09:00","library cache: bucket mutex X","Concurrency",91,113860
+"2026-12-04T21:16:15.629+09:00","resmgr:cpu quantum","Scheduler",271289,2687383211
+"2026-12-04T21:16:15.629+09:00","resmgr:internal state change","Concurrency",65,6522668
+"2026-12-04T21:16:15.629+09:00","utl_file I/O","User I/O",315,4474
+"2026-12-04T21:16:15.629+09:00","SQL*Net message to client","Network",21116532,52647555
+"2026-12-04T21:16:15.629+09:00","SQL*Net more data to client","Network",2413695,95788435
+"2026-12-04T21:16:15.629+09:00","SQL*Net more data from client","Network",38003,582692
+"2026-12-04T21:16:15.629+09:00","SQL*Net break/reset to client","Application",4544,279016450
+"2026-12-04T21:16:15.629+09:00","latch free","Other",5199274,2909223326
+"2026-12-04T21:16:15.629+09:00","wait list latch free","Other",167,188525
+"2026-12-04T21:16:15.629+09:00","latch: call allocation","Other",7,338
+"2026-12-04T21:16:15.629+09:00","latch: session allocation","Other",4,3414
+"2026-12-04T21:16:15.629+09:00","enq: CI - contention","Other",1,96
+"2026-12-04T21:16:15.629+09:00","enq: PR - contention","Other",20,519656
+"2026-12-04T21:16:15.629+09:00","oradebug request completion","Other",14836,76999071
+"2026-12-04T21:16:15.629+09:00","PGA memory operation","Other",7826615,362969095
+"2026-12-04T21:16:15.629+09:00","latch: messages","Other",67,3227
+"2026-12-04T21:16:15.629+09:00","rdbms ipc reply","Other",1353,263419
+"2026-12-04T21:16:15.629+09:00","latch: enqueue hash chains","Other",117,49481
+"2026-12-04T21:16:15.629+09:00","asynch descriptor resize","Other",39875,361804
+"2026-12-04T21:16:15.629+09:00","resmgr:plan change","Other",3,673015
+"2026-12-04T21:16:15.629+09:00","reliable message","Other",33901,4202478
+"2026-12-04T21:16:15.629+09:00","KSV master wait","Other",413001,18165143
+"2026-12-04T21:16:15.629+09:00","enq: PV - syncstart","Other",8,302556
+"2026-12-04T21:16:15.629+09:00","latch: active service list","Other",103,3312
+"2026-12-04T21:16:15.629+09:00","oracle thread bootstrap","Other",35278,618997880
+"2026-12-04T21:16:15.629+09:00","os thread creation","Other",35282,88733015
+"2026-12-04T21:16:15.629+09:00","cleanup of aborted process","Other",11,139560
+"2026-12-04T21:16:15.629+09:00","process diagnostic dump","Other",20,18700
+"2026-12-04T21:16:15.629+09:00","DLM cross inst call completion","Other",5641,887174
+"2026-12-04T21:16:15.629+09:00","enq: CF - contention","Other",1393,18236760
+"2026-12-04T21:16:15.629+09:00","latch: cache buffers lru chain","Other",299,59619
+"2026-12-04T21:16:15.629+09:00","buffer deadlock","Other",95,3086
+"2026-12-04T21:16:15.629+09:00","enq: CR - block range reuse ckpt","Other",20086,64929653
+"2026-12-04T21:16:15.629+09:00","LGWR wait for redo copy","Other",38497,1043711
+"2026-12-04T21:16:15.629+09:00","latch: redo allocation","Other",709,165604
+"2026-12-04T21:16:15.629+09:00","LGWR any worker group","Other",103177,82619237
+"2026-12-04T21:16:15.629+09:00","LGWR all worker groups","Other",43753,19741385
+"2026-12-04T21:16:15.629+09:00","LGWR worker group ordering","Other",10290,6156183
+"2026-12-04T21:16:15.629+09:00","datafile move cleanup during resize","Other",51,1537
+"2026-12-04T21:16:15.629+09:00","transaction","Other",10,139
+"2026-12-04T21:16:15.629+09:00","latch: undo global data","Other",3,1604
+"2026-12-04T21:16:15.629+09:00","enq: TX - contention","Other",143,1794431
+"2026-12-04T21:16:15.629+09:00","enq: US - contention","Other",1,1028
+"2026-12-04T21:16:15.629+09:00","latch: lob segment hash table latch","Other",1,236
+"2026-12-04T21:16:15.629+09:00","enq: FB - contention","Other",44,27637
+"2026-12-04T21:16:15.629+09:00","instance state change","Other",2,157
+"2026-12-04T21:16:15.629+09:00","Compression analysis","Other",47604,79669
+"2026-12-04T21:16:15.629+09:00","kksfbc child completion","Other",57,2214501
+"2026-12-04T21:16:15.629+09:00","enq: CU - contention","Other",1,712
+"2026-12-04T21:16:15.629+09:00","Failed Logon Delay","Other",206,206065877
+"2026-12-04T21:16:15.629+09:00","BFILE open","Other",2,123
+"2026-12-04T21:16:15.629+09:00","CSS initialization","Other",81,56892
+"2026-12-04T21:16:15.629+09:00","ADR file lock","Other",7130,279225
+"2026-12-04T21:16:15.629+09:00","ADR block file read","Other",19301,6686429
+"2026-12-04T21:16:15.629+09:00","ADR block file write","Other",5462,3087212
+"2026-12-04T21:16:15.629+09:00","optimizer stats update retry","Other",46,9005750
+"2026-12-04T21:16:15.629+09:00","PX Deq: Join ACK","Other",6,12565
+"2026-12-04T21:16:15.629+09:00","PX Deq: Signal ACK EXT","Other",6,8333
+"2026-12-04T21:16:15.629+09:00","PX Deq: Slave Session Stats","Other",12,911
+"2026-12-04T21:16:15.629+09:00","enq: PS - contention","Other",6,2149
+"2026-12-04T21:16:15.629+09:00","AQPC: new master","Other",2,10
+"2026-12-04T21:16:15.629+09:00","AQ Background Master: slave start","Other",4,11642
+"2026-12-04T21:16:15.629+09:00","Data Guard Broker Wait","Other",240,1212
+"2026-12-04T21:16:15.629+09:00","ASM file metadata operation","Other",80,5577
+"2026-12-04T21:16:15.629+09:00","AWR Flush","Other",3821,11632
+"2026-12-04T21:16:15.629+09:00","enq: JG - queue lock","Other",1394,2022374
+"2026-12-04T21:16:15.629+09:00","enq: JG - q mem clnup lck","Other",1,23
+"2026-12-04T21:16:25.548+09:00","Parameter File I/O","User I/O",96,59874
+"2026-12-04T21:16:25.548+09:00","Disk file operations I/O","User I/O",51745,3545499
+"2026-12-04T21:16:25.548+09:00","Disk file Mirror/Media Repair Write","User I/O",1,1425
+"2026-12-04T21:16:25.548+09:00","direct path sync","User I/O",1436,2774371
+"2026-12-04T21:16:25.548+09:00","Data file init write","User I/O",742,228488
+"2026-12-04T21:16:25.548+09:00","Log archive I/O","System I/O",1,4
+"2026-12-04T21:16:25.548+09:00","OFS operation completion","Administrative",1,177
+"2026-12-04T21:16:25.548+09:00","control file sequential read","System I/O",16837975,161457384
+"2026-12-04T21:16:25.548+09:00","control file parallel write","System I/O",2321440,21876597927
+"2026-12-04T21:16:25.548+09:00","latch: cache buffers chains","Concurrency",2152,177026
+"2026-12-04T21:16:25.548+09:00","local write wait","User I/O",4222,15393574
+"2026-12-04T21:16:25.548+09:00","checkpoint completed","Configuration",1,45723
+"2026-12-04T21:16:25.548+09:00","buffer busy waits","Concurrency",35623,4847345
+"2026-12-04T21:16:25.548+09:00","read by other session","User I/O",530,1367984
+"2026-12-04T21:16:25.548+09:00","recovery read","System I/O",6,9433
+"2026-12-04T21:16:25.548+09:00","enq: RO - fast object reuse","Application",12294,43319145
+"2026-12-04T21:16:25.548+09:00","enq: KO - fast object checkpoint","Application",343,64456257
+"2026-12-04T21:16:25.548+09:00","log file sequential read","System I/O",4672,47399
+"2026-12-04T21:16:25.548+09:00","log file single write","System I/O",4664,4288200
+"2026-12-04T21:16:25.548+09:00","log file parallel write","System I/O",1364505,2258951284
+"2026-12-04T21:16:25.548+09:00","latch: redo writing","Configuration",1,96
+"2026-12-04T21:16:25.548+09:00","latch: redo copy","Configuration",127,17104
+"2026-12-04T21:16:25.548+09:00","log file switch (checkpoint incomplete)","Configuration",2464,1866907503
+"2026-12-04T21:16:25.548+09:00","log file switch completion","Configuration",3962,143264976
+"2026-12-04T21:16:25.548+09:00","log file sync","Commit",370622,812815006
+"2026-12-04T21:16:25.548+09:00","db file sequential read","User I/O",6469834,52865370
+"2026-12-04T21:16:25.548+09:00","db file scattered read","User I/O",774658,13540038
+"2026-12-04T21:16:25.548+09:00","db file single write","User I/O",18707,20983300
+"2026-12-04T21:16:25.548+09:00","db file async I/O submit","System I/O",323709,2688600175
+"2026-12-04T21:16:25.548+09:00","db file parallel read","User I/O",7415,677319
+"2026-12-04T21:16:25.548+09:00","direct path read","User I/O",9805735,533527660
+"2026-12-04T21:16:25.548+09:00","direct path read temp","User I/O",20914470,668667591
+"2026-12-04T21:16:25.548+09:00","direct path write","User I/O",16148,22566704
+"2026-12-04T21:16:25.548+09:00","direct path write temp","User I/O",20481657,14414020678
+"2026-12-04T21:16:25.548+09:00","undo segment extension","Configuration",1418,20780940
+"2026-12-04T21:16:25.548+09:00","enq: TX - row lock contention","Application",200,23693790
+"2026-12-04T21:16:25.548+09:00","enq: TX - index contention","Concurrency",498,259081
+"2026-12-04T21:16:25.548+09:00","latch: In memory undo latch","Concurrency",74,27801
+"2026-12-04T21:16:25.548+09:00","enq: HW - contention","Configuration",40,43394
+"2026-12-04T21:16:25.548+09:00","sort segment request","Configuration",1,1000106
+"2026-12-04T21:16:25.548+09:00","enq: SQ - contention","Configuration",8636,11234025
+"2026-12-04T21:16:25.548+09:00","index (re)build lock or pin object","Administrative",996,9202
+"2026-12-04T21:16:25.548+09:00","row cache mutex","Concurrency",3162,469577
+"2026-12-04T21:16:25.548+09:00","row cache lock","Concurrency",118,20732
+"2026-12-04T21:16:25.548+09:00","row cache read","Concurrency",1,10
+"2026-12-04T21:16:25.548+09:00","cursor: mutex X","Concurrency",25,10904
+"2026-12-04T21:16:25.548+09:00","cursor: mutex S","Concurrency",5,5429
+"2026-12-04T21:16:25.548+09:00","cursor: pin X","Concurrency",2,8
+"2026-12-04T21:16:25.548+09:00","cursor: pin S","Concurrency",113,124175
+"2026-12-04T21:16:25.548+09:00","cursor: pin S wait on X","Concurrency",220,1895534034
+"2026-12-04T21:16:25.548+09:00","latch: shared pool","Concurrency",24087,10621198
+"2026-12-04T21:16:25.548+09:00","library cache lock","Concurrency",82,1225588
+"2026-12-04T21:16:25.548+09:00","library cache load lock","Concurrency",266,1438942
+"2026-12-04T21:16:25.548+09:00","library cache: mutex X","Concurrency",6951,2396482
+"2026-12-04T21:16:25.548+09:00","library cache: bucket mutex X","Concurrency",91,113860
+"2026-12-04T21:16:25.548+09:00","resmgr:cpu quantum","Scheduler",271292,2687383823
+"2026-12-04T21:16:25.548+09:00","resmgr:internal state change","Concurrency",65,6522668
+"2026-12-04T21:16:25.548+09:00","utl_file I/O","User I/O",315,4474
+"2026-12-04T21:16:25.548+09:00","SQL*Net message to client","Network",21116590,52647683
+"2026-12-04T21:16:25.548+09:00","SQL*Net more data to client","Network",2413695,95788435
+"2026-12-04T21:16:25.548+09:00","SQL*Net more data from client","Network",38003,582692
+"2026-12-04T21:16:25.548+09:00","SQL*Net break/reset to client","Application",4544,279016450
+"2026-12-04T21:16:25.548+09:00","latch free","Other",5199290,2909234382
+"2026-12-04T21:16:25.548+09:00","wait list latch free","Other",167,188525
+"2026-12-04T21:16:25.548+09:00","latch: call allocation","Other",7,338
+"2026-12-04T21:16:25.548+09:00","latch: session allocation","Other",4,3414
+"2026-12-04T21:16:25.548+09:00","enq: CI - contention","Other",1,96
+"2026-12-04T21:16:25.548+09:00","enq: PR - contention","Other",20,519656
+"2026-12-04T21:16:25.548+09:00","oradebug request completion","Other",14836,76999071
+"2026-12-04T21:16:25.548+09:00","PGA memory operation","Other",7826625,362969315
+"2026-12-04T21:16:25.548+09:00","latch: messages","Other",67,3227
+"2026-12-04T21:16:25.548+09:00","rdbms ipc reply","Other",1353,263419
+"2026-12-04T21:16:25.548+09:00","latch: enqueue hash chains","Other",117,49481
+"2026-12-04T21:16:25.548+09:00","asynch descriptor resize","Other",39875,361804
+"2026-12-04T21:16:25.548+09:00","resmgr:plan change","Other",3,673015
+"2026-12-04T21:16:25.548+09:00","reliable message","Other",33901,4202478
+"2026-12-04T21:16:25.548+09:00","KSV master wait","Other",413001,18165143
+"2026-12-04T21:16:25.548+09:00","enq: PV - syncstart","Other",8,302556
+"2026-12-04T21:16:25.548+09:00","latch: active service list","Other",103,3312
+"2026-12-04T21:16:25.548+09:00","oracle thread bootstrap","Other",35278,618997880
+"2026-12-04T21:16:25.548+09:00","os thread creation","Other",35282,88733015
+"2026-12-04T21:16:25.548+09:00","cleanup of aborted process","Other",11,139560
+"2026-12-04T21:16:25.548+09:00","process diagnostic dump","Other",20,18700
+"2026-12-04T21:16:25.548+09:00","DLM cross inst call completion","Other",5641,887174
+"2026-12-04T21:16:25.548+09:00","enq: CF - contention","Other",1393,18236760
+"2026-12-04T21:16:25.548+09:00","latch: cache buffers lru chain","Other",299,59619
+"2026-12-04T21:16:25.548+09:00","buffer deadlock","Other",95,3086
+"2026-12-04T21:16:25.548+09:00","enq: CR - block range reuse ckpt","Other",20086,64929653
+"2026-12-04T21:16:25.548+09:00","LGWR wait for redo copy","Other",38497,1043711
+"2026-12-04T21:16:25.548+09:00","latch: redo allocation","Other",709,165604
+"2026-12-04T21:16:25.548+09:00","LGWR any worker group","Other",103177,82619237
+"2026-12-04T21:16:25.548+09:00","LGWR all worker groups","Other",43753,19741385
+"2026-12-04T21:16:25.548+09:00","LGWR worker group ordering","Other",10290,6156183
+"2026-12-04T21:16:25.548+09:00","datafile move cleanup during resize","Other",51,1537
+"2026-12-04T21:16:25.548+09:00","transaction","Other",10,139
+"2026-12-04T21:16:25.548+09:00","latch: undo global data","Other",3,1604
+"2026-12-04T21:16:25.548+09:00","enq: TX - contention","Other",143,1794431
+"2026-12-04T21:16:25.548+09:00","enq: US - contention","Other",1,1028
+"2026-12-04T21:16:25.548+09:00","latch: lob segment hash table latch","Other",1,236
+"2026-12-04T21:16:25.548+09:00","enq: FB - contention","Other",44,27637
+"2026-12-04T21:16:25.548+09:00","instance state change","Other",2,157
+"2026-12-04T21:16:25.548+09:00","Compression analysis","Other",47604,79669
+"2026-12-04T21:16:25.548+09:00","kksfbc child completion","Other",57,2214501
+"2026-12-04T21:16:25.548+09:00","enq: CU - contention","Other",1,712
+"2026-12-04T21:16:25.548+09:00","Failed Logon Delay","Other",206,206065877
+"2026-12-04T21:16:25.548+09:00","BFILE open","Other",2,123
+"2026-12-04T21:16:25.548+09:00","CSS initialization","Other",81,56892
+"2026-12-04T21:16:25.548+09:00","ADR file lock","Other",7130,279225
+"2026-12-04T21:16:25.548+09:00","ADR block file read","Other",19301,6686429
+"2026-12-04T21:16:25.548+09:00","ADR block file write","Other",5462,3087212
+"2026-12-04T21:16:25.548+09:00","optimizer stats update retry","Other",46,9005750
+"2026-12-04T21:16:25.548+09:00","PX Deq: Join ACK","Other",6,12565
+"2026-12-04T21:16:25.548+09:00","PX Deq: Signal ACK EXT","Other",6,8333
+"2026-12-04T21:16:25.548+09:00","PX Deq: Slave Session Stats","Other",12,911
+"2026-12-04T21:16:25.548+09:00","enq: PS - contention","Other",6,2149
+"2026-12-04T21:16:25.548+09:00","AQPC: new master","Other",2,10
+"2026-12-04T21:16:25.548+09:00","AQ Background Master: slave start","Other",4,11642
+"2026-12-04T21:16:25.548+09:00","Data Guard Broker Wait","Other",240,1212
+"2026-12-04T21:16:25.548+09:00","ASM file metadata operation","Other",80,5577
+"2026-12-04T21:16:25.548+09:00","AWR Flush","Other",3821,11632
+"2026-12-04T21:16:25.548+09:00","enq: JG - queue lock","Other",1394,2022374
+"2026-12-04T21:16:25.548+09:00","enq: JG - q mem clnup lck","Other",1,23
+"2026-12-04T21:16:35.571+09:00","Parameter File I/O","User I/O",96,59874
+"2026-12-04T21:16:35.571+09:00","Disk file operations I/O","User I/O",51745,3545499
+"2026-12-04T21:16:35.571+09:00","Disk file Mirror/Media Repair Write","User I/O",1,1425
+"2026-12-04T21:16:35.571+09:00","direct path sync","User I/O",1436,2774371
+"2026-12-04T21:16:35.571+09:00","Data file init write","User I/O",742,228488
+"2026-12-04T21:16:35.571+09:00","Log archive I/O","System I/O",1,4
+"2026-12-04T21:16:35.571+09:00","OFS operation completion","Administrative",1,177
+"2026-12-04T21:16:35.571+09:00","control file sequential read","System I/O",16838011,161457734
+"2026-12-04T21:16:35.571+09:00","control file parallel write","System I/O",2321444,21876619683
+"2026-12-04T21:16:35.571+09:00","latch: cache buffers chains","Concurrency",2152,177026
+"2026-12-04T21:16:35.571+09:00","local write wait","User I/O",4222,15393574
+"2026-12-04T21:16:35.571+09:00","checkpoint completed","Configuration",1,45723
+"2026-12-04T21:16:35.571+09:00","buffer busy waits","Concurrency",35623,4847345
+"2026-12-04T21:16:35.571+09:00","read by other session","User I/O",530,1367984
+"2026-12-04T21:16:35.571+09:00","recovery read","System I/O",6,9433
+"2026-12-04T21:16:35.571+09:00","enq: RO - fast object reuse","Application",12294,43319145
+"2026-12-04T21:16:35.571+09:00","enq: KO - fast object checkpoint","Application",343,64456257
+"2026-12-04T21:16:35.571+09:00","log file sequential read","System I/O",4672,47399
+"2026-12-04T21:16:35.571+09:00","log file single write","System I/O",4664,4288200
+"2026-12-04T21:16:35.571+09:00","log file parallel write","System I/O",1364505,2258951284
+"2026-12-04T21:16:35.571+09:00","latch: redo writing","Configuration",1,96
+"2026-12-04T21:16:35.571+09:00","latch: redo copy","Configuration",127,17104
+"2026-12-04T21:16:35.571+09:00","log file switch (checkpoint incomplete)","Configuration",2464,1866907503
+"2026-12-04T21:16:35.571+09:00","log file switch completion","Configuration",3962,143264976
+"2026-12-04T21:16:35.571+09:00","log file sync","Commit",370622,812815006
+"2026-12-04T21:16:35.571+09:00","db file sequential read","User I/O",6469834,52865370
+"2026-12-04T21:16:35.571+09:00","db file scattered read","User I/O",774658,13540038
+"2026-12-04T21:16:35.571+09:00","db file single write","User I/O",18707,20983300
+"2026-12-04T21:16:35.571+09:00","db file async I/O submit","System I/O",323709,2688600175
+"2026-12-04T21:16:35.571+09:00","db file parallel read","User I/O",7415,677319
+"2026-12-04T21:16:35.571+09:00","direct path read","User I/O",9805735,533527660
+"2026-12-04T21:16:35.571+09:00","direct path read temp","User I/O",20914470,668667591
+"2026-12-04T21:16:35.571+09:00","direct path write","User I/O",16148,22566704
+"2026-12-04T21:16:35.571+09:00","direct path write temp","User I/O",20481657,14414020678
+"2026-12-04T21:16:35.571+09:00","undo segment extension","Configuration",1418,20780940
+"2026-12-04T21:16:35.571+09:00","enq: TX - row lock contention","Application",200,23693790
+"2026-12-04T21:16:35.571+09:00","enq: TX - index contention","Concurrency",498,259081
+"2026-12-04T21:16:35.571+09:00","latch: In memory undo latch","Concurrency",74,27801
+"2026-12-04T21:16:35.571+09:00","enq: HW - contention","Configuration",40,43394
+"2026-12-04T21:16:35.571+09:00","sort segment request","Configuration",1,1000106
+"2026-12-04T21:16:35.571+09:00","enq: SQ - contention","Configuration",8636,11234025
+"2026-12-04T21:16:35.571+09:00","index (re)build lock or pin object","Administrative",996,9202
+"2026-12-04T21:16:35.571+09:00","row cache mutex","Concurrency",3162,469577
+"2026-12-04T21:16:35.571+09:00","row cache lock","Concurrency",118,20732
+"2026-12-04T21:16:35.571+09:00","row cache read","Concurrency",1,10
+"2026-12-04T21:16:35.571+09:00","cursor: mutex X","Concurrency",25,10904
+"2026-12-04T21:16:35.571+09:00","cursor: mutex S","Concurrency",5,5429
+"2026-12-04T21:16:35.571+09:00","cursor: pin X","Concurrency",2,8
+"2026-12-04T21:16:35.571+09:00","cursor: pin S","Concurrency",113,124175
+"2026-12-04T21:16:35.571+09:00","cursor: pin S wait on X","Concurrency",220,1895534034
+"2026-12-04T21:16:35.571+09:00","latch: shared pool","Concurrency",24087,10621198
+"2026-12-04T21:16:35.571+09:00","library cache lock","Concurrency",82,1225588
+"2026-12-04T21:16:35.571+09:00","library cache load lock","Concurrency",266,1438942
+"2026-12-04T21:16:35.571+09:00","library cache: mutex X","Concurrency",6951,2396482
+"2026-12-04T21:16:35.571+09:00","library cache: bucket mutex X","Concurrency",91,113860
+"2026-12-04T21:16:35.571+09:00","resmgr:cpu quantum","Scheduler",271292,2687383823
+"2026-12-04T21:16:35.571+09:00","resmgr:internal state change","Concurrency",65,6522668
+"2026-12-04T21:16:35.571+09:00","utl_file I/O","User I/O",315,4474
+"2026-12-04T21:16:35.571+09:00","SQL*Net message to client","Network",21116642,52647823
+"2026-12-04T21:16:35.571+09:00","SQL*Net more data to client","Network",2413695,95788435
+"2026-12-04T21:16:35.571+09:00","SQL*Net more data from client","Network",38003,582692
+"2026-12-04T21:16:35.571+09:00","SQL*Net break/reset to client","Application",4544,279016450
+"2026-12-04T21:16:35.571+09:00","latch free","Other",5199302,2909242979
+"2026-12-04T21:16:35.571+09:00","wait list latch free","Other",167,188525
+"2026-12-04T21:16:35.571+09:00","latch: call allocation","Other",7,338
+"2026-12-04T21:16:35.571+09:00","latch: session allocation","Other",4,3414
+"2026-12-04T21:16:35.571+09:00","enq: CI - contention","Other",1,96
+"2026-12-04T21:16:35.571+09:00","enq: PR - contention","Other",20,519656
+"2026-12-04T21:16:35.571+09:00","oradebug request completion","Other",14836,76999071
+"2026-12-04T21:16:35.571+09:00","PGA memory operation","Other",7826625,362969315
+"2026-12-04T21:16:35.571+09:00","latch: messages","Other",67,3227
+"2026-12-04T21:16:35.571+09:00","rdbms ipc reply","Other",1353,263419
+"2026-12-04T21:16:35.571+09:00","latch: enqueue hash chains","Other",117,49481
+"2026-12-04T21:16:35.571+09:00","asynch descriptor resize","Other",39875,361804
+"2026-12-04T21:16:35.571+09:00","resmgr:plan change","Other",3,673015
+"2026-12-04T21:16:35.571+09:00","reliable message","Other",33901,4202478
+"2026-12-04T21:16:35.571+09:00","KSV master wait","Other",413001,18165143
+"2026-12-04T21:16:35.571+09:00","enq: PV - syncstart","Other",8,302556
+"2026-12-04T21:16:35.571+09:00","latch: active service list","Other",103,3312
+"2026-12-04T21:16:35.571+09:00","oracle thread bootstrap","Other",35278,618997880
+"2026-12-04T21:16:35.571+09:00","os thread creation","Other",35282,88733015
+"2026-12-04T21:16:35.571+09:00","cleanup of aborted process","Other",11,139560
+"2026-12-04T21:16:35.571+09:00","process diagnostic dump","Other",20,18700
+"2026-12-04T21:16:35.571+09:00","DLM cross inst call completion","Other",5641,887174
+"2026-12-04T21:16:35.571+09:00","enq: CF - contention","Other",1393,18236760
+"2026-12-04T21:16:35.571+09:00","latch: cache buffers lru chain","Other",299,59619
+"2026-12-04T21:16:35.571+09:00","buffer deadlock","Other",95,3086
+"2026-12-04T21:16:35.571+09:00","enq: CR - block range reuse ckpt","Other",20086,64929653
+"2026-12-04T21:16:35.571+09:00","LGWR wait for redo copy","Other",38497,1043711
+"2026-12-04T21:16:35.571+09:00","latch: redo allocation","Other",709,165604
+"2026-12-04T21:16:35.571+09:00","LGWR any worker group","Other",103177,82619237
+"2026-12-04T21:16:35.571+09:00","LGWR all worker groups","Other",43753,19741385
+"2026-12-04T21:16:35.571+09:00","LGWR worker group ordering","Other",10290,6156183
+"2026-12-04T21:16:35.571+09:00","datafile move cleanup during resize","Other",51,1537
+"2026-12-04T21:16:35.571+09:00","transaction","Other",10,139
+"2026-12-04T21:16:35.571+09:00","latch: undo global data","Other",3,1604
+"2026-12-04T21:16:35.571+09:00","enq: TX - contention","Other",143,1794431
+"2026-12-04T21:16:35.571+09:00","enq: US - contention","Other",1,1028
+"2026-12-04T21:16:35.571+09:00","latch: lob segment hash table latch","Other",1,236
+"2026-12-04T21:16:35.571+09:00","enq: FB - contention","Other",44,27637
+"2026-12-04T21:16:35.571+09:00","instance state change","Other",2,157
+"2026-12-04T21:16:35.571+09:00","Compression analysis","Other",47604,79669
+"2026-12-04T21:16:35.571+09:00","kksfbc child completion","Other",57,2214501
+"2026-12-04T21:16:35.571+09:00","enq: CU - contention","Other",1,712
+"2026-12-04T21:16:35.571+09:00","Failed Logon Delay","Other",206,206065877
+"2026-12-04T21:16:35.571+09:00","BFILE open","Other",2,123
+"2026-12-04T21:16:35.571+09:00","CSS initialization","Other",81,56892
+"2026-12-04T21:16:35.571+09:00","ADR file lock","Other",7130,279225
+"2026-12-04T21:16:35.571+09:00","ADR block file read","Other",19301,6686429
+"2026-12-04T21:16:35.571+09:00","ADR block file write","Other",5462,3087212
+"2026-12-04T21:16:35.571+09:00","optimizer stats update retry","Other",46,9005750
+"2026-12-04T21:16:35.571+09:00","PX Deq: Join ACK","Other",6,12565
+"2026-12-04T21:16:35.571+09:00","PX Deq: Signal ACK EXT","Other",6,8333
+"2026-12-04T21:16:35.571+09:00","PX Deq: Slave Session Stats","Other",12,911
+"2026-12-04T21:16:35.571+09:00","enq: PS - contention","Other",6,2149
+"2026-12-04T21:16:35.571+09:00","AQPC: new master","Other",2,10
+"2026-12-04T21:16:35.571+09:00","AQ Background Master: slave start","Other",4,11642
+"2026-12-04T21:16:35.571+09:00","Data Guard Broker Wait","Other",240,1212
+"2026-12-04T21:16:35.571+09:00","ASM file metadata operation","Other",80,5577
+"2026-12-04T21:16:35.571+09:00","AWR Flush","Other",3821,11632
+"2026-12-04T21:16:35.571+09:00","enq: JG - queue lock","Other",1394,2022374
+"2026-12-04T21:16:35.571+09:00","enq: JG - q mem clnup lck","Other",1,23
+"2026-12-04T21:16:45.593+09:00","Parameter File I/O","User I/O",96,59874
+"2026-12-04T21:16:45.593+09:00","Disk file operations I/O","User I/O",51745,3545499
+"2026-12-04T21:16:45.593+09:00","Disk file Mirror/Media Repair Write","User I/O",1,1425
+"2026-12-04T21:16:45.593+09:00","direct path sync","User I/O",1436,2774371
+"2026-12-04T21:16:45.593+09:00","Data file init write","User I/O",742,228488
+"2026-12-04T21:16:45.593+09:00","Log archive I/O","System I/O",1,4
+"2026-12-04T21:16:45.593+09:00","OFS operation completion","Administrative",1,177
+"2026-12-04T21:16:45.593+09:00","control file sequential read","System I/O",16838039,161457979
+"2026-12-04T21:16:45.593+09:00","control file parallel write","System I/O",2321447,21876636058
+"2026-12-04T21:16:45.593+09:00","latch: cache buffers chains","Concurrency",2152,177026
+"2026-12-04T21:16:45.593+09:00","local write wait","User I/O",4222,15393574
+"2026-12-04T21:16:45.593+09:00","checkpoint completed","Configuration",1,45723
+"2026-12-04T21:16:45.593+09:00","buffer busy waits","Concurrency",35623,4847345
+"2026-12-04T21:16:45.593+09:00","read by other session","User I/O",530,1367984
+"2026-12-04T21:16:45.593+09:00","recovery read","System I/O",6,9433
+"2026-12-04T21:16:45.593+09:00","enq: RO - fast object reuse","Application",12294,43319145
+"2026-12-04T21:16:45.593+09:00","enq: KO - fast object checkpoint","Application",343,64456257
+"2026-12-04T21:16:45.593+09:00","log file sequential read","System I/O",4672,47399
+"2026-12-04T21:16:45.593+09:00","log file single write","System I/O",4664,4288200
+"2026-12-04T21:16:45.593+09:00","log file parallel write","System I/O",1364505,2258951284
+"2026-12-04T21:16:45.593+09:00","latch: redo writing","Configuration",1,96
+"2026-12-04T21:16:45.593+09:00","latch: redo copy","Configuration",127,17104
+"2026-12-04T21:16:45.593+09:00","log file switch (checkpoint incomplete)","Configuration",2464,1866907503
+"2026-12-04T21:16:45.593+09:00","log file switch completion","Configuration",3962,143264976
+"2026-12-04T21:16:45.593+09:00","log file sync","Commit",370622,812815006
+"2026-12-04T21:16:45.593+09:00","db file sequential read","User I/O",6469834,52865370
+"2026-12-04T21:16:45.593+09:00","db file scattered read","User I/O",774658,13540038
+"2026-12-04T21:16:45.593+09:00","db file single write","User I/O",18707,20983300
+"2026-12-04T21:16:45.593+09:00","db file async I/O submit","System I/O",323710,2688605734
+"2026-12-04T21:16:45.593+09:00","db file parallel read","User I/O",7415,677319
+"2026-12-04T21:16:45.593+09:00","direct path read","User I/O",9805735,533527660
+"2026-12-04T21:16:45.593+09:00","direct path read temp","User I/O",20914470,668667591
+"2026-12-04T21:16:45.593+09:00","direct path write","User I/O",16148,22566704
+"2026-12-04T21:16:45.593+09:00","direct path write temp","User I/O",20481657,14414020678
+"2026-12-04T21:16:45.593+09:00","undo segment extension","Configuration",1418,20780940
+"2026-12-04T21:16:45.593+09:00","enq: TX - row lock contention","Application",200,23693790
+"2026-12-04T21:16:45.593+09:00","enq: TX - index contention","Concurrency",498,259081
+"2026-12-04T21:16:45.593+09:00","latch: In memory undo latch","Concurrency",74,27801
+"2026-12-04T21:16:45.593+09:00","enq: HW - contention","Configuration",40,43394
+"2026-12-04T21:16:45.593+09:00","sort segment request","Configuration",1,1000106
+"2026-12-04T21:16:45.593+09:00","enq: SQ - contention","Configuration",8636,11234025
+"2026-12-04T21:16:45.593+09:00","index (re)build lock or pin object","Administrative",996,9202
+"2026-12-04T21:16:45.593+09:00","row cache mutex","Concurrency",3162,469577
+"2026-12-04T21:16:45.593+09:00","row cache lock","Concurrency",118,20732
+"2026-12-04T21:16:45.593+09:00","row cache read","Concurrency",1,10
+"2026-12-04T21:16:45.593+09:00","cursor: mutex X","Concurrency",25,10904
+"2026-12-04T21:16:45.593+09:00","cursor: mutex S","Concurrency",5,5429
+"2026-12-04T21:16:45.593+09:00","cursor: pin X","Concurrency",2,8
+"2026-12-04T21:16:45.593+09:00","cursor: pin S","Concurrency",113,124175
+"2026-12-04T21:16:45.593+09:00","cursor: pin S wait on X","Concurrency",220,1895534034
+"2026-12-04T21:16:45.593+09:00","latch: shared pool","Concurrency",24087,10621198
+"2026-12-04T21:16:45.593+09:00","library cache lock","Concurrency",82,1225588
+"2026-12-04T21:16:45.593+09:00","library cache load lock","Concurrency",266,1438942
+"2026-12-04T21:16:45.593+09:00","library cache: mutex X","Concurrency",6951,2396482
+"2026-12-04T21:16:45.593+09:00","library cache: bucket mutex X","Concurrency",91,113860
+"2026-12-04T21:16:45.593+09:00","resmgr:cpu quantum","Scheduler",271293,2687383957
+"2026-12-04T21:16:45.593+09:00","resmgr:internal state change","Concurrency",65,6522668
+"2026-12-04T21:16:45.593+09:00","utl_file I/O","User I/O",315,4474
+"2026-12-04T21:16:45.593+09:00","SQL*Net message to client","Network",21116852,52648253
+"2026-12-04T21:16:45.593+09:00","SQL*Net more data to client","Network",2413695,95788435
+"2026-12-04T21:16:45.593+09:00","SQL*Net more data from client","Network",38003,582692
+"2026-12-04T21:16:45.593+09:00","SQL*Net break/reset to client","Application",4544,279016450
+"2026-12-04T21:16:45.593+09:00","latch free","Other",5199320,2909256371
+"2026-12-04T21:16:45.593+09:00","wait list latch free","Other",167,188525
+"2026-12-04T21:16:45.593+09:00","latch: call allocation","Other",7,338
+"2026-12-04T21:16:45.593+09:00","latch: session allocation","Other",4,3414
+"2026-12-04T21:16:45.593+09:00","enq: CI - contention","Other",1,96
+"2026-12-04T21:16:45.593+09:00","enq: PR - contention","Other",20,519656
+"2026-12-04T21:16:45.593+09:00","oradebug request completion","Other",14836,76999071
+"2026-12-04T21:16:45.593+09:00","PGA memory operation","Other",7826625,362969315
+"2026-12-04T21:16:45.593+09:00","latch: messages","Other",67,3227
+"2026-12-04T21:16:45.593+09:00","rdbms ipc reply","Other",1353,263419
+"2026-12-04T21:16:45.593+09:00","latch: enqueue hash chains","Other",117,49481
+"2026-12-04T21:16:45.593+09:00","asynch descriptor resize","Other",39875,361804
+"2026-12-04T21:16:45.593+09:00","resmgr:plan change","Other",3,673015
+"2026-12-04T21:16:45.593+09:00","reliable message","Other",33901,4202478
+"2026-12-04T21:16:45.593+09:00","KSV master wait","Other",413001,18165143
+"2026-12-04T21:16:45.593+09:00","enq: PV - syncstart","Other",8,302556
+"2026-12-04T21:16:45.593+09:00","latch: active service list","Other",103,3312
+"2026-12-04T21:16:45.593+09:00","oracle thread bootstrap","Other",35278,618997880
+"2026-12-04T21:16:45.593+09:00","os thread creation","Other",35282,88733015
+"2026-12-04T21:16:45.593+09:00","cleanup of aborted process","Other",11,139560
+"2026-12-04T21:16:45.593+09:00","process diagnostic dump","Other",20,18700
+"2026-12-04T21:16:45.593+09:00","DLM cross inst call completion","Other",5641,887174
+"2026-12-04T21:16:45.593+09:00","enq: CF - contention","Other",1393,18236760
+"2026-12-04T21:16:45.593+09:00","latch: cache buffers lru chain","Other",299,59619
+"2026-12-04T21:16:45.593+09:00","buffer deadlock","Other",95,3086
+"2026-12-04T21:16:45.593+09:00","enq: CR - block range reuse ckpt","Other",20086,64929653
+"2026-12-04T21:16:45.593+09:00","LGWR wait for redo copy","Other",38497,1043711
+"2026-12-04T21:16:45.593+09:00","latch: redo allocation","Other",709,165604
+"2026-12-04T21:16:45.593+09:00","LGWR any worker group","Other",103177,82619237
+"2026-12-04T21:16:45.593+09:00","LGWR all worker groups","Other",43753,19741385
+"2026-12-04T21:16:45.593+09:00","LGWR worker group ordering","Other",10290,6156183
+"2026-12-04T21:16:45.593+09:00","datafile move cleanup during resize","Other",51,1537
+"2026-12-04T21:16:45.593+09:00","transaction","Other",10,139
+"2026-12-04T21:16:45.593+09:00","latch: undo global data","Other",3,1604
+"2026-12-04T21:16:45.593+09:00","enq: TX - contention","Other",143,1794431
+"2026-12-04T21:16:45.593+09:00","enq: US - contention","Other",1,1028
+"2026-12-04T21:16:45.593+09:00","latch: lob segment hash table latch","Other",1,236
+"2026-12-04T21:16:45.593+09:00","enq: FB - contention","Other",44,27637
+"2026-12-04T21:16:45.593+09:00","instance state change","Other",2,157
+"2026-12-04T21:16:45.593+09:00","Compression analysis","Other",47604,79669
+"2026-12-04T21:16:45.593+09:00","kksfbc child completion","Other",57,2214501
+"2026-12-04T21:16:45.593+09:00","enq: CU - contention","Other",1,712
+"2026-12-04T21:16:45.593+09:00","Failed Logon Delay","Other",206,206065877
+"2026-12-04T21:16:45.593+09:00","BFILE open","Other",2,123
+"2026-12-04T21:16:45.593+09:00","CSS initialization","Other",81,56892
+"2026-12-04T21:16:45.593+09:00","ADR file lock","Other",7130,279225
+"2026-12-04T21:16:45.593+09:00","ADR block file read","Other",19301,6686429
+"2026-12-04T21:16:45.593+09:00","ADR block file write","Other",5462,3087212
+"2026-12-04T21:16:45.593+09:00","optimizer stats update retry","Other",46,9005750
+"2026-12-04T21:16:45.593+09:00","PX Deq: Join ACK","Other",6,12565
+"2026-12-04T21:16:45.593+09:00","PX Deq: Signal ACK EXT","Other",6,8333
+"2026-12-04T21:16:45.593+09:00","PX Deq: Slave Session Stats","Other",12,911
+"2026-12-04T21:16:45.593+09:00","enq: PS - contention","Other",6,2149
+"2026-12-04T21:16:45.593+09:00","AQPC: new master","Other",2,10
+"2026-12-04T21:16:45.593+09:00","AQ Background Master: slave start","Other",4,11642
+"2026-12-04T21:16:45.593+09:00","Data Guard Broker Wait","Other",240,1212
+"2026-12-04T21:16:45.593+09:00","ASM file metadata operation","Other",80,5577
+"2026-12-04T21:16:45.593+09:00","AWR Flush","Other",3821,11632
+"2026-12-04T21:16:45.593+09:00","enq: JG - queue lock","Other",1394,2022374
+"2026-12-04T21:16:45.593+09:00","enq: JG - q mem clnup lck","Other",1,23
+"2026-12-04T21:16:55.618+09:00","Parameter File I/O","User I/O",96,59874
+"2026-12-04T21:16:55.618+09:00","Disk file operations I/O","User I/O",51745,3545499
+"2026-12-04T21:16:55.618+09:00","Disk file Mirror/Media Repair Write","User I/O",1,1425
+"2026-12-04T21:16:55.618+09:00","direct path sync","User I/O",1436,2774371
+"2026-12-04T21:16:55.618+09:00","Data file init write","User I/O",742,228488
+"2026-12-04T21:16:55.618+09:00","Log archive I/O","System I/O",1,4
+"2026-12-04T21:16:55.618+09:00","OFS operation completion","Administrative",1,177
+"2026-12-04T21:16:55.618+09:00","control file sequential read","System I/O",16838067,161458268
+"2026-12-04T21:16:55.618+09:00","control file parallel write","System I/O",2321450,21876651557
+"2026-12-04T21:16:55.618+09:00","latch: cache buffers chains","Concurrency",2152,177026
+"2026-12-04T21:16:55.618+09:00","local write wait","User I/O",4222,15393574
+"2026-12-04T21:16:55.618+09:00","checkpoint completed","Configuration",1,45723
+"2026-12-04T21:16:55.618+09:00","buffer busy waits","Concurrency",35623,4847345
+"2026-12-04T21:16:55.618+09:00","read by other session","User I/O",530,1367984
+"2026-12-04T21:16:55.618+09:00","recovery read","System I/O",6,9433
+"2026-12-04T21:16:55.618+09:00","enq: RO - fast object reuse","Application",12294,43319145
+"2026-12-04T21:16:55.618+09:00","enq: KO - fast object checkpoint","Application",343,64456257
+"2026-12-04T21:16:55.618+09:00","log file sequential read","System I/O",4672,47399
+"2026-12-04T21:16:55.618+09:00","log file single write","System I/O",4664,4288200
+"2026-12-04T21:16:55.618+09:00","log file parallel write","System I/O",1364506,2258956059
+"2026-12-04T21:16:55.618+09:00","latch: redo writing","Configuration",1,96
+"2026-12-04T21:16:55.618+09:00","latch: redo copy","Configuration",127,17104
+"2026-12-04T21:16:55.618+09:00","log file switch (checkpoint incomplete)","Configuration",2464,1866907503
+"2026-12-04T21:16:55.618+09:00","log file switch completion","Configuration",3962,143264976
+"2026-12-04T21:16:55.618+09:00","log file sync","Commit",370622,812815006
+"2026-12-04T21:16:55.618+09:00","db file sequential read","User I/O",6469834,52865370
+"2026-12-04T21:16:55.618+09:00","db file scattered read","User I/O",774658,13540038
+"2026-12-04T21:16:55.618+09:00","db file single write","User I/O",18707,20983300
+"2026-12-04T21:16:55.618+09:00","db file async I/O submit","System I/O",323710,2688605734
+"2026-12-04T21:16:55.618+09:00","db file parallel read","User I/O",7415,677319
+"2026-12-04T21:16:55.618+09:00","direct path read","User I/O",9805735,533527660
+"2026-12-04T21:16:55.618+09:00","direct path read temp","User I/O",20914470,668667591
+"2026-12-04T21:16:55.618+09:00","direct path write","User I/O",16148,22566704
+"2026-12-04T21:16:55.618+09:00","direct path write temp","User I/O",20481657,14414020678
+"2026-12-04T21:16:55.618+09:00","undo segment extension","Configuration",1418,20780940
+"2026-12-04T21:16:55.618+09:00","enq: TX - row lock contention","Application",200,23693790
+"2026-12-04T21:16:55.618+09:00","enq: TX - index contention","Concurrency",498,259081
+"2026-12-04T21:16:55.618+09:00","latch: In memory undo latch","Concurrency",74,27801
+"2026-12-04T21:16:55.618+09:00","enq: HW - contention","Configuration",40,43394
+"2026-12-04T21:16:55.618+09:00","sort segment request","Configuration",1,1000106
+"2026-12-04T21:16:55.618+09:00","enq: SQ - contention","Configuration",8636,11234025
+"2026-12-04T21:16:55.618+09:00","index (re)build lock or pin object","Administrative",996,9202
+"2026-12-04T21:16:55.618+09:00","row cache mutex","Concurrency",3162,469577
+"2026-12-04T21:16:55.618+09:00","row cache lock","Concurrency",118,20732
+"2026-12-04T21:16:55.618+09:00","row cache read","Concurrency",1,10
+"2026-12-04T21:16:55.618+09:00","cursor: mutex X","Concurrency",25,10904
+"2026-12-04T21:16:55.618+09:00","cursor: mutex S","Concurrency",5,5429
+"2026-12-04T21:16:55.618+09:00","cursor: pin X","Concurrency",2,8
+"2026-12-04T21:16:55.618+09:00","cursor: pin S","Concurrency",113,124175
+"2026-12-04T21:16:55.618+09:00","cursor: pin S wait on X","Concurrency",220,1895534034
+"2026-12-04T21:16:55.618+09:00","latch: shared pool","Concurrency",24087,10621198
+"2026-12-04T21:16:55.618+09:00","library cache lock","Concurrency",82,1225588
+"2026-12-04T21:16:55.618+09:00","library cache load lock","Concurrency",266,1438942
+"2026-12-04T21:16:55.618+09:00","library cache: mutex X","Concurrency",6951,2396482
+"2026-12-04T21:16:55.618+09:00","library cache: bucket mutex X","Concurrency",91,113860
+"2026-12-04T21:16:55.618+09:00","resmgr:cpu quantum","Scheduler",271293,2687383957
+"2026-12-04T21:16:55.618+09:00","resmgr:internal state change","Concurrency",65,6522668
+"2026-12-04T21:16:55.618+09:00","utl_file I/O","User I/O",315,4474
+"2026-12-04T21:16:55.618+09:00","SQL*Net message to client","Network",21116906,52648382
+"2026-12-04T21:16:55.618+09:00","SQL*Net more data to client","Network",2413695,95788435
+"2026-12-04T21:16:55.618+09:00","SQL*Net more data from client","Network",38003,582692
+"2026-12-04T21:16:55.618+09:00","SQL*Net break/reset to client","Application",4544,279016450
+"2026-12-04T21:16:55.618+09:00","latch free","Other",5199332,2909265660
+"2026-12-04T21:16:55.618+09:00","wait list latch free","Other",167,188525
+"2026-12-04T21:16:55.618+09:00","latch: call allocation","Other",7,338
+"2026-12-04T21:16:55.618+09:00","latch: session allocation","Other",4,3414
+"2026-12-04T21:16:55.618+09:00","enq: CI - contention","Other",1,96
+"2026-12-04T21:16:55.618+09:00","enq: PR - contention","Other",20,519656
+"2026-12-04T21:16:55.618+09:00","oradebug request completion","Other",14836,76999071
+"2026-12-04T21:16:55.618+09:00","PGA memory operation","Other",7826626,362969460
+"2026-12-04T21:16:55.618+09:00","latch: messages","Other",67,3227
+"2026-12-04T21:16:55.618+09:00","rdbms ipc reply","Other",1353,263419
+"2026-12-04T21:16:55.618+09:00","latch: enqueue hash chains","Other",117,49481
+"2026-12-04T21:16:55.618+09:00","asynch descriptor resize","Other",39875,361804
+"2026-12-04T21:16:55.618+09:00","resmgr:plan change","Other",3,673015
+"2026-12-04T21:16:55.618+09:00","reliable message","Other",33901,4202478
+"2026-12-04T21:16:55.618+09:00","KSV master wait","Other",413001,18165143
+"2026-12-04T21:16:55.618+09:00","enq: PV - syncstart","Other",8,302556
+"2026-12-04T21:16:55.618+09:00","latch: active service list","Other",103,3312
+"2026-12-04T21:16:55.618+09:00","oracle thread bootstrap","Other",35278,618997880
+"2026-12-04T21:16:55.618+09:00","os thread creation","Other",35282,88733015
+"2026-12-04T21:16:55.618+09:00","cleanup of aborted process","Other",11,139560
+"2026-12-04T21:16:55.618+09:00","process diagnostic dump","Other",20,18700
+"2026-12-04T21:16:55.618+09:00","DLM cross inst call completion","Other",5641,887174
+"2026-12-04T21:16:55.618+09:00","enq: CF - contention","Other",1393,18236760
+"2026-12-04T21:16:55.618+09:00","latch: cache buffers lru chain","Other",299,59619
+"2026-12-04T21:16:55.618+09:00","buffer deadlock","Other",95,3086
+"2026-12-04T21:16:55.618+09:00","enq: CR - block range reuse ckpt","Other",20086,64929653
+"2026-12-04T21:16:55.618+09:00","LGWR wait for redo copy","Other",38497,1043711
+"2026-12-04T21:16:55.618+09:00","latch: redo allocation","Other",709,165604
+"2026-12-04T21:16:55.618+09:00","LGWR any worker group","Other",103177,82619237
+"2026-12-04T21:16:55.618+09:00","LGWR all worker groups","Other",43753,19741385
+"2026-12-04T21:16:55.618+09:00","LGWR worker group ordering","Other",10290,6156183
+"2026-12-04T21:16:55.618+09:00","datafile move cleanup during resize","Other",51,1537
+"2026-12-04T21:16:55.618+09:00","transaction","Other",10,139
+"2026-12-04T21:16:55.618+09:00","latch: undo global data","Other",3,1604
+"2026-12-04T21:16:55.618+09:00","enq: TX - contention","Other",143,1794431
+"2026-12-04T21:16:55.618+09:00","enq: US - contention","Other",1,1028
+"2026-12-04T21:16:55.618+09:00","latch: lob segment hash table latch","Other",1,236
+"2026-12-04T21:16:55.618+09:00","enq: FB - contention","Other",44,27637
+"2026-12-04T21:16:55.618+09:00","instance state change","Other",2,157
+"2026-12-04T21:16:55.618+09:00","Compression analysis","Other",47604,79669
+"2026-12-04T21:16:55.618+09:00","kksfbc child completion","Other",57,2214501
+"2026-12-04T21:16:55.618+09:00","enq: CU - contention","Other",1,712
+"2026-12-04T21:16:55.618+09:00","Failed Logon Delay","Other",206,206065877
+"2026-12-04T21:16:55.618+09:00","BFILE open","Other",2,123
+"2026-12-04T21:16:55.618+09:00","CSS initialization","Other",81,56892
+"2026-12-04T21:16:55.618+09:00","ADR file lock","Other",7130,279225
+"2026-12-04T21:16:55.618+09:00","ADR block file read","Other",19301,6686429
+"2026-12-04T21:16:55.618+09:00","ADR block file write","Other",5462,3087212
+"2026-12-04T21:16:55.618+09:00","optimizer stats update retry","Other",46,9005750
+"2026-12-04T21:16:55.618+09:00","PX Deq: Join ACK","Other",6,12565
+"2026-12-04T21:16:55.618+09:00","PX Deq: Signal ACK EXT","Other",6,8333
+"2026-12-04T21:16:55.618+09:00","PX Deq: Slave Session Stats","Other",12,911
+"2026-12-04T21:16:55.618+09:00","enq: PS - contention","Other",6,2149
+"2026-12-04T21:16:55.618+09:00","AQPC: new master","Other",2,10
+"2026-12-04T21:16:55.618+09:00","AQ Background Master: slave start","Other",4,11642
+"2026-12-04T21:16:55.618+09:00","Data Guard Broker Wait","Other",240,1212
+"2026-12-04T21:16:55.618+09:00","ASM file metadata operation","Other",80,5577
+"2026-12-04T21:16:55.618+09:00","AWR Flush","Other",3821,11632
+"2026-12-04T21:16:55.618+09:00","enq: JG - queue lock","Other",1394,2022374
+"2026-12-04T21:16:55.618+09:00","enq: JG - q mem clnup lck","Other",1,23
+"2026-12-04T21:17:05.645+09:00","Parameter File I/O","User I/O",96,59874
+"2026-12-04T21:17:05.645+09:00","Disk file operations I/O","User I/O",51745,3545499
+"2026-12-04T21:17:05.645+09:00","Disk file Mirror/Media Repair Write","User I/O",1,1425
+"2026-12-04T21:17:05.645+09:00","direct path sync","User I/O",1436,2774371
+"2026-12-04T21:17:05.645+09:00","Data file init write","User I/O",742,228488
+"2026-12-04T21:17:05.645+09:00","Log archive I/O","System I/O",1,4
+"2026-12-04T21:17:05.645+09:00","OFS operation completion","Administrative",1,177
+"2026-12-04T21:17:05.645+09:00","control file sequential read","System I/O",16838117,161458859
+"2026-12-04T21:17:05.645+09:00","control file parallel write","System I/O",2321462,21876697418
+"2026-12-04T21:17:05.645+09:00","latch: cache buffers chains","Concurrency",2152,177026
+"2026-12-04T21:17:05.645+09:00","local write wait","User I/O",4222,15393574
+"2026-12-04T21:17:05.645+09:00","checkpoint completed","Configuration",1,45723
+"2026-12-04T21:17:05.645+09:00","buffer busy waits","Concurrency",35623,4847345
+"2026-12-04T21:17:05.645+09:00","read by other session","User I/O",530,1367984
+"2026-12-04T21:17:05.645+09:00","recovery read","System I/O",6,9433
+"2026-12-04T21:17:05.645+09:00","enq: RO - fast object reuse","Application",12294,43319145
+"2026-12-04T21:17:05.645+09:00","enq: KO - fast object checkpoint","Application",343,64456257
+"2026-12-04T21:17:05.645+09:00","log file sequential read","System I/O",4672,47399
+"2026-12-04T21:17:05.645+09:00","log file single write","System I/O",4664,4288200
+"2026-12-04T21:17:05.645+09:00","log file parallel write","System I/O",1364508,2258958015
+"2026-12-04T21:17:05.645+09:00","latch: redo writing","Configuration",1,96
+"2026-12-04T21:17:05.645+09:00","latch: redo copy","Configuration",127,17104
+"2026-12-04T21:17:05.645+09:00","log file switch (checkpoint incomplete)","Configuration",2464,1866907503
+"2026-12-04T21:17:05.645+09:00","log file switch completion","Configuration",3962,143264976
+"2026-12-04T21:17:05.645+09:00","log file sync","Commit",370622,812815006
+"2026-12-04T21:17:05.645+09:00","db file sequential read","User I/O",6469834,52865370
+"2026-12-04T21:17:05.645+09:00","db file scattered read","User I/O",774658,13540038
+"2026-12-04T21:17:05.645+09:00","db file single write","User I/O",18707,20983300
+"2026-12-04T21:17:05.645+09:00","db file async I/O submit","System I/O",323710,2688605734
+"2026-12-04T21:17:05.645+09:00","db file parallel read","User I/O",7415,677319
+"2026-12-04T21:17:05.645+09:00","direct path read","User I/O",9805735,533527660
+"2026-12-04T21:17:05.645+09:00","direct path read temp","User I/O",20914470,668667591
+"2026-12-04T21:17:05.645+09:00","direct path write","User I/O",16148,22566704
+"2026-12-04T21:17:05.645+09:00","direct path write temp","User I/O",20481657,14414020678
+"2026-12-04T21:17:05.645+09:00","undo segment extension","Configuration",1418,20780940
+"2026-12-04T21:17:05.645+09:00","enq: TX - row lock contention","Application",200,23693790
+"2026-12-04T21:17:05.645+09:00","enq: TX - index contention","Concurrency",498,259081
+"2026-12-04T21:17:05.645+09:00","latch: In memory undo latch","Concurrency",74,27801
+"2026-12-04T21:17:05.645+09:00","enq: HW - contention","Configuration",40,43394
+"2026-12-04T21:17:05.645+09:00","sort segment request","Configuration",1,1000106
+"2026-12-04T21:17:05.645+09:00","enq: SQ - contention","Configuration",8636,11234025
+"2026-12-04T21:17:05.645+09:00","index (re)build lock or pin object","Administrative",996,9202
+"2026-12-04T21:17:05.645+09:00","row cache mutex","Concurrency",3162,469577
+"2026-12-04T21:17:05.645+09:00","row cache lock","Concurrency",118,20732
+"2026-12-04T21:17:05.645+09:00","row cache read","Concurrency",1,10
+"2026-12-04T21:17:05.645+09:00","cursor: mutex X","Concurrency",25,10904
+"2026-12-04T21:17:05.645+09:00","cursor: mutex S","Concurrency",5,5429
+"2026-12-04T21:17:05.645+09:00","cursor: pin X","Concurrency",2,8
+"2026-12-04T21:17:05.645+09:00","cursor: pin S","Concurrency",113,124175
+"2026-12-04T21:17:05.645+09:00","cursor: pin S wait on X","Concurrency",220,1895534034
+"2026-12-04T21:17:05.645+09:00","latch: shared pool","Concurrency",24087,10621198
+"2026-12-04T21:17:05.645+09:00","library cache lock","Concurrency",82,1225588
+"2026-12-04T21:17:05.645+09:00","library cache load lock","Concurrency",266,1438942
+"2026-12-04T21:17:05.645+09:00","library cache: mutex X","Concurrency",6952,2396491
+"2026-12-04T21:17:05.645+09:00","library cache: bucket mutex X","Concurrency",91,113860
+"2026-12-04T21:17:05.645+09:00","resmgr:cpu quantum","Scheduler",271293,2687383957
+"2026-12-04T21:17:05.645+09:00","resmgr:internal state change","Concurrency",65,6522668
+"2026-12-04T21:17:05.645+09:00","utl_file I/O","User I/O",315,4474
+"2026-12-04T21:17:05.645+09:00","SQL*Net message to client","Network",21117118,52648826
+"2026-12-04T21:17:05.645+09:00","SQL*Net more data to client","Network",2413695,95788435
+"2026-12-04T21:17:05.645+09:00","SQL*Net more data from client","Network",38003,582692
+"2026-12-04T21:17:05.645+09:00","SQL*Net break/reset to client","Application",4544,279016450
+"2026-12-04T21:17:05.645+09:00","latch free","Other",5199344,2909272927
+"2026-12-04T21:17:05.645+09:00","wait list latch free","Other",167,188525
+"2026-12-04T21:17:05.645+09:00","latch: call allocation","Other",7,338
+"2026-12-04T21:17:05.645+09:00","latch: session allocation","Other",4,3414
+"2026-12-04T21:17:05.645+09:00","enq: CI - contention","Other",1,96
+"2026-12-04T21:17:05.645+09:00","enq: PR - contention","Other",20,519656
+"2026-12-04T21:17:05.645+09:00","oradebug request completion","Other",14836,76999071
+"2026-12-04T21:17:05.645+09:00","PGA memory operation","Other",7826626,362969460
+"2026-12-04T21:17:05.645+09:00","latch: messages","Other",67,3227
+"2026-12-04T21:17:05.645+09:00","rdbms ipc reply","Other",1353,263419
+"2026-12-04T21:17:05.645+09:00","latch: enqueue hash chains","Other",117,49481
+"2026-12-04T21:17:05.645+09:00","asynch descriptor resize","Other",39875,361804
+"2026-12-04T21:17:05.645+09:00","resmgr:plan change","Other",3,673015
+"2026-12-04T21:17:05.645+09:00","reliable message","Other",33901,4202478
+"2026-12-04T21:17:05.645+09:00","KSV master wait","Other",413005,18165384
+"2026-12-04T21:17:05.645+09:00","enq: PV - syncstart","Other",8,302556
+"2026-12-04T21:17:05.645+09:00","latch: active service list","Other",103,3312
+"2026-12-04T21:17:05.645+09:00","oracle thread bootstrap","Other",35278,618997880
+"2026-12-04T21:17:05.645+09:00","os thread creation","Other",35282,88733015
+"2026-12-04T21:17:05.645+09:00","cleanup of aborted process","Other",11,139560
+"2026-12-04T21:17:05.645+09:00","process diagnostic dump","Other",20,18700
+"2026-12-04T21:17:05.645+09:00","DLM cross inst call completion","Other",5641,887174
+"2026-12-04T21:17:05.645+09:00","enq: CF - contention","Other",1393,18236760
+"2026-12-04T21:17:05.645+09:00","latch: cache buffers lru chain","Other",299,59619
+"2026-12-04T21:17:05.645+09:00","buffer deadlock","Other",95,3086
+"2026-12-04T21:17:05.645+09:00","enq: CR - block range reuse ckpt","Other",20086,64929653
+"2026-12-04T21:17:05.645+09:00","LGWR wait for redo copy","Other",38497,1043711
+"2026-12-04T21:17:05.645+09:00","latch: redo allocation","Other",709,165604
+"2026-12-04T21:17:05.645+09:00","LGWR any worker group","Other",103177,82619237
+"2026-12-04T21:17:05.645+09:00","LGWR all worker groups","Other",43753,19741385
+"2026-12-04T21:17:05.645+09:00","LGWR worker group ordering","Other",10290,6156183
+"2026-12-04T21:17:05.645+09:00","datafile move cleanup during resize","Other",51,1537
+"2026-12-04T21:17:05.645+09:00","transaction","Other",10,139
+"2026-12-04T21:17:05.645+09:00","latch: undo global data","Other",3,1604
+"2026-12-04T21:17:05.645+09:00","enq: TX - contention","Other",143,1794431
+"2026-12-04T21:17:05.645+09:00","enq: US - contention","Other",1,1028
+"2026-12-04T21:17:05.645+09:00","latch: lob segment hash table latch","Other",1,236
+"2026-12-04T21:17:05.645+09:00","enq: FB - contention","Other",44,27637
+"2026-12-04T21:17:05.645+09:00","instance state change","Other",2,157
+"2026-12-04T21:17:05.645+09:00","Compression analysis","Other",47604,79669
+"2026-12-04T21:17:05.645+09:00","kksfbc child completion","Other",57,2214501
+"2026-12-04T21:17:05.645+09:00","enq: CU - contention","Other",1,712
+"2026-12-04T21:17:05.645+09:00","Failed Logon Delay","Other",206,206065877
+"2026-12-04T21:17:05.645+09:00","BFILE open","Other",2,123
+"2026-12-04T21:17:05.645+09:00","CSS initialization","Other",81,56892
+"2026-12-04T21:17:05.645+09:00","ADR file lock","Other",7130,279225
+"2026-12-04T21:17:05.645+09:00","ADR block file read","Other",19301,6686429
+"2026-12-04T21:17:05.645+09:00","ADR block file write","Other",5462,3087212
+"2026-12-04T21:17:05.645+09:00","optimizer stats update retry","Other",46,9005750
+"2026-12-04T21:17:05.645+09:00","PX Deq: Join ACK","Other",6,12565
+"2026-12-04T21:17:05.645+09:00","PX Deq: Signal ACK EXT","Other",6,8333
+"2026-12-04T21:17:05.645+09:00","PX Deq: Slave Session Stats","Other",12,911
+"2026-12-04T21:17:05.645+09:00","enq: PS - contention","Other",6,2149
+"2026-12-04T21:17:05.645+09:00","AQPC: new master","Other",2,10
+"2026-12-04T21:17:05.645+09:00","AQ Background Master: slave start","Other",4,11642
+"2026-12-04T21:17:05.645+09:00","Data Guard Broker Wait","Other",240,1212
+"2026-12-04T21:17:05.645+09:00","ASM file metadata operation","Other",80,5577
+"2026-12-04T21:17:05.645+09:00","AWR Flush","Other",3821,11632
+"2026-12-04T21:17:05.645+09:00","enq: JG - queue lock","Other",1394,2022374
+"2026-12-04T21:17:05.645+09:00","enq: JG - q mem clnup lck","Other",1,23
+"2026-12-04T21:17:15.671+09:00","Parameter File I/O","User I/O",96,59874
+"2026-12-04T21:17:15.671+09:00","Disk file operations I/O","User I/O",51746,3545541
+"2026-12-04T21:17:15.671+09:00","Disk file Mirror/Media Repair Write","User I/O",1,1425
+"2026-12-04T21:17:15.671+09:00","direct path sync","User I/O",1436,2774371
+"2026-12-04T21:17:15.671+09:00","Data file init write","User I/O",742,228488
+"2026-12-04T21:17:15.671+09:00","Log archive I/O","System I/O",1,4
+"2026-12-04T21:17:15.671+09:00","OFS operation completion","Administrative",1,177
+"2026-12-04T21:17:15.671+09:00","control file sequential read","System I/O",16838145,161459129
+"2026-12-04T21:17:15.671+09:00","control file parallel write","System I/O",2321465,21876712260
+"2026-12-04T21:17:15.671+09:00","latch: cache buffers chains","Concurrency",2152,177026
+"2026-12-04T21:17:15.671+09:00","local write wait","User I/O",4222,15393574
+"2026-12-04T21:17:15.671+09:00","checkpoint completed","Configuration",1,45723
+"2026-12-04T21:17:15.671+09:00","buffer busy waits","Concurrency",35623,4847345
+"2026-12-04T21:17:15.671+09:00","read by other session","User I/O",530,1367984
+"2026-12-04T21:17:15.671+09:00","recovery read","System I/O",6,9433
+"2026-12-04T21:17:15.671+09:00","enq: RO - fast object reuse","Application",12294,43319145
+"2026-12-04T21:17:15.671+09:00","enq: KO - fast object checkpoint","Application",343,64456257
+"2026-12-04T21:17:15.671+09:00","log file sequential read","System I/O",4672,47399
+"2026-12-04T21:17:15.671+09:00","log file single write","System I/O",4664,4288200
+"2026-12-04T21:17:15.671+09:00","log file parallel write","System I/O",1364515,2258972447
+"2026-12-04T21:17:15.671+09:00","latch: redo writing","Configuration",1,96
+"2026-12-04T21:17:15.671+09:00","latch: redo copy","Configuration",127,17104
+"2026-12-04T21:17:15.671+09:00","log file switch (checkpoint incomplete)","Configuration",2464,1866907503
+"2026-12-04T21:17:15.671+09:00","log file switch completion","Configuration",3962,143264976
+"2026-12-04T21:17:15.671+09:00","log file sync","Commit",370628,812828720
+"2026-12-04T21:17:15.671+09:00","db file sequential read","User I/O",6469843,52865481
+"2026-12-04T21:17:15.671+09:00","db file scattered read","User I/O",774659,13540045
+"2026-12-04T21:17:15.671+09:00","db file single write","User I/O",18707,20983300
+"2026-12-04T21:17:15.671+09:00","db file async I/O submit","System I/O",323710,2688605734
+"2026-12-04T21:17:15.671+09:00","db file parallel read","User I/O",7415,677319
+"2026-12-04T21:17:15.671+09:00","direct path read","User I/O",9805735,533527660
+"2026-12-04T21:17:15.671+09:00","direct path read temp","User I/O",20914470,668667591
+"2026-12-04T21:17:15.671+09:00","direct path write","User I/O",16148,22566704
+"2026-12-04T21:17:15.671+09:00","direct path write temp","User I/O",20481657,14414020678
+"2026-12-04T21:17:15.671+09:00","undo segment extension","Configuration",1418,20780940
+"2026-12-04T21:17:15.671+09:00","enq: TX - row lock contention","Application",200,23693790
+"2026-12-04T21:17:15.671+09:00","enq: TX - index contention","Concurrency",498,259081
+"2026-12-04T21:17:15.671+09:00","latch: In memory undo latch","Concurrency",74,27801
+"2026-12-04T21:17:15.671+09:00","enq: HW - contention","Configuration",40,43394
+"2026-12-04T21:17:15.671+09:00","sort segment request","Configuration",1,1000106
+"2026-12-04T21:17:15.671+09:00","enq: SQ - contention","Configuration",8636,11234025
+"2026-12-04T21:17:15.671+09:00","index (re)build lock or pin object","Administrative",996,9202
+"2026-12-04T21:17:15.671+09:00","row cache mutex","Concurrency",3162,469577
+"2026-12-04T21:17:15.671+09:00","row cache lock","Concurrency",118,20732
+"2026-12-04T21:17:15.671+09:00","row cache read","Concurrency",1,10
+"2026-12-04T21:17:15.671+09:00","cursor: mutex X","Concurrency",25,10904
+"2026-12-04T21:17:15.671+09:00","cursor: mutex S","Concurrency",5,5429
+"2026-12-04T21:17:15.671+09:00","cursor: pin X","Concurrency",2,8
+"2026-12-04T21:17:15.671+09:00","cursor: pin S","Concurrency",113,124175
+"2026-12-04T21:17:15.671+09:00","cursor: pin S wait on X","Concurrency",220,1895534034
+"2026-12-04T21:17:15.671+09:00","latch: shared pool","Concurrency",24087,10621198
+"2026-12-04T21:17:15.671+09:00","library cache lock","Concurrency",82,1225588
+"2026-12-04T21:17:15.671+09:00","library cache load lock","Concurrency",266,1438942
+"2026-12-04T21:17:15.671+09:00","library cache: mutex X","Concurrency",6952,2396491
+"2026-12-04T21:17:15.671+09:00","library cache: bucket mutex X","Concurrency",91,113860
+"2026-12-04T21:17:15.671+09:00","resmgr:cpu quantum","Scheduler",271293,2687383957
+"2026-12-04T21:17:15.671+09:00","resmgr:internal state change","Concurrency",65,6522668
+"2026-12-04T21:17:15.671+09:00","utl_file I/O","User I/O",315,4474
+"2026-12-04T21:17:15.671+09:00","SQL*Net message to client","Network",21117264,52649147
+"2026-12-04T21:17:15.671+09:00","SQL*Net more data to client","Network",2413695,95788435
+"2026-12-04T21:17:15.671+09:00","SQL*Net more data from client","Network",38003,582692
+"2026-12-04T21:17:15.671+09:00","SQL*Net break/reset to client","Application",4544,279016450
+"2026-12-04T21:17:15.671+09:00","latch free","Other",5199360,2909285631
+"2026-12-04T21:17:15.671+09:00","wait list latch free","Other",167,188525
+"2026-12-04T21:17:15.671+09:00","latch: call allocation","Other",7,338
+"2026-12-04T21:17:15.671+09:00","latch: session allocation","Other",4,3414
+"2026-12-04T21:17:15.671+09:00","enq: CI - contention","Other",1,96
+"2026-12-04T21:17:15.671+09:00","enq: PR - contention","Other",20,519656
+"2026-12-04T21:17:15.671+09:00","oradebug request completion","Other",14836,76999071
+"2026-12-04T21:17:15.671+09:00","PGA memory operation","Other",7826719,362970430
+"2026-12-04T21:17:15.671+09:00","latch: messages","Other",67,3227
+"2026-12-04T21:17:15.671+09:00","rdbms ipc reply","Other",1353,263419
+"2026-12-04T21:17:15.671+09:00","latch: enqueue hash chains","Other",117,49481
+"2026-12-04T21:17:15.671+09:00","asynch descriptor resize","Other",39875,361804
+"2026-12-04T21:17:15.671+09:00","resmgr:plan change","Other",3,673015
+"2026-12-04T21:17:15.671+09:00","reliable message","Other",33901,4202478
+"2026-12-04T21:17:15.671+09:00","KSV master wait","Other",413005,18165384
+"2026-12-04T21:17:15.671+09:00","enq: PV - syncstart","Other",8,302556
+"2026-12-04T21:17:15.671+09:00","latch: active service list","Other",103,3312
+"2026-12-04T21:17:15.671+09:00","oracle thread bootstrap","Other",35278,618997880
+"2026-12-04T21:17:15.671+09:00","os thread creation","Other",35282,88733015
+"2026-12-04T21:17:15.671+09:00","cleanup of aborted process","Other",11,139560
+"2026-12-04T21:17:15.671+09:00","process diagnostic dump","Other",20,18700
+"2026-12-04T21:17:15.671+09:00","DLM cross inst call completion","Other",5641,887174
+"2026-12-04T21:17:15.671+09:00","enq: CF - contention","Other",1393,18236760
+"2026-12-04T21:17:15.671+09:00","latch: cache buffers lru chain","Other",299,59619
+"2026-12-04T21:17:15.671+09:00","buffer deadlock","Other",95,3086
+"2026-12-04T21:17:15.671+09:00","enq: CR - block range reuse ckpt","Other",20086,64929653
+"2026-12-04T21:17:15.671+09:00","LGWR wait for redo copy","Other",38497,1043711
+"2026-12-04T21:17:15.671+09:00","latch: redo allocation","Other",709,165604
+"2026-12-04T21:17:15.671+09:00","LGWR any worker group","Other",103177,82619237
+"2026-12-04T21:17:15.671+09:00","LGWR all worker groups","Other",43753,19741385
+"2026-12-04T21:17:15.671+09:00","LGWR worker group ordering","Other",10290,6156183
+"2026-12-04T21:17:15.671+09:00","datafile move cleanup during resize","Other",51,1537
+"2026-12-04T21:17:15.671+09:00","transaction","Other",10,139
+"2026-12-04T21:17:15.671+09:00","latch: undo global data","Other",3,1604
+"2026-12-04T21:17:15.671+09:00","enq: TX - contention","Other",143,1794431
+"2026-12-04T21:17:15.671+09:00","enq: US - contention","Other",1,1028
+"2026-12-04T21:17:15.671+09:00","latch: lob segment hash table latch","Other",1,236
+"2026-12-04T21:17:15.671+09:00","enq: FB - contention","Other",44,27637
+"2026-12-04T21:17:15.671+09:00","instance state change","Other",2,157
+"2026-12-04T21:17:15.671+09:00","Compression analysis","Other",47604,79669
+"2026-12-04T21:17:15.671+09:00","kksfbc child completion","Other",57,2214501
+"2026-12-04T21:17:15.671+09:00","enq: CU - contention","Other",1,712
+"2026-12-04T21:17:15.671+09:00","Failed Logon Delay","Other",206,206065877
+"2026-12-04T21:17:15.671+09:00","BFILE open","Other",2,123
+"2026-12-04T21:17:15.671+09:00","CSS initialization","Other",81,56892
+"2026-12-04T21:17:15.671+09:00","ADR file lock","Other",7130,279225
+"2026-12-04T21:17:15.671+09:00","ADR block file read","Other",19301,6686429
+"2026-12-04T21:17:15.671+09:00","ADR block file write","Other",5462,3087212
+"2026-12-04T21:17:15.671+09:00","optimizer stats update retry","Other",46,9005750
+"2026-12-04T21:17:15.671+09:00","PX Deq: Join ACK","Other",6,12565
+"2026-12-04T21:17:15.671+09:00","PX Deq: Signal ACK EXT","Other",6,8333
+"2026-12-04T21:17:15.671+09:00","PX Deq: Slave Session Stats","Other",12,911
+"2026-12-04T21:17:15.671+09:00","enq: PS - contention","Other",6,2149
+"2026-12-04T21:17:15.671+09:00","AQPC: new master","Other",2,10
+"2026-12-04T21:17:15.671+09:00","AQ Background Master: slave start","Other",4,11642
+"2026-12-04T21:17:15.671+09:00","Data Guard Broker Wait","Other",240,1212
+"2026-12-04T21:17:15.671+09:00","ASM file metadata operation","Other",80,5577
+"2026-12-04T21:17:15.671+09:00","AWR Flush","Other",3821,11632
+"2026-12-04T21:17:15.671+09:00","enq: JG - queue lock","Other",1394,2022374
+"2026-12-04T21:17:15.671+09:00","enq: JG - q mem clnup lck","Other",1,23
+"2026-12-04T21:17:25.695+09:00","Parameter File I/O","User I/O",96,59874
+"2026-12-04T21:17:25.695+09:00","Disk file operations I/O","User I/O",51748,3545624
+"2026-12-04T21:17:25.695+09:00","Disk file Mirror/Media Repair Write","User I/O",1,1425
+"2026-12-04T21:17:25.695+09:00","direct path sync","User I/O",1436,2774371
+"2026-12-04T21:17:25.695+09:00","Data file init write","User I/O",742,228488
+"2026-12-04T21:17:25.695+09:00","Log archive I/O","System I/O",1,4
+"2026-12-04T21:17:25.695+09:00","OFS operation completion","Administrative",1,177
+"2026-12-04T21:17:25.695+09:00","control file sequential read","System I/O",16838173,161459366
+"2026-12-04T21:17:25.695+09:00","control file parallel write","System I/O",2321468,21876726554
+"2026-12-04T21:17:25.695+09:00","latch: cache buffers chains","Concurrency",2152,177026
+"2026-12-04T21:17:25.695+09:00","local write wait","User I/O",4222,15393574
+"2026-12-04T21:17:25.695+09:00","checkpoint completed","Configuration",1,45723
+"2026-12-04T21:17:25.695+09:00","buffer busy waits","Concurrency",35623,4847345
+"2026-12-04T21:17:25.695+09:00","read by other session","User I/O",530,1367984
+"2026-12-04T21:17:25.695+09:00","recovery read","System I/O",6,9433
+"2026-12-04T21:17:25.695+09:00","enq: RO - fast object reuse","Application",12294,43319145
+"2026-12-04T21:17:25.695+09:00","enq: KO - fast object checkpoint","Application",343,64456257
+"2026-12-04T21:17:25.695+09:00","log file sequential read","System I/O",4672,47399
+"2026-12-04T21:17:25.695+09:00","log file single write","System I/O",4664,4288200
+"2026-12-04T21:17:25.695+09:00","log file parallel write","System I/O",1364535,2259038423
+"2026-12-04T21:17:25.695+09:00","latch: redo writing","Configuration",1,96
+"2026-12-04T21:17:25.695+09:00","latch: redo copy","Configuration",127,17104
+"2026-12-04T21:17:25.695+09:00","log file switch (checkpoint incomplete)","Configuration",2464,1866907503
+"2026-12-04T21:17:25.695+09:00","log file switch completion","Configuration",3962,143264976
+"2026-12-04T21:17:25.695+09:00","log file sync","Commit",370648,812896864
+"2026-12-04T21:17:25.695+09:00","db file sequential read","User I/O",6469843,52865481
+"2026-12-04T21:17:25.695+09:00","db file scattered read","User I/O",774659,13540045
+"2026-12-04T21:17:25.695+09:00","db file single write","User I/O",18707,20983300
+"2026-12-04T21:17:25.695+09:00","db file async I/O submit","System I/O",323710,2688605734
+"2026-12-04T21:17:25.695+09:00","db file parallel read","User I/O",7415,677319
+"2026-12-04T21:17:25.695+09:00","direct path read","User I/O",9805735,533527660
+"2026-12-04T21:17:25.695+09:00","direct path read temp","User I/O",20914470,668667591
+"2026-12-04T21:17:25.695+09:00","direct path write","User I/O",16148,22566704
+"2026-12-04T21:17:25.695+09:00","direct path write temp","User I/O",20481657,14414020678
+"2026-12-04T21:17:25.695+09:00","undo segment extension","Configuration",1418,20780940
+"2026-12-04T21:17:25.695+09:00","enq: TX - row lock contention","Application",200,23693790
+"2026-12-04T21:17:25.695+09:00","enq: TX - index contention","Concurrency",498,259081
+"2026-12-04T21:17:25.695+09:00","latch: In memory undo latch","Concurrency",74,27801
+"2026-12-04T21:17:25.695+09:00","enq: HW - contention","Configuration",40,43394
+"2026-12-04T21:17:25.695+09:00","sort segment request","Configuration",1,1000106
+"2026-12-04T21:17:25.695+09:00","enq: SQ - contention","Configuration",8636,11234025
+"2026-12-04T21:17:25.695+09:00","index (re)build lock or pin object","Administrative",996,9202
+"2026-12-04T21:17:25.695+09:00","row cache mutex","Concurrency",3162,469577
+"2026-12-04T21:17:25.695+09:00","row cache lock","Concurrency",118,20732
+"2026-12-04T21:17:25.695+09:00","row cache read","Concurrency",1,10
+"2026-12-04T21:17:25.695+09:00","cursor: mutex X","Concurrency",25,10904
+"2026-12-04T21:17:25.695+09:00","cursor: mutex S","Concurrency",5,5429
+"2026-12-04T21:17:25.695+09:00","cursor: pin X","Concurrency",2,8
+"2026-12-04T21:17:25.695+09:00","cursor: pin S","Concurrency",113,124175
+"2026-12-04T21:17:25.695+09:00","cursor: pin S wait on X","Concurrency",220,1895534034
+"2026-12-04T21:17:25.695+09:00","latch: shared pool","Concurrency",24087,10621198
+"2026-12-04T21:17:25.695+09:00","library cache lock","Concurrency",82,1225588
+"2026-12-04T21:17:25.695+09:00","library cache load lock","Concurrency",266,1438942
+"2026-12-04T21:17:25.695+09:00","library cache: mutex X","Concurrency",6952,2396491
+"2026-12-04T21:17:25.695+09:00","library cache: bucket mutex X","Concurrency",91,113860
+"2026-12-04T21:17:25.695+09:00","resmgr:cpu quantum","Scheduler",271293,2687383957
+"2026-12-04T21:17:25.695+09:00","resmgr:internal state change","Concurrency",65,6522668
+"2026-12-04T21:17:25.695+09:00","utl_file I/O","User I/O",315,4474
+"2026-12-04T21:17:25.695+09:00","SQL*Net message to client","Network",21117794,52650121
+"2026-12-04T21:17:25.695+09:00","SQL*Net more data to client","Network",2413695,95788435
+"2026-12-04T21:17:25.695+09:00","SQL*Net more data from client","Network",38003,582692
+"2026-12-04T21:17:25.695+09:00","SQL*Net break/reset to client","Application",4544,279016450
+"2026-12-04T21:17:25.695+09:00","latch free","Other",5199372,2909294110
+"2026-12-04T21:17:25.695+09:00","wait list latch free","Other",167,188525
+"2026-12-04T21:17:25.695+09:00","latch: call allocation","Other",7,338
+"2026-12-04T21:17:25.695+09:00","latch: session allocation","Other",4,3414
+"2026-12-04T21:17:25.695+09:00","enq: CI - contention","Other",1,96
+"2026-12-04T21:17:25.695+09:00","enq: PR - contention","Other",20,519656
+"2026-12-04T21:17:25.695+09:00","oradebug request completion","Other",14836,76999071
+"2026-12-04T21:17:25.695+09:00","PGA memory operation","Other",7826724,362970550
+"2026-12-04T21:17:25.695+09:00","latch: messages","Other",67,3227
+"2026-12-04T21:17:25.695+09:00","rdbms ipc reply","Other",1353,263419
+"2026-12-04T21:17:25.695+09:00","latch: enqueue hash chains","Other",117,49481
+"2026-12-04T21:17:25.695+09:00","asynch descriptor resize","Other",39875,361804
+"2026-12-04T21:17:25.695+09:00","resmgr:plan change","Other",3,673015
+"2026-12-04T21:17:25.695+09:00","reliable message","Other",33901,4202478
+"2026-12-04T21:17:25.695+09:00","KSV master wait","Other",413005,18165384
+"2026-12-04T21:17:25.695+09:00","enq: PV - syncstart","Other",8,302556
+"2026-12-04T21:17:25.695+09:00","latch: active service list","Other",103,3312
+"2026-12-04T21:17:25.695+09:00","oracle thread bootstrap","Other",35278,618997880
+"2026-12-04T21:17:25.695+09:00","os thread creation","Other",35282,88733015
+"2026-12-04T21:17:25.695+09:00","cleanup of aborted process","Other",11,139560
+"2026-12-04T21:17:25.695+09:00","process diagnostic dump","Other",20,18700
+"2026-12-04T21:17:25.695+09:00","DLM cross inst call completion","Other",5641,887174
+"2026-12-04T21:17:25.695+09:00","enq: CF - contention","Other",1393,18236760
+"2026-12-04T21:17:25.695+09:00","latch: cache buffers lru chain","Other",299,59619
+"2026-12-04T21:17:25.695+09:00","buffer deadlock","Other",95,3086
+"2026-12-04T21:17:25.695+09:00","enq: CR - block range reuse ckpt","Other",20086,64929653
+"2026-12-04T21:17:25.695+09:00","LGWR wait for redo copy","Other",38497,1043711
+"2026-12-04T21:17:25.695+09:00","latch: redo allocation","Other",709,165604
+"2026-12-04T21:17:25.695+09:00","LGWR any worker group","Other",103177,82619237
+"2026-12-04T21:17:25.695+09:00","LGWR all worker groups","Other",43758,19759298
+"2026-12-04T21:17:25.695+09:00","LGWR worker group ordering","Other",10290,6156183
+"2026-12-04T21:17:25.695+09:00","datafile move cleanup during resize","Other",51,1537
+"2026-12-04T21:17:25.695+09:00","transaction","Other",10,139
+"2026-12-04T21:17:25.695+09:00","latch: undo global data","Other",3,1604
+"2026-12-04T21:17:25.695+09:00","enq: TX - contention","Other",143,1794431
+"2026-12-04T21:17:25.695+09:00","enq: US - contention","Other",1,1028
+"2026-12-04T21:17:25.695+09:00","latch: lob segment hash table latch","Other",1,236
+"2026-12-04T21:17:25.695+09:00","enq: FB - contention","Other",44,27637
+"2026-12-04T21:17:25.695+09:00","instance state change","Other",2,157
+"2026-12-04T21:17:25.695+09:00","Compression analysis","Other",47604,79669
+"2026-12-04T21:17:25.695+09:00","kksfbc child completion","Other",57,2214501
+"2026-12-04T21:17:25.695+09:00","enq: CU - contention","Other",1,712
+"2026-12-04T21:17:25.695+09:00","Failed Logon Delay","Other",206,206065877
+"2026-12-04T21:17:25.695+09:00","BFILE open","Other",2,123
+"2026-12-04T21:17:25.695+09:00","CSS initialization","Other",81,56892
+"2026-12-04T21:17:25.695+09:00","ADR file lock","Other",7130,279225
+"2026-12-04T21:17:25.695+09:00","ADR block file read","Other",19301,6686429
+"2026-12-04T21:17:25.695+09:00","ADR block file write","Other",5462,3087212
+"2026-12-04T21:17:25.695+09:00","optimizer stats update retry","Other",46,9005750
+"2026-12-04T21:17:25.695+09:00","PX Deq: Join ACK","Other",6,12565
+"2026-12-04T21:17:25.695+09:00","PX Deq: Signal ACK EXT","Other",6,8333
+"2026-12-04T21:17:25.695+09:00","PX Deq: Slave Session Stats","Other",12,911
+"2026-12-04T21:17:25.695+09:00","enq: PS - contention","Other",6,2149
+"2026-12-04T21:17:25.695+09:00","AQPC: new master","Other",2,10
+"2026-12-04T21:17:25.695+09:00","AQ Background Master: slave start","Other",4,11642
+"2026-12-04T21:17:25.695+09:00","Data Guard Broker Wait","Other",240,1212
+"2026-12-04T21:17:25.695+09:00","ASM file metadata operation","Other",80,5577
+"2026-12-04T21:17:25.695+09:00","AWR Flush","Other",3821,11632
+"2026-12-04T21:17:25.695+09:00","enq: JG - queue lock","Other",1394,2022374
+"2026-12-04T21:17:25.695+09:00","enq: JG - q mem clnup lck","Other",1,23
+"2026-12-04T21:17:35.721+09:00","Parameter File I/O","User I/O",96,59874
+"2026-12-04T21:17:35.721+09:00","Disk file operations I/O","User I/O",51748,3545624
+"2026-12-04T21:17:35.721+09:00","Disk file Mirror/Media Repair Write","User I/O",1,1425
+"2026-12-04T21:17:35.721+09:00","direct path sync","User I/O",1436,2774371
+"2026-12-04T21:17:35.721+09:00","Data file init write","User I/O",742,228488
+"2026-12-04T21:17:35.721+09:00","Log archive I/O","System I/O",1,4
+"2026-12-04T21:17:35.721+09:00","OFS operation completion","Administrative",1,177
+"2026-12-04T21:17:35.721+09:00","control file sequential read","System I/O",16838213,161459793
+"2026-12-04T21:17:35.721+09:00","control file parallel write","System I/O",2321472,21876743564
+"2026-12-04T21:17:35.721+09:00","latch: cache buffers chains","Concurrency",2152,177026
+"2026-12-04T21:17:35.721+09:00","local write wait","User I/O",4222,15393574
+"2026-12-04T21:17:35.721+09:00","checkpoint completed","Configuration",1,45723
+"2026-12-04T21:17:35.721+09:00","buffer busy waits","Concurrency",35623,4847345
+"2026-12-04T21:17:35.721+09:00","read by other session","User I/O",530,1367984
+"2026-12-04T21:17:35.721+09:00","recovery read","System I/O",6,9433
+"2026-12-04T21:17:35.721+09:00","enq: RO - fast object reuse","Application",12294,43319145
+"2026-12-04T21:17:35.721+09:00","enq: KO - fast object checkpoint","Application",343,64456257
+"2026-12-04T21:17:35.721+09:00","log file sequential read","System I/O",4672,47399
+"2026-12-04T21:17:35.721+09:00","log file single write","System I/O",4664,4288200
+"2026-12-04T21:17:35.721+09:00","log file parallel write","System I/O",1364551,2259082614
+"2026-12-04T21:17:35.721+09:00","latch: redo writing","Configuration",1,96
+"2026-12-04T21:17:35.721+09:00","latch: redo copy","Configuration",127,17104
+"2026-12-04T21:17:35.721+09:00","log file switch (checkpoint incomplete)","Configuration",2464,1866907503
+"2026-12-04T21:17:35.721+09:00","log file switch completion","Configuration",3962,143264976
+"2026-12-04T21:17:35.721+09:00","log file sync","Commit",370664,812942679
+"2026-12-04T21:17:35.721+09:00","db file sequential read","User I/O",6469843,52865481
+"2026-12-04T21:17:35.721+09:00","db file scattered read","User I/O",774659,13540045
+"2026-12-04T21:17:35.721+09:00","db file single write","User I/O",18707,20983300
+"2026-12-04T21:17:35.721+09:00","db file async I/O submit","System I/O",323710,2688605734
+"2026-12-04T21:17:35.721+09:00","db file parallel read","User I/O",7415,677319
+"2026-12-04T21:17:35.721+09:00","direct path read","User I/O",9805735,533527660
+"2026-12-04T21:17:35.721+09:00","direct path read temp","User I/O",20914470,668667591
+"2026-12-04T21:17:35.721+09:00","direct path write","User I/O",16148,22566704
+"2026-12-04T21:17:35.721+09:00","direct path write temp","User I/O",20481657,14414020678
+"2026-12-04T21:17:35.721+09:00","undo segment extension","Configuration",1418,20780940
+"2026-12-04T21:17:35.721+09:00","enq: TX - row lock contention","Application",200,23693790
+"2026-12-04T21:17:35.721+09:00","enq: TX - index contention","Concurrency",498,259081
+"2026-12-04T21:17:35.721+09:00","latch: In memory undo latch","Concurrency",74,27801
+"2026-12-04T21:17:35.721+09:00","enq: HW - contention","Configuration",40,43394
+"2026-12-04T21:17:35.721+09:00","sort segment request","Configuration",1,1000106
+"2026-12-04T21:17:35.721+09:00","enq: SQ - contention","Configuration",8636,11234025
+"2026-12-04T21:17:35.721+09:00","index (re)build lock or pin object","Administrative",996,9202
+"2026-12-04T21:17:35.721+09:00","row cache mutex","Concurrency",3162,469577
+"2026-12-04T21:17:35.721+09:00","row cache lock","Concurrency",118,20732
+"2026-12-04T21:17:35.721+09:00","row cache read","Concurrency",1,10
+"2026-12-04T21:17:35.721+09:00","cursor: mutex X","Concurrency",25,10904
+"2026-12-04T21:17:35.721+09:00","cursor: mutex S","Concurrency",5,5429
+"2026-12-04T21:17:35.721+09:00","cursor: pin X","Concurrency",2,8
+"2026-12-04T21:17:35.721+09:00","cursor: pin S","Concurrency",113,124175
+"2026-12-04T21:17:35.721+09:00","cursor: pin S wait on X","Concurrency",220,1895534034
+"2026-12-04T21:17:35.721+09:00","latch: shared pool","Concurrency",24087,10621198
+"2026-12-04T21:17:35.721+09:00","library cache lock","Concurrency",82,1225588
+"2026-12-04T21:17:35.721+09:00","library cache load lock","Concurrency",266,1438942
+"2026-12-04T21:17:35.721+09:00","library cache: mutex X","Concurrency",6952,2396491
+"2026-12-04T21:17:35.721+09:00","library cache: bucket mutex X","Concurrency",91,113860
+"2026-12-04T21:17:35.721+09:00","resmgr:cpu quantum","Scheduler",271293,2687383957
+"2026-12-04T21:17:35.721+09:00","resmgr:internal state change","Concurrency",65,6522668
+"2026-12-04T21:17:35.721+09:00","utl_file I/O","User I/O",315,4474
+"2026-12-04T21:17:35.721+09:00","SQL*Net message to client","Network",21118248,52650900
+"2026-12-04T21:17:35.721+09:00","SQL*Net more data to client","Network",2413695,95788435
+"2026-12-04T21:17:35.721+09:00","SQL*Net more data from client","Network",38003,582692
+"2026-12-04T21:17:35.721+09:00","SQL*Net break/reset to client","Application",4544,279016450
+"2026-12-04T21:17:35.721+09:00","latch free","Other",5199384,2909303608
+"2026-12-04T21:17:35.721+09:00","wait list latch free","Other",167,188525
+"2026-12-04T21:17:35.721+09:00","latch: call allocation","Other",7,338
+"2026-12-04T21:17:35.721+09:00","latch: session allocation","Other",4,3414
+"2026-12-04T21:17:35.721+09:00","enq: CI - contention","Other",1,96
+"2026-12-04T21:17:35.721+09:00","enq: PR - contention","Other",20,519656
+"2026-12-04T21:17:35.721+09:00","oradebug request completion","Other",14836,76999071
+"2026-12-04T21:17:35.721+09:00","PGA memory operation","Other",7826727,362970584
+"2026-12-04T21:17:35.721+09:00","latch: messages","Other",67,3227
+"2026-12-04T21:17:35.721+09:00","rdbms ipc reply","Other",1353,263419
+"2026-12-04T21:17:35.721+09:00","latch: enqueue hash chains","Other",117,49481
+"2026-12-04T21:17:35.721+09:00","asynch descriptor resize","Other",39875,361804
+"2026-12-04T21:17:35.721+09:00","resmgr:plan change","Other",3,673015
+"2026-12-04T21:17:35.721+09:00","reliable message","Other",33901,4202478
+"2026-12-04T21:17:35.721+09:00","KSV master wait","Other",413005,18165384
+"2026-12-04T21:17:35.721+09:00","enq: PV - syncstart","Other",8,302556
+"2026-12-04T21:17:35.721+09:00","latch: active service list","Other",103,3312
+"2026-12-04T21:17:35.721+09:00","oracle thread bootstrap","Other",35278,618997880
+"2026-12-04T21:17:35.721+09:00","os thread creation","Other",35282,88733015
+"2026-12-04T21:17:35.721+09:00","cleanup of aborted process","Other",11,139560
+"2026-12-04T21:17:35.721+09:00","process diagnostic dump","Other",20,18700
+"2026-12-04T21:17:35.721+09:00","DLM cross inst call completion","Other",5641,887174
+"2026-12-04T21:17:35.721+09:00","enq: CF - contention","Other",1393,18236760
+"2026-12-04T21:17:35.721+09:00","latch: cache buffers lru chain","Other",299,59619
+"2026-12-04T21:17:35.721+09:00","buffer deadlock","Other",95,3086
+"2026-12-04T21:17:35.721+09:00","enq: CR - block range reuse ckpt","Other",20086,64929653
+"2026-12-04T21:17:35.721+09:00","LGWR wait for redo copy","Other",38497,1043711
+"2026-12-04T21:17:35.721+09:00","latch: redo allocation","Other",709,165604
+"2026-12-04T21:17:35.721+09:00","LGWR any worker group","Other",103177,82619237
+"2026-12-04T21:17:35.721+09:00","LGWR all worker groups","Other",43759,19762687
+"2026-12-04T21:17:35.721+09:00","LGWR worker group ordering","Other",10290,6156183
+"2026-12-04T21:17:35.721+09:00","datafile move cleanup during resize","Other",51,1537
+"2026-12-04T21:17:35.721+09:00","transaction","Other",10,139
+"2026-12-04T21:17:35.721+09:00","latch: undo global data","Other",3,1604
+"2026-12-04T21:17:35.721+09:00","enq: TX - contention","Other",143,1794431
+"2026-12-04T21:17:35.721+09:00","enq: US - contention","Other",1,1028
+"2026-12-04T21:17:35.721+09:00","latch: lob segment hash table latch","Other",1,236
+"2026-12-04T21:17:35.721+09:00","enq: FB - contention","Other",44,27637
+"2026-12-04T21:17:35.721+09:00","instance state change","Other",2,157
+"2026-12-04T21:17:35.721+09:00","Compression analysis","Other",47604,79669
+"2026-12-04T21:17:35.721+09:00","kksfbc child completion","Other",57,2214501
+"2026-12-04T21:17:35.721+09:00","enq: CU - contention","Other",1,712
+"2026-12-04T21:17:35.721+09:00","Failed Logon Delay","Other",206,206065877
+"2026-12-04T21:17:35.721+09:00","BFILE open","Other",2,123
+"2026-12-04T21:17:35.721+09:00","CSS initialization","Other",81,56892
+"2026-12-04T21:17:35.721+09:00","ADR file lock","Other",7130,279225
+"2026-12-04T21:17:35.721+09:00","ADR block file read","Other",19301,6686429
+"2026-12-04T21:17:35.721+09:00","ADR block file write","Other",5462,3087212
+"2026-12-04T21:17:35.721+09:00","optimizer stats update retry","Other",46,9005750
+"2026-12-04T21:17:35.721+09:00","PX Deq: Join ACK","Other",6,12565
+"2026-12-04T21:17:35.721+09:00","PX Deq: Signal ACK EXT","Other",6,8333
+"2026-12-04T21:17:35.721+09:00","PX Deq: Slave Session Stats","Other",12,911
+"2026-12-04T21:17:35.721+09:00","enq: PS - contention","Other",6,2149
+"2026-12-04T21:17:35.721+09:00","AQPC: new master","Other",2,10
+"2026-12-04T21:17:35.721+09:00","AQ Background Master: slave start","Other",4,11642
+"2026-12-04T21:17:35.721+09:00","Data Guard Broker Wait","Other",240,1212
+"2026-12-04T21:17:35.721+09:00","ASM file metadata operation","Other",80,5577
+"2026-12-04T21:17:35.721+09:00","AWR Flush","Other",3821,11632
+"2026-12-04T21:17:35.721+09:00","enq: JG - queue lock","Other",1394,2022374
+"2026-12-04T21:17:35.721+09:00","enq: JG - q mem clnup lck","Other",1,23
+"2026-12-04T21:17:45.749+09:00","Parameter File I/O","User I/O",96,59874
+"2026-12-04T21:17:45.749+09:00","Disk file operations I/O","User I/O",51748,3545624
+"2026-12-04T21:17:45.749+09:00","Disk file Mirror/Media Repair Write","User I/O",1,1425
+"2026-12-04T21:17:45.749+09:00","direct path sync","User I/O",1436,2774371
+"2026-12-04T21:17:45.749+09:00","Data file init write","User I/O",742,228488
+"2026-12-04T21:17:45.749+09:00","Log archive I/O","System I/O",1,4
+"2026-12-04T21:17:45.749+09:00","OFS operation completion","Administrative",1,177
+"2026-12-04T21:17:45.749+09:00","control file sequential read","System I/O",16838241,161460086
+"2026-12-04T21:17:45.749+09:00","control file parallel write","System I/O",2321475,21876759997
+"2026-12-04T21:17:45.749+09:00","latch: cache buffers chains","Concurrency",2152,177026
+"2026-12-04T21:17:45.749+09:00","local write wait","User I/O",4222,15393574
+"2026-12-04T21:17:45.749+09:00","checkpoint completed","Configuration",1,45723
+"2026-12-04T21:17:45.749+09:00","buffer busy waits","Concurrency",35623,4847345
+"2026-12-04T21:17:45.749+09:00","read by other session","User I/O",530,1367984
+"2026-12-04T21:17:45.749+09:00","recovery read","System I/O",6,9433
+"2026-12-04T21:17:45.749+09:00","enq: RO - fast object reuse","Application",12294,43319145
+"2026-12-04T21:17:45.749+09:00","enq: KO - fast object checkpoint","Application",343,64456257
+"2026-12-04T21:17:45.749+09:00","log file sequential read","System I/O",4672,47399
+"2026-12-04T21:17:45.749+09:00","log file single write","System I/O",4664,4288200
+"2026-12-04T21:17:45.749+09:00","log file parallel write","System I/O",1364551,2259082614
+"2026-12-04T21:17:45.749+09:00","latch: redo writing","Configuration",1,96
+"2026-12-04T21:17:45.749+09:00","latch: redo copy","Configuration",127,17104
+"2026-12-04T21:17:45.749+09:00","log file switch (checkpoint incomplete)","Configuration",2464,1866907503
+"2026-12-04T21:17:45.749+09:00","log file switch completion","Configuration",3962,143264976
+"2026-12-04T21:17:45.749+09:00","log file sync","Commit",370664,812942679
+"2026-12-04T21:17:45.749+09:00","db file sequential read","User I/O",6469843,52865481
+"2026-12-04T21:17:45.749+09:00","db file scattered read","User I/O",774659,13540045
+"2026-12-04T21:17:45.749+09:00","db file single write","User I/O",18707,20983300
+"2026-12-04T21:17:45.749+09:00","db file async I/O submit","System I/O",323710,2688605734
+"2026-12-04T21:17:45.749+09:00","db file parallel read","User I/O",7415,677319
+"2026-12-04T21:17:45.749+09:00","direct path read","User I/O",9805735,533527660
+"2026-12-04T21:17:45.749+09:00","direct path read temp","User I/O",20914470,668667591
+"2026-12-04T21:17:45.749+09:00","direct path write","User I/O",16148,22566704
+"2026-12-04T21:17:45.749+09:00","direct path write temp","User I/O",20481657,14414020678
+"2026-12-04T21:17:45.749+09:00","undo segment extension","Configuration",1418,20780940
+"2026-12-04T21:17:45.749+09:00","enq: TX - row lock contention","Application",200,23693790
+"2026-12-04T21:17:45.749+09:00","enq: TX - index contention","Concurrency",498,259081
+"2026-12-04T21:17:45.749+09:00","latch: In memory undo latch","Concurrency",74,27801
+"2026-12-04T21:17:45.749+09:00","enq: HW - contention","Configuration",40,43394
+"2026-12-04T21:17:45.749+09:00","sort segment request","Configuration",1,1000106
+"2026-12-04T21:17:45.749+09:00","enq: SQ - contention","Configuration",8636,11234025
+"2026-12-04T21:17:45.749+09:00","index (re)build lock or pin object","Administrative",996,9202
+"2026-12-04T21:17:45.749+09:00","row cache mutex","Concurrency",3162,469577
+"2026-12-04T21:17:45.749+09:00","row cache lock","Concurrency",118,20732
+"2026-12-04T21:17:45.749+09:00","row cache read","Concurrency",1,10
+"2026-12-04T21:17:45.749+09:00","cursor: mutex X","Concurrency",25,10904
+"2026-12-04T21:17:45.749+09:00","cursor: mutex S","Concurrency",5,5429
+"2026-12-04T21:17:45.749+09:00","cursor: pin X","Concurrency",2,8
+"2026-12-04T21:17:45.749+09:00","cursor: pin S","Concurrency",113,124175
+"2026-12-04T21:17:45.749+09:00","cursor: pin S wait on X","Concurrency",220,1895534034
+"2026-12-04T21:17:45.749+09:00","latch: shared pool","Concurrency",24087,10621198
+"2026-12-04T21:17:45.749+09:00","library cache lock","Concurrency",82,1225588
+"2026-12-04T21:17:45.749+09:00","library cache load lock","Concurrency",266,1438942
+"2026-12-04T21:17:45.749+09:00","library cache: mutex X","Concurrency",6952,2396491
+"2026-12-04T21:17:45.749+09:00","library cache: bucket mutex X","Concurrency",91,113860
+"2026-12-04T21:17:45.749+09:00","resmgr:cpu quantum","Scheduler",271294,2687384121
+"2026-12-04T21:17:45.749+09:00","resmgr:internal state change","Concurrency",65,6522668
+"2026-12-04T21:17:45.749+09:00","utl_file I/O","User I/O",315,4474
+"2026-12-04T21:17:45.749+09:00","SQL*Net message to client","Network",21118300,52651038
+"2026-12-04T21:17:45.749+09:00","SQL*Net more data to client","Network",2413695,95788435
+"2026-12-04T21:17:45.749+09:00","SQL*Net more data from client","Network",38003,582692
+"2026-12-04T21:17:45.749+09:00","SQL*Net break/reset to client","Application",4544,279016450
+"2026-12-04T21:17:45.749+09:00","latch free","Other",5199402,2909321467
+"2026-12-04T21:17:45.749+09:00","wait list latch free","Other",167,188525
+"2026-12-04T21:17:45.749+09:00","latch: call allocation","Other",7,338
+"2026-12-04T21:17:45.749+09:00","latch: session allocation","Other",4,3414
+"2026-12-04T21:17:45.749+09:00","enq: CI - contention","Other",1,96
+"2026-12-04T21:17:45.749+09:00","enq: PR - contention","Other",20,519656
+"2026-12-04T21:17:45.749+09:00","oradebug request completion","Other",14836,76999071
+"2026-12-04T21:17:45.749+09:00","PGA memory operation","Other",7826727,362970584
+"2026-12-04T21:17:45.749+09:00","latch: messages","Other",67,3227
+"2026-12-04T21:17:45.749+09:00","rdbms ipc reply","Other",1353,263419
+"2026-12-04T21:17:45.749+09:00","latch: enqueue hash chains","Other",117,49481
+"2026-12-04T21:17:45.749+09:00","asynch descriptor resize","Other",39875,361804
+"2026-12-04T21:17:45.749+09:00","resmgr:plan change","Other",3,673015
+"2026-12-04T21:17:45.749+09:00","reliable message","Other",33901,4202478
+"2026-12-04T21:17:45.749+09:00","KSV master wait","Other",413005,18165384
+"2026-12-04T21:17:45.749+09:00","enq: PV - syncstart","Other",8,302556
+"2026-12-04T21:17:45.749+09:00","latch: active service list","Other",103,3312
+"2026-12-04T21:17:45.749+09:00","oracle thread bootstrap","Other",35278,618997880
+"2026-12-04T21:17:45.749+09:00","os thread creation","Other",35282,88733015
+"2026-12-04T21:17:45.749+09:00","cleanup of aborted process","Other",11,139560
+"2026-12-04T21:17:45.749+09:00","process diagnostic dump","Other",20,18700
+"2026-12-04T21:17:45.749+09:00","DLM cross inst call completion","Other",5641,887174
+"2026-12-04T21:17:45.749+09:00","enq: CF - contention","Other",1393,18236760
+"2026-12-04T21:17:45.749+09:00","latch: cache buffers lru chain","Other",299,59619
+"2026-12-04T21:17:45.749+09:00","buffer deadlock","Other",95,3086
+"2026-12-04T21:17:45.749+09:00","enq: CR - block range reuse ckpt","Other",20086,64929653
+"2026-12-04T21:17:45.749+09:00","LGWR wait for redo copy","Other",38497,1043711
+"2026-12-04T21:17:45.749+09:00","latch: redo allocation","Other",709,165604
+"2026-12-04T21:17:45.749+09:00","LGWR any worker group","Other",103177,82619237
+"2026-12-04T21:17:45.749+09:00","LGWR all worker groups","Other",43759,19762687
+"2026-12-04T21:17:45.749+09:00","LGWR worker group ordering","Other",10290,6156183
+"2026-12-04T21:17:45.749+09:00","datafile move cleanup during resize","Other",51,1537
+"2026-12-04T21:17:45.749+09:00","transaction","Other",10,139
+"2026-12-04T21:17:45.749+09:00","latch: undo global data","Other",3,1604
+"2026-12-04T21:17:45.749+09:00","enq: TX - contention","Other",143,1794431
+"2026-12-04T21:17:45.749+09:00","enq: US - contention","Other",1,1028
+"2026-12-04T21:17:45.749+09:00","latch: lob segment hash table latch","Other",1,236
+"2026-12-04T21:17:45.749+09:00","enq: FB - contention","Other",44,27637
+"2026-12-04T21:17:45.749+09:00","instance state change","Other",2,157
+"2026-12-04T21:17:45.749+09:00","Compression analysis","Other",47604,79669
+"2026-12-04T21:17:45.749+09:00","kksfbc child completion","Other",57,2214501
+"2026-12-04T21:17:45.749+09:00","enq: CU - contention","Other",1,712
+"2026-12-04T21:17:45.749+09:00","Failed Logon Delay","Other",206,206065877
+"2026-12-04T21:17:45.749+09:00","BFILE open","Other",2,123
+"2026-12-04T21:17:45.749+09:00","CSS initialization","Other",81,56892
+"2026-12-04T21:17:45.749+09:00","ADR file lock","Other",7130,279225
+"2026-12-04T21:17:45.749+09:00","ADR block file read","Other",19301,6686429
+"2026-12-04T21:17:45.749+09:00","ADR block file write","Other",5462,3087212
+"2026-12-04T21:17:45.749+09:00","optimizer stats update retry","Other",46,9005750
+"2026-12-04T21:17:45.749+09:00","PX Deq: Join ACK","Other",6,12565
+"2026-12-04T21:17:45.749+09:00","PX Deq: Signal ACK EXT","Other",6,8333
+"2026-12-04T21:17:45.749+09:00","PX Deq: Slave Session Stats","Other",12,911
+"2026-12-04T21:17:45.749+09:00","enq: PS - contention","Other",6,2149
+"2026-12-04T21:17:45.749+09:00","AQPC: new master","Other",2,10
+"2026-12-04T21:17:45.749+09:00","AQ Background Master: slave start","Other",4,11642
+"2026-12-04T21:17:45.749+09:00","Data Guard Broker Wait","Other",240,1212
+"2026-12-04T21:17:45.749+09:00","ASM file metadata operation","Other",80,5577
+"2026-12-04T21:17:45.749+09:00","AWR Flush","Other",3821,11632
+"2026-12-04T21:17:45.749+09:00","enq: JG - queue lock","Other",1394,2022374
+"2026-12-04T21:17:45.749+09:00","enq: JG - q mem clnup lck","Other",1,23
+"2026-12-04T21:17:55.773+09:00","Parameter File I/O","User I/O",96,59874
+"2026-12-04T21:17:55.773+09:00","Disk file operations I/O","User I/O",51748,3545624
+"2026-12-04T21:17:55.773+09:00","Disk file Mirror/Media Repair Write","User I/O",1,1425
+"2026-12-04T21:17:55.773+09:00","direct path sync","User I/O",1436,2774371
+"2026-12-04T21:17:55.773+09:00","Data file init write","User I/O",742,228488
+"2026-12-04T21:17:55.773+09:00","Log archive I/O","System I/O",1,4
+"2026-12-04T21:17:55.773+09:00","OFS operation completion","Administrative",1,177
+"2026-12-04T21:17:55.773+09:00","control file sequential read","System I/O",16838269,161460395
+"2026-12-04T21:17:55.773+09:00","control file parallel write","System I/O",2321478,21876773274
+"2026-12-04T21:17:55.773+09:00","latch: cache buffers chains","Concurrency",2152,177026
+"2026-12-04T21:17:55.773+09:00","local write wait","User I/O",4222,15393574
+"2026-12-04T21:17:55.773+09:00","checkpoint completed","Configuration",1,45723
+"2026-12-04T21:17:55.773+09:00","buffer busy waits","Concurrency",35623,4847345
+"2026-12-04T21:17:55.773+09:00","read by other session","User I/O",530,1367984
+"2026-12-04T21:17:55.773+09:00","recovery read","System I/O",6,9433
+"2026-12-04T21:17:55.773+09:00","enq: RO - fast object reuse","Application",12294,43319145
+"2026-12-04T21:17:55.773+09:00","enq: KO - fast object checkpoint","Application",343,64456257
+"2026-12-04T21:17:55.773+09:00","log file sequential read","System I/O",4672,47399
+"2026-12-04T21:17:55.773+09:00","log file single write","System I/O",4664,4288200
+"2026-12-04T21:17:55.773+09:00","log file parallel write","System I/O",1364551,2259082614
+"2026-12-04T21:17:55.773+09:00","latch: redo writing","Configuration",1,96
+"2026-12-04T21:17:55.773+09:00","latch: redo copy","Configuration",127,17104
+"2026-12-04T21:17:55.773+09:00","log file switch (checkpoint incomplete)","Configuration",2464,1866907503
+"2026-12-04T21:17:55.773+09:00","log file switch completion","Configuration",3962,143264976
+"2026-12-04T21:17:55.773+09:00","log file sync","Commit",370664,812942679
+"2026-12-04T21:17:55.773+09:00","db file sequential read","User I/O",6469843,52865481
+"2026-12-04T21:17:55.773+09:00","db file scattered read","User I/O",774659,13540045
+"2026-12-04T21:17:55.773+09:00","db file single write","User I/O",18707,20983300
+"2026-12-04T21:17:55.773+09:00","db file async I/O submit","System I/O",323710,2688605734
+"2026-12-04T21:17:55.773+09:00","db file parallel read","User I/O",7415,677319
+"2026-12-04T21:17:55.773+09:00","direct path read","User I/O",9805735,533527660
+"2026-12-04T21:17:55.773+09:00","direct path read temp","User I/O",20914470,668667591
+"2026-12-04T21:17:55.773+09:00","direct path write","User I/O",16148,22566704
+"2026-12-04T21:17:55.773+09:00","direct path write temp","User I/O",20481657,14414020678
+"2026-12-04T21:17:55.773+09:00","undo segment extension","Configuration",1418,20780940
+"2026-12-04T21:17:55.773+09:00","enq: TX - row lock contention","Application",200,23693790
+"2026-12-04T21:17:55.773+09:00","enq: TX - index contention","Concurrency",498,259081
+"2026-12-04T21:17:55.773+09:00","latch: In memory undo latch","Concurrency",74,27801
+"2026-12-04T21:17:55.773+09:00","enq: HW - contention","Configuration",40,43394
+"2026-12-04T21:17:55.773+09:00","sort segment request","Configuration",1,1000106
+"2026-12-04T21:17:55.773+09:00","enq: SQ - contention","Configuration",8636,11234025
+"2026-12-04T21:17:55.773+09:00","index (re)build lock or pin object","Administrative",996,9202
+"2026-12-04T21:17:55.773+09:00","row cache mutex","Concurrency",3162,469577
+"2026-12-04T21:17:55.773+09:00","row cache lock","Concurrency",118,20732
+"2026-12-04T21:17:55.773+09:00","row cache read","Concurrency",1,10
+"2026-12-04T21:17:55.773+09:00","cursor: mutex X","Concurrency",25,10904
+"2026-12-04T21:17:55.773+09:00","cursor: mutex S","Concurrency",5,5429
+"2026-12-04T21:17:55.773+09:00","cursor: pin X","Concurrency",2,8
+"2026-12-04T21:17:55.773+09:00","cursor: pin S","Concurrency",113,124175
+"2026-12-04T21:17:55.773+09:00","cursor: pin S wait on X","Concurrency",220,1895534034
+"2026-12-04T21:17:55.773+09:00","latch: shared pool","Concurrency",24087,10621198
+"2026-12-04T21:17:55.773+09:00","library cache lock","Concurrency",82,1225588
+"2026-12-04T21:17:55.773+09:00","library cache load lock","Concurrency",266,1438942
+"2026-12-04T21:17:55.773+09:00","library cache: mutex X","Concurrency",6952,2396491
+"2026-12-04T21:17:55.773+09:00","library cache: bucket mutex X","Concurrency",91,113860
+"2026-12-04T21:17:55.773+09:00","resmgr:cpu quantum","Scheduler",271294,2687384121
+"2026-12-04T21:17:55.773+09:00","resmgr:internal state change","Concurrency",65,6522668
+"2026-12-04T21:17:55.773+09:00","utl_file I/O","User I/O",315,4474
+"2026-12-04T21:17:55.773+09:00","SQL*Net message to client","Network",21118354,52651167
+"2026-12-04T21:17:55.773+09:00","SQL*Net more data to client","Network",2413695,95788435
+"2026-12-04T21:17:55.773+09:00","SQL*Net more data from client","Network",38003,582692
+"2026-12-04T21:17:55.773+09:00","SQL*Net break/reset to client","Application",4544,279016450
+"2026-12-04T21:17:55.773+09:00","latch free","Other",5199414,2909330701
+"2026-12-04T21:17:55.773+09:00","wait list latch free","Other",167,188525
+"2026-12-04T21:17:55.773+09:00","latch: call allocation","Other",7,338
+"2026-12-04T21:17:55.773+09:00","latch: session allocation","Other",4,3414
+"2026-12-04T21:17:55.773+09:00","enq: CI - contention","Other",1,96
+"2026-12-04T21:17:55.773+09:00","enq: PR - contention","Other",20,519656
+"2026-12-04T21:17:55.773+09:00","oradebug request completion","Other",14836,76999071
+"2026-12-04T21:17:55.773+09:00","PGA memory operation","Other",7826727,362970584
+"2026-12-04T21:17:55.773+09:00","latch: messages","Other",67,3227
+"2026-12-04T21:17:55.773+09:00","rdbms ipc reply","Other",1353,263419
+"2026-12-04T21:17:55.773+09:00","latch: enqueue hash chains","Other",117,49481
+"2026-12-04T21:17:55.773+09:00","asynch descriptor resize","Other",39875,361804
+"2026-12-04T21:17:55.773+09:00","resmgr:plan change","Other",3,673015
+"2026-12-04T21:17:55.773+09:00","reliable message","Other",33901,4202478
+"2026-12-04T21:17:55.773+09:00","KSV master wait","Other",413005,18165384
+"2026-12-04T21:17:55.773+09:00","enq: PV - syncstart","Other",8,302556
+"2026-12-04T21:17:55.773+09:00","latch: active service list","Other",103,3312
+"2026-12-04T21:17:55.773+09:00","oracle thread bootstrap","Other",35278,618997880
+"2026-12-04T21:17:55.773+09:00","os thread creation","Other",35282,88733015
+"2026-12-04T21:17:55.773+09:00","cleanup of aborted process","Other",11,139560
+"2026-12-04T21:17:55.773+09:00","process diagnostic dump","Other",20,18700
+"2026-12-04T21:17:55.773+09:00","DLM cross inst call completion","Other",5641,887174
+"2026-12-04T21:17:55.773+09:00","enq: CF - contention","Other",1393,18236760
+"2026-12-04T21:17:55.773+09:00","latch: cache buffers lru chain","Other",299,59619
+"2026-12-04T21:17:55.773+09:00","buffer deadlock","Other",95,3086
+"2026-12-04T21:17:55.773+09:00","enq: CR - block range reuse ckpt","Other",20086,64929653
+"2026-12-04T21:17:55.773+09:00","LGWR wait for redo copy","Other",38497,1043711
+"2026-12-04T21:17:55.773+09:00","latch: redo allocation","Other",709,165604
+"2026-12-04T21:17:55.773+09:00","LGWR any worker group","Other",103177,82619237
+"2026-12-04T21:17:55.773+09:00","LGWR all worker groups","Other",43759,19762687
+"2026-12-04T21:17:55.773+09:00","LGWR worker group ordering","Other",10290,6156183
+"2026-12-04T21:17:55.773+09:00","datafile move cleanup during resize","Other",51,1537
+"2026-12-04T21:17:55.773+09:00","transaction","Other",10,139
+"2026-12-04T21:17:55.773+09:00","latch: undo global data","Other",3,1604
+"2026-12-04T21:17:55.773+09:00","enq: TX - contention","Other",143,1794431
+"2026-12-04T21:17:55.773+09:00","enq: US - contention","Other",1,1028
+"2026-12-04T21:17:55.773+09:00","latch: lob segment hash table latch","Other",1,236
+"2026-12-04T21:17:55.773+09:00","enq: FB - contention","Other",44,27637
+"2026-12-04T21:17:55.773+09:00","instance state change","Other",2,157
+"2026-12-04T21:17:55.773+09:00","Compression analysis","Other",47604,79669
+"2026-12-04T21:17:55.773+09:00","kksfbc child completion","Other",57,2214501
+"2026-12-04T21:17:55.773+09:00","enq: CU - contention","Other",1,712
+"2026-12-04T21:17:55.773+09:00","Failed Logon Delay","Other",206,206065877
+"2026-12-04T21:17:55.773+09:00","BFILE open","Other",2,123
+"2026-12-04T21:17:55.773+09:00","CSS initialization","Other",81,56892
+"2026-12-04T21:17:55.773+09:00","ADR file lock","Other",7130,279225
+"2026-12-04T21:17:55.773+09:00","ADR block file read","Other",19301,6686429
+"2026-12-04T21:17:55.773+09:00","ADR block file write","Other",5462,3087212
+"2026-12-04T21:17:55.773+09:00","optimizer stats update retry","Other",46,9005750
+"2026-12-04T21:17:55.773+09:00","PX Deq: Join ACK","Other",6,12565
+"2026-12-04T21:17:55.773+09:00","PX Deq: Signal ACK EXT","Other",6,8333
+"2026-12-04T21:17:55.773+09:00","PX Deq: Slave Session Stats","Other",12,911
+"2026-12-04T21:17:55.773+09:00","enq: PS - contention","Other",6,2149
+"2026-12-04T21:17:55.773+09:00","AQPC: new master","Other",2,10
+"2026-12-04T21:17:55.773+09:00","AQ Background Master: slave start","Other",4,11642
+"2026-12-04T21:17:55.773+09:00","Data Guard Broker Wait","Other",240,1212
+"2026-12-04T21:17:55.773+09:00","ASM file metadata operation","Other",80,5577
+"2026-12-04T21:17:55.773+09:00","AWR Flush","Other",3821,11632
+"2026-12-04T21:17:55.773+09:00","enq: JG - queue lock","Other",1394,2022374
+"2026-12-04T21:17:55.773+09:00","enq: JG - q mem clnup lck","Other",1,23
+"2026-12-04T21:18:05.797+09:00","Parameter File I/O","User I/O",96,59874
+"2026-12-04T21:18:05.797+09:00","Disk file operations I/O","User I/O",51748,3545624
+"2026-12-04T21:18:05.797+09:00","Disk file Mirror/Media Repair Write","User I/O",1,1425
+"2026-12-04T21:18:05.797+09:00","direct path sync","User I/O",1436,2774371
+"2026-12-04T21:18:05.797+09:00","Data file init write","User I/O",742,228488
+"2026-12-04T21:18:05.797+09:00","Log archive I/O","System I/O",1,4
+"2026-12-04T21:18:05.797+09:00","OFS operation completion","Administrative",1,177
+"2026-12-04T21:18:05.797+09:00","control file sequential read","System I/O",16838319,161460971
+"2026-12-04T21:18:05.797+09:00","control file parallel write","System I/O",2321490,21876924917
+"2026-12-04T21:18:05.797+09:00","latch: cache buffers chains","Concurrency",2152,177026
+"2026-12-04T21:18:05.797+09:00","local write wait","User I/O",4222,15393574
+"2026-12-04T21:18:05.797+09:00","checkpoint completed","Configuration",1,45723
+"2026-12-04T21:18:05.797+09:00","buffer busy waits","Concurrency",35623,4847345
+"2026-12-04T21:18:05.797+09:00","read by other session","User I/O",530,1367984
+"2026-12-04T21:18:05.797+09:00","recovery read","System I/O",6,9433
+"2026-12-04T21:18:05.797+09:00","enq: RO - fast object reuse","Application",12294,43319145
+"2026-12-04T21:18:05.797+09:00","enq: KO - fast object checkpoint","Application",343,64456257
+"2026-12-04T21:18:05.797+09:00","log file sequential read","System I/O",4672,47399
+"2026-12-04T21:18:05.797+09:00","log file single write","System I/O",4664,4288200
+"2026-12-04T21:18:05.797+09:00","log file parallel write","System I/O",1364553,2259084439
+"2026-12-04T21:18:05.797+09:00","latch: redo writing","Configuration",1,96
+"2026-12-04T21:18:05.797+09:00","latch: redo copy","Configuration",127,17104
+"2026-12-04T21:18:05.797+09:00","log file switch (checkpoint incomplete)","Configuration",2464,1866907503
+"2026-12-04T21:18:05.797+09:00","log file switch completion","Configuration",3962,143264976
+"2026-12-04T21:18:05.797+09:00","log file sync","Commit",370664,812942679
+"2026-12-04T21:18:05.797+09:00","db file sequential read","User I/O",6469843,52865481
+"2026-12-04T21:18:05.797+09:00","db file scattered read","User I/O",774659,13540045
+"2026-12-04T21:18:05.797+09:00","db file single write","User I/O",18707,20983300
+"2026-12-04T21:18:05.797+09:00","db file async I/O submit","System I/O",323710,2688605734
+"2026-12-04T21:18:05.797+09:00","db file parallel read","User I/O",7415,677319
+"2026-12-04T21:18:05.797+09:00","direct path read","User I/O",9805735,533527660
+"2026-12-04T21:18:05.797+09:00","direct path read temp","User I/O",20914470,668667591
+"2026-12-04T21:18:05.797+09:00","direct path write","User I/O",16148,22566704
+"2026-12-04T21:18:05.797+09:00","direct path write temp","User I/O",20481657,14414020678
+"2026-12-04T21:18:05.797+09:00","undo segment extension","Configuration",1418,20780940
+"2026-12-04T21:18:05.797+09:00","enq: TX - row lock contention","Application",200,23693790
+"2026-12-04T21:18:05.797+09:00","enq: TX - index contention","Concurrency",498,259081
+"2026-12-04T21:18:05.797+09:00","latch: In memory undo latch","Concurrency",74,27801
+"2026-12-04T21:18:05.797+09:00","enq: HW - contention","Configuration",40,43394
+"2026-12-04T21:18:05.797+09:00","sort segment request","Configuration",1,1000106
+"2026-12-04T21:18:05.797+09:00","enq: SQ - contention","Configuration",8636,11234025
+"2026-12-04T21:18:05.797+09:00","index (re)build lock or pin object","Administrative",996,9202
+"2026-12-04T21:18:05.797+09:00","row cache mutex","Concurrency",3162,469577
+"2026-12-04T21:18:05.797+09:00","row cache lock","Concurrency",118,20732
+"2026-12-04T21:18:05.797+09:00","row cache read","Concurrency",1,10
+"2026-12-04T21:18:05.797+09:00","cursor: mutex X","Concurrency",25,10904
+"2026-12-04T21:18:05.797+09:00","cursor: mutex S","Concurrency",5,5429
+"2026-12-04T21:18:05.797+09:00","cursor: pin X","Concurrency",2,8
+"2026-12-04T21:18:05.797+09:00","cursor: pin S","Concurrency",113,124175
+"2026-12-04T21:18:05.797+09:00","cursor: pin S wait on X","Concurrency",220,1895534034
+"2026-12-04T21:18:05.797+09:00","latch: shared pool","Concurrency",24087,10621198
+"2026-12-04T21:18:05.797+09:00","library cache lock","Concurrency",82,1225588
+"2026-12-04T21:18:05.797+09:00","library cache load lock","Concurrency",266,1438942
+"2026-12-04T21:18:05.797+09:00","library cache: mutex X","Concurrency",6952,2396491
+"2026-12-04T21:18:05.797+09:00","library cache: bucket mutex X","Concurrency",91,113860
+"2026-12-04T21:18:05.797+09:00","resmgr:cpu quantum","Scheduler",271294,2687384121
+"2026-12-04T21:18:05.797+09:00","resmgr:internal state change","Concurrency",65,6522668
+"2026-12-04T21:18:05.797+09:00","utl_file I/O","User I/O",315,4474
+"2026-12-04T21:18:05.797+09:00","SQL*Net message to client","Network",21118405,52651263
+"2026-12-04T21:18:05.797+09:00","SQL*Net more data to client","Network",2413695,95788435
+"2026-12-04T21:18:05.797+09:00","SQL*Net more data from client","Network",38003,582692
+"2026-12-04T21:18:05.797+09:00","SQL*Net break/reset to client","Application",4544,279016450
+"2026-12-04T21:18:05.797+09:00","latch free","Other",5199426,2909341971
+"2026-12-04T21:18:05.797+09:00","wait list latch free","Other",167,188525
+"2026-12-04T21:18:05.797+09:00","latch: call allocation","Other",7,338
+"2026-12-04T21:18:05.797+09:00","latch: session allocation","Other",4,3414
+"2026-12-04T21:18:05.797+09:00","enq: CI - contention","Other",1,96
+"2026-12-04T21:18:05.797+09:00","enq: PR - contention","Other",20,519656
+"2026-12-04T21:18:05.797+09:00","oradebug request completion","Other",14836,76999071
+"2026-12-04T21:18:05.797+09:00","PGA memory operation","Other",7826727,362970584
+"2026-12-04T21:18:05.797+09:00","latch: messages","Other",67,3227
+"2026-12-04T21:18:05.797+09:00","rdbms ipc reply","Other",1353,263419
+"2026-12-04T21:18:05.797+09:00","latch: enqueue hash chains","Other",117,49481
+"2026-12-04T21:18:05.797+09:00","asynch descriptor resize","Other",39875,361804
+"2026-12-04T21:18:05.797+09:00","resmgr:plan change","Other",3,673015
+"2026-12-04T21:18:05.797+09:00","reliable message","Other",33901,4202478
+"2026-12-04T21:18:05.797+09:00","KSV master wait","Other",413009,18165520
+"2026-12-04T21:18:05.797+09:00","enq: PV - syncstart","Other",8,302556
+"2026-12-04T21:18:05.797+09:00","latch: active service list","Other",103,3312
+"2026-12-04T21:18:05.797+09:00","oracle thread bootstrap","Other",35278,618997880
+"2026-12-04T21:18:05.797+09:00","os thread creation","Other",35282,88733015
+"2026-12-04T21:18:05.797+09:00","cleanup of aborted process","Other",11,139560
+"2026-12-04T21:18:05.797+09:00","process diagnostic dump","Other",20,18700
+"2026-12-04T21:18:05.797+09:00","DLM cross inst call completion","Other",5641,887174
+"2026-12-04T21:18:05.797+09:00","enq: CF - contention","Other",1393,18236760
+"2026-12-04T21:18:05.797+09:00","latch: cache buffers lru chain","Other",299,59619
+"2026-12-04T21:18:05.797+09:00","buffer deadlock","Other",95,3086
+"2026-12-04T21:18:05.797+09:00","enq: CR - block range reuse ckpt","Other",20086,64929653
+"2026-12-04T21:18:05.797+09:00","LGWR wait for redo copy","Other",38497,1043711
+"2026-12-04T21:18:05.797+09:00","latch: redo allocation","Other",709,165604
+"2026-12-04T21:18:05.797+09:00","LGWR any worker group","Other",103177,82619237
+"2026-12-04T21:18:05.797+09:00","LGWR all worker groups","Other",43759,19762687
+"2026-12-04T21:18:05.797+09:00","LGWR worker group ordering","Other",10290,6156183
+"2026-12-04T21:18:05.797+09:00","datafile move cleanup during resize","Other",51,1537
+"2026-12-04T21:18:05.797+09:00","transaction","Other",10,139
+"2026-12-04T21:18:05.797+09:00","latch: undo global data","Other",3,1604
+"2026-12-04T21:18:05.797+09:00","enq: TX - contention","Other",143,1794431
+"2026-12-04T21:18:05.797+09:00","enq: US - contention","Other",1,1028
+"2026-12-04T21:18:05.797+09:00","latch: lob segment hash table latch","Other",1,236
+"2026-12-04T21:18:05.797+09:00","enq: FB - contention","Other",44,27637
+"2026-12-04T21:18:05.797+09:00","instance state change","Other",2,157
+"2026-12-04T21:18:05.797+09:00","Compression analysis","Other",47604,79669
+"2026-12-04T21:18:05.797+09:00","kksfbc child completion","Other",57,2214501
+"2026-12-04T21:18:05.797+09:00","enq: CU - contention","Other",1,712
+"2026-12-04T21:18:05.797+09:00","Failed Logon Delay","Other",206,206065877
+"2026-12-04T21:18:05.797+09:00","BFILE open","Other",2,123
+"2026-12-04T21:18:05.797+09:00","CSS initialization","Other",81,56892
+"2026-12-04T21:18:05.797+09:00","ADR file lock","Other",7130,279225
+"2026-12-04T21:18:05.797+09:00","ADR block file read","Other",19301,6686429
+"2026-12-04T21:18:05.797+09:00","ADR block file write","Other",5462,3087212
+"2026-12-04T21:18:05.797+09:00","optimizer stats update retry","Other",46,9005750
+"2026-12-04T21:18:05.797+09:00","PX Deq: Join ACK","Other",6,12565
+"2026-12-04T21:18:05.797+09:00","PX Deq: Signal ACK EXT","Other",6,8333
+"2026-12-04T21:18:05.797+09:00","PX Deq: Slave Session Stats","Other",12,911
+"2026-12-04T21:18:05.797+09:00","enq: PS - contention","Other",6,2149
+"2026-12-04T21:18:05.797+09:00","AQPC: new master","Other",2,10
+"2026-12-04T21:18:05.797+09:00","AQ Background Master: slave start","Other",4,11642
+"2026-12-04T21:18:05.797+09:00","Data Guard Broker Wait","Other",240,1212
+"2026-12-04T21:18:05.797+09:00","ASM file metadata operation","Other",80,5577
+"2026-12-04T21:18:05.797+09:00","AWR Flush","Other",3821,11632
+"2026-12-04T21:18:05.797+09:00","enq: JG - queue lock","Other",1394,2022374
+"2026-12-04T21:18:05.797+09:00","enq: JG - q mem clnup lck","Other",1,23
+"2026-12-04T21:18:15.823+09:00","Parameter File I/O","User I/O",96,59874
+"2026-12-04T21:18:15.823+09:00","Disk file operations I/O","User I/O",51748,3545624
+"2026-12-04T21:18:15.823+09:00","Disk file Mirror/Media Repair Write","User I/O",1,1425
+"2026-12-04T21:18:15.823+09:00","direct path sync","User I/O",1436,2774371
+"2026-12-04T21:18:15.823+09:00","Data file init write","User I/O",742,228488
+"2026-12-04T21:18:15.823+09:00","Log archive I/O","System I/O",1,4
+"2026-12-04T21:18:15.823+09:00","OFS operation completion","Administrative",1,177
+"2026-12-04T21:18:15.823+09:00","control file sequential read","System I/O",16838347,161461210
+"2026-12-04T21:18:15.823+09:00","control file parallel write","System I/O",2321493,21876939874
+"2026-12-04T21:18:15.823+09:00","latch: cache buffers chains","Concurrency",2152,177026
+"2026-12-04T21:18:15.823+09:00","local write wait","User I/O",4222,15393574
+"2026-12-04T21:18:15.823+09:00","checkpoint completed","Configuration",1,45723
+"2026-12-04T21:18:15.823+09:00","buffer busy waits","Concurrency",35623,4847345
+"2026-12-04T21:18:15.823+09:00","read by other session","User I/O",530,1367984
+"2026-12-04T21:18:15.823+09:00","recovery read","System I/O",6,9433
+"2026-12-04T21:18:15.823+09:00","enq: RO - fast object reuse","Application",12294,43319145
+"2026-12-04T21:18:15.823+09:00","enq: KO - fast object checkpoint","Application",343,64456257
+"2026-12-04T21:18:15.823+09:00","log file sequential read","System I/O",4672,47399
+"2026-12-04T21:18:15.823+09:00","log file single write","System I/O",4664,4288200
+"2026-12-04T21:18:15.823+09:00","log file parallel write","System I/O",1364553,2259084439
+"2026-12-04T21:18:15.823+09:00","latch: redo writing","Configuration",1,96
+"2026-12-04T21:18:15.823+09:00","latch: redo copy","Configuration",127,17104
+"2026-12-04T21:18:15.823+09:00","log file switch (checkpoint incomplete)","Configuration",2464,1866907503
+"2026-12-04T21:18:15.823+09:00","log file switch completion","Configuration",3962,143264976
+"2026-12-04T21:18:15.823+09:00","log file sync","Commit",370664,812942679
+"2026-12-04T21:18:15.823+09:00","db file sequential read","User I/O",6469843,52865481
+"2026-12-04T21:18:15.823+09:00","db file scattered read","User I/O",774659,13540045
+"2026-12-04T21:18:15.823+09:00","db file single write","User I/O",18707,20983300
+"2026-12-04T21:18:15.823+09:00","db file async I/O submit","System I/O",323710,2688605734
+"2026-12-04T21:18:15.823+09:00","db file parallel read","User I/O",7415,677319
+"2026-12-04T21:18:15.823+09:00","direct path read","User I/O",9805735,533527660
+"2026-12-04T21:18:15.823+09:00","direct path read temp","User I/O",20914470,668667591
+"2026-12-04T21:18:15.823+09:00","direct path write","User I/O",16148,22566704
+"2026-12-04T21:18:15.823+09:00","direct path write temp","User I/O",20481657,14414020678
+"2026-12-04T21:18:15.823+09:00","undo segment extension","Configuration",1418,20780940
+"2026-12-04T21:18:15.823+09:00","enq: TX - row lock contention","Application",200,23693790
+"2026-12-04T21:18:15.823+09:00","enq: TX - index contention","Concurrency",498,259081
+"2026-12-04T21:18:15.823+09:00","latch: In memory undo latch","Concurrency",74,27801
+"2026-12-04T21:18:15.823+09:00","enq: HW - contention","Configuration",40,43394
+"2026-12-04T21:18:15.823+09:00","sort segment request","Configuration",1,1000106
+"2026-12-04T21:18:15.823+09:00","enq: SQ - contention","Configuration",8636,11234025
+"2026-12-04T21:18:15.823+09:00","index (re)build lock or pin object","Administrative",996,9202
+"2026-12-04T21:18:15.823+09:00","row cache mutex","Concurrency",3162,469577
+"2026-12-04T21:18:15.823+09:00","row cache lock","Concurrency",118,20732
+"2026-12-04T21:18:15.823+09:00","row cache read","Concurrency",1,10
+"2026-12-04T21:18:15.823+09:00","cursor: mutex X","Concurrency",25,10904
+"2026-12-04T21:18:15.823+09:00","cursor: mutex S","Concurrency",5,5429
+"2026-12-04T21:18:15.823+09:00","cursor: pin X","Concurrency",2,8
+"2026-12-04T21:18:15.823+09:00","cursor: pin S","Concurrency",113,124175
+"2026-12-04T21:18:15.823+09:00","cursor: pin S wait on X","Concurrency",220,1895534034
+"2026-12-04T21:18:15.823+09:00","latch: shared pool","Concurrency",24087,10621198
+"2026-12-04T21:18:15.823+09:00","library cache lock","Concurrency",82,1225588
+"2026-12-04T21:18:15.823+09:00","library cache load lock","Concurrency",266,1438942
+"2026-12-04T21:18:15.823+09:00","library cache: mutex X","Concurrency",6952,2396491
+"2026-12-04T21:18:15.823+09:00","library cache: bucket mutex X","Concurrency",91,113860
+"2026-12-04T21:18:15.823+09:00","resmgr:cpu quantum","Scheduler",271294,2687384121
+"2026-12-04T21:18:15.823+09:00","resmgr:internal state change","Concurrency",65,6522668
+"2026-12-04T21:18:15.823+09:00","utl_file I/O","User I/O",315,4474
+"2026-12-04T21:18:15.823+09:00","SQL*Net message to client","Network",21118455,52651375
+"2026-12-04T21:18:15.823+09:00","SQL*Net more data to client","Network",2413695,95788435
+"2026-12-04T21:18:15.823+09:00","SQL*Net more data from client","Network",38003,582692
+"2026-12-04T21:18:15.823+09:00","SQL*Net break/reset to client","Application",4544,279016450
+"2026-12-04T21:18:15.823+09:00","latch free","Other",5199442,2909354995
+"2026-12-04T21:18:15.823+09:00","wait list latch free","Other",167,188525
+"2026-12-04T21:18:15.823+09:00","latch: call allocation","Other",7,338
+"2026-12-04T21:18:15.823+09:00","latch: session allocation","Other",4,3414
+"2026-12-04T21:18:15.823+09:00","enq: CI - contention","Other",1,96
+"2026-12-04T21:18:15.823+09:00","enq: PR - contention","Other",20,519656
+"2026-12-04T21:18:15.823+09:00","oradebug request completion","Other",14836,76999071
+"2026-12-04T21:18:15.823+09:00","PGA memory operation","Other",7826727,362970584
+"2026-12-04T21:18:15.823+09:00","latch: messages","Other",67,3227
+"2026-12-04T21:18:15.823+09:00","rdbms ipc reply","Other",1353,263419
+"2026-12-04T21:18:15.823+09:00","latch: enqueue hash chains","Other",117,49481
+"2026-12-04T21:18:15.823+09:00","asynch descriptor resize","Other",39875,361804
+"2026-12-04T21:18:15.823+09:00","resmgr:plan change","Other",3,673015
+"2026-12-04T21:18:15.823+09:00","reliable message","Other",33901,4202478
+"2026-12-04T21:18:15.823+09:00","KSV master wait","Other",413009,18165520
+"2026-12-04T21:18:15.823+09:00","enq: PV - syncstart","Other",8,302556
+"2026-12-04T21:18:15.823+09:00","latch: active service list","Other",103,3312
+"2026-12-04T21:18:15.823+09:00","oracle thread bootstrap","Other",35278,618997880
+"2026-12-04T21:18:15.823+09:00","os thread creation","Other",35282,88733015
+"2026-12-04T21:18:15.823+09:00","cleanup of aborted process","Other",11,139560
+"2026-12-04T21:18:15.823+09:00","process diagnostic dump","Other",20,18700
+"2026-12-04T21:18:15.823+09:00","DLM cross inst call completion","Other",5641,887174
+"2026-12-04T21:18:15.823+09:00","enq: CF - contention","Other",1393,18236760
+"2026-12-04T21:18:15.823+09:00","latch: cache buffers lru chain","Other",299,59619
+"2026-12-04T21:18:15.823+09:00","buffer deadlock","Other",95,3086
+"2026-12-04T21:18:15.823+09:00","enq: CR - block range reuse ckpt","Other",20086,64929653
+"2026-12-04T21:18:15.823+09:00","LGWR wait for redo copy","Other",38497,1043711
+"2026-12-04T21:18:15.823+09:00","latch: redo allocation","Other",709,165604
+"2026-12-04T21:18:15.823+09:00","LGWR any worker group","Other",103177,82619237
+"2026-12-04T21:18:15.823+09:00","LGWR all worker groups","Other",43759,19762687
+"2026-12-04T21:18:15.823+09:00","LGWR worker group ordering","Other",10290,6156183
+"2026-12-04T21:18:15.823+09:00","datafile move cleanup during resize","Other",51,1537
+"2026-12-04T21:18:15.823+09:00","transaction","Other",10,139
+"2026-12-04T21:18:15.823+09:00","latch: undo global data","Other",3,1604
+"2026-12-04T21:18:15.823+09:00","enq: TX - contention","Other",143,1794431
+"2026-12-04T21:18:15.823+09:00","enq: US - contention","Other",1,1028
+"2026-12-04T21:18:15.823+09:00","latch: lob segment hash table latch","Other",1,236
+"2026-12-04T21:18:15.823+09:00","enq: FB - contention","Other",44,27637
+"2026-12-04T21:18:15.823+09:00","instance state change","Other",2,157
+"2026-12-04T21:18:15.823+09:00","Compression analysis","Other",47604,79669
+"2026-12-04T21:18:15.823+09:00","kksfbc child completion","Other",57,2214501
+"2026-12-04T21:18:15.823+09:00","enq: CU - contention","Other",1,712
+"2026-12-04T21:18:15.823+09:00","Failed Logon Delay","Other",206,206065877
+"2026-12-04T21:18:15.823+09:00","BFILE open","Other",2,123
+"2026-12-04T21:18:15.823+09:00","CSS initialization","Other",81,56892
+"2026-12-04T21:18:15.823+09:00","ADR file lock","Other",7130,279225
+"2026-12-04T21:18:15.823+09:00","ADR block file read","Other",19301,6686429
+"2026-12-04T21:18:15.823+09:00","ADR block file write","Other",5462,3087212
+"2026-12-04T21:18:15.823+09:00","optimizer stats update retry","Other",46,9005750
+"2026-12-04T21:18:15.823+09:00","PX Deq: Join ACK","Other",6,12565
+"2026-12-04T21:18:15.823+09:00","PX Deq: Signal ACK EXT","Other",6,8333
+"2026-12-04T21:18:15.823+09:00","PX Deq: Slave Session Stats","Other",12,911
+"2026-12-04T21:18:15.823+09:00","enq: PS - contention","Other",6,2149
+"2026-12-04T21:18:15.823+09:00","AQPC: new master","Other",2,10
+"2026-12-04T21:18:15.823+09:00","AQ Background Master: slave start","Other",4,11642
+"2026-12-04T21:18:15.823+09:00","Data Guard Broker Wait","Other",240,1212
+"2026-12-04T21:18:15.823+09:00","ASM file metadata operation","Other",80,5577
+"2026-12-04T21:18:15.823+09:00","AWR Flush","Other",3821,11632
+"2026-12-04T21:18:15.823+09:00","enq: JG - queue lock","Other",1394,2022374
+"2026-12-04T21:18:15.823+09:00","enq: JG - q mem clnup lck","Other",1,23
+"2026-12-04T21:18:20.838+09:00","Parameter File I/O","User I/O",96,59874
+"2026-12-04T21:18:20.838+09:00","Disk file operations I/O","User I/O",51748,3545624
+"2026-12-04T21:18:20.838+09:00","Disk file Mirror/Media Repair Write","User I/O",1,1425
+"2026-12-04T21:18:20.838+09:00","direct path sync","User I/O",1436,2774371
+"2026-12-04T21:18:20.838+09:00","Data file init write","User I/O",742,228488
+"2026-12-04T21:18:20.838+09:00","Log archive I/O","System I/O",1,4
+"2026-12-04T21:18:20.838+09:00","OFS operation completion","Administrative",1,177
+"2026-12-04T21:18:20.838+09:00","control file sequential read","System I/O",16838367,161461404
+"2026-12-04T21:18:20.838+09:00","control file parallel write","System I/O",2321495,21876950276
+"2026-12-04T21:18:20.838+09:00","latch: cache buffers chains","Concurrency",2152,177026
+"2026-12-04T21:18:20.838+09:00","local write wait","User I/O",4222,15393574
+"2026-12-04T21:18:20.838+09:00","checkpoint completed","Configuration",1,45723
+"2026-12-04T21:18:20.838+09:00","buffer busy waits","Concurrency",35623,4847345
+"2026-12-04T21:18:20.838+09:00","read by other session","User I/O",530,1367984
+"2026-12-04T21:18:20.838+09:00","recovery read","System I/O",6,9433
+"2026-12-04T21:18:20.838+09:00","enq: RO - fast object reuse","Application",12294,43319145
+"2026-12-04T21:18:20.838+09:00","enq: KO - fast object checkpoint","Application",343,64456257
+"2026-12-04T21:18:20.838+09:00","log file sequential read","System I/O",4672,47399
+"2026-12-04T21:18:20.838+09:00","log file single write","System I/O",4664,4288200
+"2026-12-04T21:18:20.838+09:00","log file parallel write","System I/O",1364553,2259084439
+"2026-12-04T21:18:20.838+09:00","latch: redo writing","Configuration",1,96
+"2026-12-04T21:18:20.838+09:00","latch: redo copy","Configuration",127,17104
+"2026-12-04T21:18:20.838+09:00","log file switch (checkpoint incomplete)","Configuration",2464,1866907503
+"2026-12-04T21:18:20.838+09:00","log file switch completion","Configuration",3962,143264976
+"2026-12-04T21:18:20.838+09:00","log file sync","Commit",370664,812942679
+"2026-12-04T21:18:20.838+09:00","db file sequential read","User I/O",6469843,52865481
+"2026-12-04T21:18:20.838+09:00","db file scattered read","User I/O",774659,13540045
+"2026-12-04T21:18:20.838+09:00","db file single write","User I/O",18707,20983300
+"2026-12-04T21:18:20.838+09:00","db file async I/O submit","System I/O",323710,2688605734
+"2026-12-04T21:18:20.838+09:00","db file parallel read","User I/O",7415,677319
+"2026-12-04T21:18:20.838+09:00","direct path read","User I/O",9805735,533527660
+"2026-12-04T21:18:20.838+09:00","direct path read temp","User I/O",20914470,668667591
+"2026-12-04T21:18:20.838+09:00","direct path write","User I/O",16148,22566704
+"2026-12-04T21:18:20.838+09:00","direct path write temp","User I/O",20481657,14414020678
+"2026-12-04T21:18:20.838+09:00","undo segment extension","Configuration",1418,20780940
+"2026-12-04T21:18:20.838+09:00","enq: TX - row lock contention","Application",200,23693790
+"2026-12-04T21:18:20.838+09:00","enq: TX - index contention","Concurrency",498,259081
+"2026-12-04T21:18:20.838+09:00","latch: In memory undo latch","Concurrency",74,27801
+"2026-12-04T21:18:20.838+09:00","enq: HW - contention","Configuration",40,43394
+"2026-12-04T21:18:20.838+09:00","sort segment request","Configuration",1,1000106
+"2026-12-04T21:18:20.838+09:00","enq: SQ - contention","Configuration",8636,11234025
+"2026-12-04T21:18:20.838+09:00","index (re)build lock or pin object","Administrative",996,9202
+"2026-12-04T21:18:20.838+09:00","row cache mutex","Concurrency",3162,469577
+"2026-12-04T21:18:20.838+09:00","row cache lock","Concurrency",118,20732
+"2026-12-04T21:18:20.838+09:00","row cache read","Concurrency",1,10
+"2026-12-04T21:18:20.838+09:00","cursor: mutex X","Concurrency",25,10904
+"2026-12-04T21:18:20.838+09:00","cursor: mutex S","Concurrency",5,5429
+"2026-12-04T21:18:20.838+09:00","cursor: pin X","Concurrency",2,8
+"2026-12-04T21:18:20.838+09:00","cursor: pin S","Concurrency",113,124175
+"2026-12-04T21:18:20.838+09:00","cursor: pin S wait on X","Concurrency",220,1895534034
+"2026-12-04T21:18:20.838+09:00","latch: shared pool","Concurrency",24087,10621198
+"2026-12-04T21:18:20.838+09:00","library cache lock","Concurrency",82,1225588
+"2026-12-04T21:18:20.838+09:00","library cache load lock","Concurrency",266,1438942
+"2026-12-04T21:18:20.838+09:00","library cache: mutex X","Concurrency",6952,2396491
+"2026-12-04T21:18:20.838+09:00","library cache: bucket mutex X","Concurrency",91,113860
+"2026-12-04T21:18:20.838+09:00","resmgr:cpu quantum","Scheduler",271294,2687384121
+"2026-12-04T21:18:20.838+09:00","resmgr:internal state change","Concurrency",65,6522668
+"2026-12-04T21:18:20.838+09:00","utl_file I/O","User I/O",315,4474
+"2026-12-04T21:18:20.838+09:00","SQL*Net message to client","Network",21118486,52651431
+"2026-12-04T21:18:20.838+09:00","SQL*Net more data to client","Network",2413695,95788435
+"2026-12-04T21:18:20.838+09:00","SQL*Net more data from client","Network",38003,582692
+"2026-12-04T21:18:20.838+09:00","SQL*Net break/reset to client","Application",4544,279016450
+"2026-12-04T21:18:20.838+09:00","latch free","Other",5199446,2909356791
+"2026-12-04T21:18:20.838+09:00","wait list latch free","Other",167,188525
+"2026-12-04T21:18:20.838+09:00","latch: call allocation","Other",7,338
+"2026-12-04T21:18:20.838+09:00","latch: session allocation","Other",4,3414
+"2026-12-04T21:18:20.838+09:00","enq: CI - contention","Other",1,96
+"2026-12-04T21:18:20.838+09:00","enq: PR - contention","Other",20,519656
+"2026-12-04T21:18:20.838+09:00","oradebug request completion","Other",14836,76999071
+"2026-12-04T21:18:20.838+09:00","PGA memory operation","Other",7826727,362970584
+"2026-12-04T21:18:20.838+09:00","latch: messages","Other",67,3227
+"2026-12-04T21:18:20.838+09:00","rdbms ipc reply","Other",1353,263419
+"2026-12-04T21:18:20.838+09:00","latch: enqueue hash chains","Other",117,49481
+"2026-12-04T21:18:20.838+09:00","asynch descriptor resize","Other",39875,361804
+"2026-12-04T21:18:20.838+09:00","resmgr:plan change","Other",3,673015
+"2026-12-04T21:18:20.838+09:00","reliable message","Other",33901,4202478
+"2026-12-04T21:18:20.838+09:00","KSV master wait","Other",413009,18165520
+"2026-12-04T21:18:20.838+09:00","enq: PV - syncstart","Other",8,302556
+"2026-12-04T21:18:20.838+09:00","latch: active service list","Other",103,3312
+"2026-12-04T21:18:20.838+09:00","oracle thread bootstrap","Other",35278,618997880
+"2026-12-04T21:18:20.838+09:00","os thread creation","Other",35282,88733015
+"2026-12-04T21:18:20.838+09:00","cleanup of aborted process","Other",11,139560
+"2026-12-04T21:18:20.838+09:00","process diagnostic dump","Other",20,18700
+"2026-12-04T21:18:20.838+09:00","DLM cross inst call completion","Other",5641,887174
+"2026-12-04T21:18:20.838+09:00","enq: CF - contention","Other",1393,18236760
+"2026-12-04T21:18:20.838+09:00","latch: cache buffers lru chain","Other",299,59619
+"2026-12-04T21:18:20.838+09:00","buffer deadlock","Other",95,3086
+"2026-12-04T21:18:20.838+09:00","enq: CR - block range reuse ckpt","Other",20086,64929653
+"2026-12-04T21:18:20.838+09:00","LGWR wait for redo copy","Other",38497,1043711
+"2026-12-04T21:18:20.838+09:00","latch: redo allocation","Other",709,165604
+"2026-12-04T21:18:20.838+09:00","LGWR any worker group","Other",103177,82619237
+"2026-12-04T21:18:20.838+09:00","LGWR all worker groups","Other",43759,19762687
+"2026-12-04T21:18:20.838+09:00","LGWR worker group ordering","Other",10290,6156183
+"2026-12-04T21:18:20.838+09:00","datafile move cleanup during resize","Other",51,1537
+"2026-12-04T21:18:20.838+09:00","transaction","Other",10,139
+"2026-12-04T21:18:20.838+09:00","latch: undo global data","Other",3,1604
+"2026-12-04T21:18:20.838+09:00","enq: TX - contention","Other",143,1794431
+"2026-12-04T21:18:20.838+09:00","enq: US - contention","Other",1,1028
+"2026-12-04T21:18:20.838+09:00","latch: lob segment hash table latch","Other",1,236
+"2026-12-04T21:18:20.838+09:00","enq: FB - contention","Other",44,27637
+"2026-12-04T21:18:20.838+09:00","instance state change","Other",2,157
+"2026-12-04T21:18:20.838+09:00","Compression analysis","Other",47604,79669
+"2026-12-04T21:18:20.838+09:00","kksfbc child completion","Other",57,2214501
+"2026-12-04T21:18:20.838+09:00","enq: CU - contention","Other",1,712
+"2026-12-04T21:18:20.838+09:00","Failed Logon Delay","Other",206,206065877
+"2026-12-04T21:18:20.838+09:00","BFILE open","Other",2,123
+"2026-12-04T21:18:20.838+09:00","CSS initialization","Other",81,56892
+"2026-12-04T21:18:20.838+09:00","ADR file lock","Other",7130,279225
+"2026-12-04T21:18:20.838+09:00","ADR block file read","Other",19301,6686429
+"2026-12-04T21:18:20.838+09:00","ADR block file write","Other",5462,3087212
+"2026-12-04T21:18:20.838+09:00","optimizer stats update retry","Other",46,9005750
+"2026-12-04T21:18:20.838+09:00","PX Deq: Join ACK","Other",6,12565
+"2026-12-04T21:18:20.838+09:00","PX Deq: Signal ACK EXT","Other",6,8333
+"2026-12-04T21:18:20.838+09:00","PX Deq: Slave Session Stats","Other",12,911
+"2026-12-04T21:18:20.838+09:00","enq: PS - contention","Other",6,2149
+"2026-12-04T21:18:20.838+09:00","AQPC: new master","Other",2,10
+"2026-12-04T21:18:20.838+09:00","AQ Background Master: slave start","Other",4,11642
+"2026-12-04T21:18:20.838+09:00","Data Guard Broker Wait","Other",240,1212
+"2026-12-04T21:18:20.838+09:00","ASM file metadata operation","Other",80,5577
+"2026-12-04T21:18:20.838+09:00","AWR Flush","Other",3821,11632
+"2026-12-04T21:18:20.838+09:00","enq: JG - queue lock","Other",1394,2022374
+"2026-12-04T21:18:20.838+09:00","enq: JG - q mem clnup lck","Other",1,23

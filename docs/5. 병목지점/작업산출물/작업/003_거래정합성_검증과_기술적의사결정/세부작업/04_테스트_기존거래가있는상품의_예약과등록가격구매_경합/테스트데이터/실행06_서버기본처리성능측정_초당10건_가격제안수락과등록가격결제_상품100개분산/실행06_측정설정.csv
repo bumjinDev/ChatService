@@ -1,0 +1,2 @@
+﻿resultDir,ratePerSec,durationSec,startPauseSec,endPauseSec,loginThreads,connectTimeoutMs,responseTimeoutMs
+,5,90,10,15,4,3000,10000
