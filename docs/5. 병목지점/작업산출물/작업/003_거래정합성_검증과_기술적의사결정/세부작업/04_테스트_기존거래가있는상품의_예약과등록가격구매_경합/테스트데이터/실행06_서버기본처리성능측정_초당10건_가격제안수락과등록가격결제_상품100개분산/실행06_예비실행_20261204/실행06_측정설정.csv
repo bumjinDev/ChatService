@@ -1,0 +1,2 @@
+﻿resultDir,ratePerSec,durationSec,startPauseSec,endPauseSec,loginThreads,connectTimeoutMs,responseTimeoutMs
+E:/devSpace/SpringBootProjects/ChatService/docs/5. 병목지점/작업산출물/작업/003_거래정합성_검증과_기술적의사결정/세부작업/04_테스트_기존거래가있는상품의_예약과등록가격구매_경합/실행결과_원본/실행06_서버기본처리성능측정_초당10건_가격제안수락과등록가격결제_상품100개분산_20261204/실행06_예비실행_20261204,1,20,10,15,4,3000,10000
