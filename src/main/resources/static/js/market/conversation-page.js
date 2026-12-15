@@ -617,7 +617,10 @@ function offerNode(offer, kind) {
 }
 
 function offerButton(text, style, offer, action) {
-    const button = h("button", { class: ["btn", "btn--sm", style], type: "button" }, text);
+    const button = h("button", {
+            class: ["btn", "btn--sm", style],
+            type: "button" },
+        text);
     button.addEventListener("click", () => withBusy(button, async () => {
         const accepting = action === "accept";
         const quantity = formatNumber(offer.quantity) + "개";

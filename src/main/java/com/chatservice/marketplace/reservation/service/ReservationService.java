@@ -114,9 +114,10 @@ public class ReservationService implements IReservationService {
         if (activeExists) {
             throw new BusinessException(ErrorCode.RESERVATION_ALREADY_ACTIVE);
         }
-        // 더 걸 수 있는 예약 수량 = 상품의 남은 수량 − 이 상품에서 만료 전인 예약 수량 전부. 잠금 없이 조회한 값으로 계산한다
+        // 예약 점유 가능 수량 계산 : 상품의 남은 수량 − 이 상품에서 예약 수량 개수(만료 전).
         // 상품 조회·결제와 같이 쓰는 계산이라 회원 ID 를 받지만, 판매자 본인에게 걸린 예약은 없으므로 판매자 ID 를 넘기면 만료 전인 예약을 누구 것이든 모두 남은 수량에서 뺀다
         long limit = reservationQueryService.availableQuantity(product, memberId);
+
         TradeTestLog.event(logger, "가격 제안 수락", "ReservationService.java", "reserve", "수량판단",
                 "상품ID", product.getProductId(), "제안ID", offerId, "구매자ID", conversation.getBuyerId(),
                 "요청수량", quantity, "남은수량", TradeTestLog.calculatedRemaining(),
@@ -131,7 +132,7 @@ public class ReservationService implements IReservationService {
 
         /* 예약이 안되는 기준을 전부 통과 후에 실제로 예약을 생성하는 위치 */
 
-        // 예약 내역 데이터 생성(테이블 "RESERVATION") : 예약 생성(예약 중). 만료 시각은 예약 시각에 예약 기간을 더한 값이다. IDENTITY 채번이라 저장 시점에 INSERT 되어 예약 ID 가 정해진다
+        // 예약 내역 생성(테이블 "RESERVATION") : 예약 생성(예약 중). 만료 시각은 예약 시각에 예약 기간을 더한 값이다. IDENTITY 채번이라 저장 시점에 INSERT 되어 예약 ID 가 정해진다
         Reservation reservation = reservationRepository.save(Reservation.reserve(product.getProductId(), conversationId,
                 conversation.getBuyerId(), memberId, offerId, quantity, now, now.plus(reservationDuration)));
 

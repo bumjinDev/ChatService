@@ -61,7 +61,7 @@ public class ReservationQueryService implements IReservationQueryService {
 
         // 이 상품의 예약 가운데 상태가 예약 중(ACTIVE)인 예약을 모두 가져온다(테이블 "RESERVATION")
         long reserved = reservationRepository.findByProductIdAndStatus(product.getProductId(), ReservationStatus.ACTIVE).stream()
-                // 조회하는 회원의 구매를 막는 예약만 고른다 : 만료 전이고, 조회하는 회원 본인에게 걸린 예약이 아닌 것
+                // 조회하는 회원의 구매를 막는 예약만 고른다 : 만료 전이고, 다른 사람들에게 걸린 예약 수량만 골라서 찾음(조회하는 회원 본인에게 걸린 예약이 아닌 수량만 찾음.)
                 .filter(reservation -> blocksViewer(reservation, viewerId, now))
                 // 고른 예약마다 예약 수량을 꺼낸다
                 .mapToLong(Reservation::getQuantity)
