@@ -1228,7 +1228,7 @@ SampleResult.setResponseData(&apos;상품ID=&apos; + vars.get(&apos;product_id&a
         </JSR223Sampler>
         <hashTree/>
       </hashTree>
-      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="구매 경합: 등록 가격 구매 18건을 같은 순간에 보냄" enabled="true">
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="구매 경합: 등록 가격 구매 18건을 같은 순간에 보냄">
         <stringProp name="TestPlan.comments">스레드 18개가 각각 등록 가격 구매자 한 명의 결제를 맡는다. 동기화 타이머로 18개 요청을 같은 순간에 보낸다. 요청을 같은 순간에 보냈다는 사실만으로 서버의 수량 확인과 저장이 겹쳤다고 보지 않고, 서버 로그로 확인한다.</stringProp>
         <intProp name="ThreadGroup.num_threads">18</intProp>
         <intProp name="ThreadGroup.ramp_time">0</intProp>
@@ -1378,7 +1378,7 @@ if (code == &apos;201&apos;) {
         </elementProp>
       </ThreadGroup>
       <hashTree>
-        <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="구매 경합 결과와 확인에 쓸 값 읽기" enabled="true">
+        <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="구매 경합 결과와 확인에 쓸 값 읽기">
           <stringProp name="scriptLanguage">groovy</stringProp>
           <stringProp name="parameters"></stringProp>
           <stringProp name="filename"></stringProp>
@@ -1474,7 +1474,7 @@ try {
             <hashTree/>
           </hashTree>
         </hashTree>
-        <LoopController guiclass="LoopControlPanel" testclass="LoopController" testname="등록 가격 구매자 18명마다 잔액 조회(구매 경합 뒤)" enabled="true">
+        <LoopController guiclass="LoopControlPanel" testclass="LoopController" testname="등록 가격 구매자 18명마다 잔액 조회(구매 경합 뒤)">
           <stringProp name="LoopController.loops">18</stringProp>
           <boolProp name="LoopController.continue_forever">true</boolProp>
         </LoopController>
@@ -1546,7 +1546,7 @@ try {
             <hashTree/>
           </hashTree>
         </hashTree>
-        <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="요청별종료후확인과 전체종료후확인 쓰기(실행 폴더의 종료후확인.log)" enabled="true">
+        <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="요청별종료후확인과 전체종료후확인 쓰기(실행 폴더의 종료후확인.log)">
           <stringProp name="TestPlan.comments">요청마다 응답 코드와 저장된 주문·잔액을 맞춰 보고, 실행 전체의 주문 수량 합계, 주문 건수, 남은 수량, 상품 상태, 응답 구분별 건수, 결과 확인 기준 위반을 서버 로그와 같은 형식으로 종료후확인.log에 쓴다. 결과 확인 기준 위반이 있으면 이 표본을 실패로 표시한다.</stringProp>
           <stringProp name="scriptLanguage">groovy</stringProp>
           <stringProp name="parameters"></stringProp>
