@@ -1,0 +1,12 @@
+cpu 3553974 term
+process 3553975 term
+process_threads 3553976 term
+memory 3553977 term
+memory_available 3553978 term
+disk 3553979 term
+network 3553980 term
+jvm_gc 3553985 term
+oracle_container 3553987 term
+oracle_sessions 3553988 flag
+oracle_sysstat 3553993 flag
+oracle_system_event 3553994 flag
