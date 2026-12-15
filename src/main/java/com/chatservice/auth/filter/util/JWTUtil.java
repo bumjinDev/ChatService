@@ -21,7 +21,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class JWTUtil {
 
-    private static final long EXPIRATION_TIME = 3600000;
+    private static final long EXPIRATION_TIME = 14400000;
 
     /**
      * HMAC-SHA256 서명 키를 생성
@@ -107,7 +107,7 @@ public class JWTUtil {
     
     /**
      * 같은 클레임과 같은 서명 키로 발급 시각과 만료 시각만 새로 정한 JWT 토큰을 만든다.
-     * 만료 시각은 지금부터 EXPIRATION_TIME(1시간) 뒤로, 처음 로그인할 때 발급하는 JWT 와 같은 길이다.
+     * 만료 시각은 지금부터 EXPIRATION_TIME(4시간) 뒤로, 처음 로그인할 때 발급하는 JWT 와 같은 길이다.
      */
     public String renewExpiration(String token, Key key) {
         Claims claims = extractAllClaims(token, key);
