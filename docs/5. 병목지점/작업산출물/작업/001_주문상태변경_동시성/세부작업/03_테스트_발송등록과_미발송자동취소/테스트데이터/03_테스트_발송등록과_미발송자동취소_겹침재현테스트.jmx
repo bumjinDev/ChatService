@@ -992,7 +992,7 @@ try {
           </hashTree>
         </hashTree>
       </hashTree>
-      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="4. 테스트케이스3 주문 만들기(시각 고정, 상품 등록, 충전, 결제, 고정 해제)">
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="4. 테스트케이스3 주문 만들기(시각 고정, 상품 등록, 충전, 결제, 고정 해제)" enabled="true">
         <intProp name="ThreadGroup.num_threads">1</intProp>
         <intProp name="ThreadGroup.ramp_time">0</intProp>
         <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>

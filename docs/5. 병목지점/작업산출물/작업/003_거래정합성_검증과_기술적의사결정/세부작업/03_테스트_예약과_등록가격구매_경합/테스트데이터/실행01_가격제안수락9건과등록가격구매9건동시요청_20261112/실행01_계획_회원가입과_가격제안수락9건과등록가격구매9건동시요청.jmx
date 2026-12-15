@@ -1540,7 +1540,7 @@ SampleResult.setResponseData(&apos;상품ID=&apos; + vars.get(&apos;product_id&a
         </JSR223Sampler>
         <hashTree/>
       </hashTree>
-      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="수락·결제 경합: 가격 제안 수락 9건과 등록 가격 결제 9건을 같은 순간에 보냄" enabled="true">
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="수락·결제 경합: 가격 제안 수락 9건과 등록 가격 결제 9건을 같은 순간에 보냄">
         <stringProp name="TestPlan.comments">스레드 18개가 각각 요청 하나를 맡는다. 스레드 1~9는 흥정 구매자 01~09의 가격 제안 수락을, 스레드 10~18은 등록 가격 구매자 01~09의 결제를 보낸다. 동기화 타이머로 18개 요청을 같은 순간에 보낸다. 요청을 같은 순간에 보냈다는 사실만으로 서버의 수량 확인과 저장이 겹쳤다고 보지 않고, 서버 로그로 확인한다.</stringProp>
         <intProp name="ThreadGroup.num_threads">18</intProp>
         <intProp name="ThreadGroup.ramp_time">0</intProp>
@@ -1842,7 +1842,7 @@ SampleResult.setResponseData(&apos;수락 응답을 기록한 요청 &apos; + ac
 </stringProp>
         </JSR223Sampler>
         <hashTree/>
-        <LoopController guiclass="LoopControlPanel" testclass="LoopController" testname="구매자 18명마다 판매자의 대화 상세 조회(경합 뒤)" enabled="true">
+        <LoopController guiclass="LoopControlPanel" testclass="LoopController" testname="구매자 18명마다 판매자의 대화 상세 조회(경합 뒤)">
           <stringProp name="LoopController.loops">18</stringProp>
           <boolProp name="LoopController.continue_forever">true</boolProp>
         </LoopController>
@@ -1946,12 +1946,12 @@ try {
             <hashTree/>
           </hashTree>
         </hashTree>
-        <LoopController guiclass="LoopControlPanel" testclass="LoopController" testname="등록 가격 구매자 9명마다 잔액 조회(경합 뒤)" enabled="true">
+        <LoopController guiclass="LoopControlPanel" testclass="LoopController" testname="등록 가격 구매자 9명마다 잔액 조회(경합 뒤)">
           <stringProp name="LoopController.loops">9</stringProp>
           <boolProp name="LoopController.continue_forever">true</boolProp>
         </LoopController>
         <hashTree>
-          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="등록 가격 구매자 ${cur_no} 잔액 조회(경합 뒤)" enabled="true">
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="등록 가격 구매자 ${cur_no} 잔액 조회(경합 뒤)">
             <stringProp name="TestPlan.comments">등록 가격 구매자가 자기 잔액을 조회한다.</stringProp>
             <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
             <stringProp name="HTTPSampler.path">/ChatService/api/wallet</stringProp>
@@ -2019,7 +2019,7 @@ try {
             <hashTree/>
           </hashTree>
         </hashTree>
-        <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="요청별종료후확인과 전체종료후확인 쓰기(실행 폴더의 종료후확인.log)" enabled="true">
+        <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="요청별종료후확인과 전체종료후확인 쓰기(실행 폴더의 종료후확인.log)">
           <stringProp name="TestPlan.comments">수락 요청마다 응답과 저장된 가격 제안·예약을, 결제 요청마다 응답과 저장된 주문·잔액을 맞춰 보고, 실행 전체의 유효 예약 합계, 주문 수량 합계, 주문 건수, 남은 수량, 상품 상태, 수락과 결제의 응답 구분별 건수, 결과 확인 기준 위반을 서버 로그와 같은 형식으로 종료후확인.log에 쓴다. 결과 확인 기준 위반이 있으면 이 표본을 실패로 표시한다.</stringProp>
           <stringProp name="scriptLanguage">groovy</stringProp>
           <stringProp name="parameters"></stringProp>
