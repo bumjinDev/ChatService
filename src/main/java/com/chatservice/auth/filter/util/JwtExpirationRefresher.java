@@ -19,14 +19,14 @@ import jakarta.servlet.http.HttpServletResponse;
  * JWT 인증에 성공한 요청마다 로그인 만료 시각을 그 요청 시각 기준으로 갱신한다.
  *
  * 로그인할 때(LoginFilter) 정하는 시간은 두 가지다.
- * - Redis 에 저장한 [JWT → 서명 키]와 [회원 ID → JWT]의 보존 시간 30분.
+ * - Redis 에 저장한 [JWT → 서명 키]와 [회원 ID → JWT]의 보존 시간 2시간.
  *   [JWT → 서명 키]가 사라지면 JWT 가 맞아도 인증하지 않으므로, 로그인이 실제로 풀리는 시점은 이 시간이 정한다.
- * - JWT 안의 만료 시각. 발급 시각부터 1시간 뒤다.
+ * - JWT 안의 만료 시각. 발급 시각부터 4시간 뒤다.
  *
  * 이 클래스는 두 시간의 길이를 바꾸지 않고, 요청이 들어온 시각을 기준으로 만료 시각을 갱신한다.
- * - JWT 의 남은 시간이 30분 이상이면 두 Redis 값의 보존 시간을 다시 30분으로 늘린다.
- * - JWT 의 남은 시간이 30분보다 짧으면 보존 시간을 늘려도 JWT 가 먼저 만료된다.
- *   이때는 같은 클레임과 같은 서명 키로 만료 시각만 새로 정한 JWT 를 발급해 Redis 에 30분 동안 저장하고 쿠키를 바꾼다.
+ * - JWT 의 남은 시간이 2시간 이상이면 두 Redis 값의 보존 시간을 다시 2시간으로 늘린다.
+ * - JWT 의 남은 시간이 2시간보다 짧으면 보존 시간을 늘려도 JWT 가 먼저 만료된다.
+ *   이때는 같은 클레임과 같은 서명 키로 만료 시각만 새로 정한 JWT 를 발급해 Redis 에 2시간 동안 저장하고 쿠키를 바꾼다.
  *   같은 화면에서 함께 보낸 다른 요청은 예전 JWT 를 들고 도착하므로, 예전 JWT 의 Redis 값은 바로 지우지 않고 30초 뒤에 사라지게 한다.
  *   함께 도착한 요청이 저마다 새 JWT 를 발급하지 않도록, 예전 JWT 하나에 대해서는 먼저 도착한 요청 하나만 발급한다.
  */
@@ -36,8 +36,8 @@ public class JwtExpirationRefresher {
     private static final Logger logger = LoggerFactory.getLogger(JwtExpirationRefresher.class);
     private static final String AUTH_COOKIE_NAME = "Authorization";
 
-    /** 로그인할 때 Redis 에 저장하는 보존 시간(LoginFilter 의 30분)과 같은 값이다. */
-    public static final Duration LOGIN_TTL = Duration.ofMinutes(30);
+    /** 로그인할 때 Redis 에 저장하는 보존 시간(LoginFilter 의 2시간)과 같은 값이다. */
+    public static final Duration LOGIN_TTL = Duration.ofHours(2);
 
     /** 새 JWT 를 발급한 뒤에도 예전 JWT 로 인증하는 시간. 이미 보낸 요청이 예전 쿠키를 들고 도착하는 동안만 허용한다. */
     public static final Duration OLD_TOKEN_GRACE = Duration.ofSeconds(30);
