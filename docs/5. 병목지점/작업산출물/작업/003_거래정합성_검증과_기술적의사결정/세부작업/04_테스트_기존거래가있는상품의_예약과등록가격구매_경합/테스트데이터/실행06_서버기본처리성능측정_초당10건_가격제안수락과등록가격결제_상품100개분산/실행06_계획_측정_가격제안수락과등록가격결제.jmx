@@ -1,0 +1,999 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="세부 작업 04 실행06: 서버 기본 처리 성능 측정(가격 제안 수락과 등록 가격 결제를 일정에 따라 발생)">
+      <stringProp name="TestPlan.comments">서버 기본 처리 성능 측정(작업명세 11)을 위한 테스트 계획이다. 가격 제안 수락과 등록 가격 결제 요청을 지정한 부하 일정에 따라 전송한다.
+준비 계획(실행06_계획_준비_회원가입과상품등록과가격제안등록.jmx)에서 생성한 회원, 상품, 가격 제안과 CSV 파일을 사용하므로 준비 계획을 먼저 실행해야 한다.
+
+[실행 방법]
+- JMeter GUI의 Start 또는 JMeter CLI 모드로 실행한다. 실행 조건은 계획 파일과 같은 디렉터리의 실행 설정 파일 두 개(실행06_실행설정.csv, 실행06_측정설정.csv)에서 읽으므로 -J 옵션을 지정하지 않아도 된다.
+- 테스트를 시작하면 스레드 그룹이 시작되기 전에 사용자 정의 변수 settingsLoadResult의 Groovy 스크립트가 실행 설정 파일의 값을 JMeter 속성으로 저장한다. 스레드 그룹 하나만 선택해 실행할 때도 동일하게 수행한다.
+- 시작 명령에서 -J이름=값으로 전달한 속성은 실행 설정 파일의 값으로 변경하지 않는다.
+- 요청별 결과는 「요청별 결과 파일 저장」 리스너가 resultDir 디렉터리에 저장한다. CLI에서 -l 옵션을 지정하면 해당 경로에도 저장된다.
+- JMeter 속성은 동일한 JMeter 프로세스의 모든 스레드에서 공유한다. JMeter 변수는 스레드별로 관리한다.
+- 실행 설정 파일이나 입력 파일이 누락되면 사유를 「[실행 중단]」 접두어와 함께 JMeter 로그에 기록한다. memberTag를 읽지 못해 회원 CSV 파일을 찾을 수 없으면 「실행 조건 확인」에 도달하기 전에 스레드가 종료된다.
+
+[실행 순서]
+1. 「시작 단계」에서 실행 조건과 입력 파일을 확인하고, 판매자와 결제용 구매자의 로그인을 처리한다.
+2. 준비 단계가 끝나면 「실행 정보 기록」, 「가격 제안 수락」, 「등록 가격 결제」 스레드 그룹이 병렬로 실행된다. 실행 정보를 저장하고, 요청 시작 예정 시각부터 각 요청 유형에 대해 ratePerSec건/초를 목표로 durationSec초 동안 부하를 발생시킨다.
+3. 요청 발생 구간이 끝나면 endPauseSec초 동안 진행 중인 요청의 완료를 기다린다. 일정이 종료되면 남아 있는 요청은 중단된다.
+
+[요청 처리 방식]
+- 이전 요청의 응답 완료 여부와 관계없이 부하 일정에 따라 다음 요청을 시작한다. 이 계획에는 실패한 측정 요청을 다시 실행하는 재시도 로직이 없다.
+- 측정 요청 한 건에 요청 데이터 CSV의 한 행을 사용한다. 파일을 모두 읽으면 추가 요청을 전송하지 않는다.
+
+[실행 설정 파일]
+첫 줄은 항목 이름, 둘째 줄은 값이다. 항목 이름은 JMeter 속성 이름과 같다. 괄호 안의 값은 항목의 값이 없을 때 적용하는 기본값이며, 값에는 쉼표를 사용할 수 없다.
+
+실행06_실행설정.csv: 준비 계획과 함께 사용하는 파일이다. 측정 계획은 아래 항목만 읽는다.
+- serverHost: 서버 호스트명 또는 IP 주소
+- serverPort: 서버 포트
+- memberTag: 회원 ID 구분값. 준비 계획과 동일한 값을 사용해야 하며, 입력 파일명에도 사용한다.
+- serverProtocol(http): 서버 접속 프로토콜
+- contextPath(/ChatService): 요청 경로의 공통 접두 경로
+
+실행06_측정설정.csv: 측정 계획에서만 사용하는 파일이다.
+- resultDir(계획 파일과 같은 디렉터리): 실행 정보 CSV와 요청별 결과 파일을 저장할 디렉터리. 상대 경로는 계획 파일의 디렉터리를 기준으로 한다. 디렉터리가 없으면 생성한다.
+- ratePerSec: 요청 유형별 목표 요청률(건/초). 값이 5이면 가격 제안 수락과 등록 가격 결제의 목표 요청률은 각각 5건/초, 합계 10건/초다.
+- durationSec: 부하 발생 시간(초)
+- startPauseSec(10): 로그인 완료 후 요청 시작까지 확보할 대기 시간(초). 실제 일정에는 로그인 소요 시간을 초 단위로 올림한 보정값도 반영한다.
+- endPauseSec(15): 부하 발생 종료 후 응답 대기 시간(초). 연결 및 응답 타임아웃을 고려해 충분히 설정한다.
+- loginThreads(4): 로그인 처리 스레드 수
+- connectTimeoutMs(3000): 연결 타임아웃(ms)
+- responseTimeoutMs(10000): 응답 타임아웃(ms)
+
+[settingsLoadResult의 스크립트가 설정하는 JMeter 속성]
+- sample_variables: 결과 파일에 추가할 변수 목록. 다음 값을 설정한다.
+  runId,traceRequestId,productId,businessRequestId,errorCode,offerId,allocationNo,orderId,reservationId
+- cap.runId: 실행 ID. memberTag와 초 단위 시각으로 구성한다.
+- cap.resultFile: 요청별 결과 파일의 경로
+이 스크립트는 JMeter 함수 __groovy의 인자이므로 쉼표와 역슬래시를 사용하지 않고 한 줄로 작성되어 있다.
+
+[JMeter 설정 파일에 지정해야 하는 속성]
+- sampleresult.timestamp.start: true로 지정한다. 결과 파일의 timeStamp 열에 요청 시작 시각을 기록하기 위한 설정이다. SampleResult 클래스가 로드될 때 한 번 읽는 값이어서 테스트 실행 중에는 변경할 수 없으므로, JMeter bin 디렉터리의 jmeter.properties 또는 user.properties에 지정하거나 시작 명령에서 -J로 전달한다.
+
+[입출력 파일]
+- 입력: 계획 파일과 같은 디렉터리의 실행06_실행설정.csv, 실행06_측정설정.csv, 실행06_{memberTag}_회원.csv, 실행06_{memberTag}_수락요청데이터.csv, 실행06_{memberTag}_결제요청데이터.csv
+- 실행 정보: resultDir 디렉터리의 실행06_{memberTag}_실행정보.csv
+- 요청별 결과: resultDir 디렉터리의 실행06_{실행 ID}_JMeter요청별결과.jtl
+- 결과 파일의 label 값: 실행 조건 확인, 로그인, 실행 정보 기록, 가격 제안 수락, 등록 가격 결제. 성능 집계 대상은 「가격 제안 수락」과 「등록 가격 결제」다.</stringProp>
+      <boolProp name="TestPlan.tearDown_on_shutdown">true</boolProp>
+      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+        <collectionProp name="Arguments.arguments">
+          <elementProp name="settingsLoadResult" elementType="Argument">
+            <stringProp name="Argument.name">settingsLoadResult</stringProp>
+            <stringProp name="Argument.value">${__groovy(props.remove(&apos;cap.resultFile&apos;); def errs = []; try { def comma = String.valueOf((char) 44); def bom = String.valueOf((char) 65279); def base = org.apache.jmeter.services.FileServer.getFileServer().getBaseDir(); def marked = props[&apos;cap.settingsFromFile&apos;]; if (marked == null) { marked = new HashSet(); props[&apos;cap.settingsFromFile&apos;] = marked }; def files = new LinkedHashMap(); files[&apos;실행06_실행설정.csv&apos;] = &apos;serverHost serverPort memberTag serverProtocol contextPath&apos;; files[&apos;실행06_측정설정.csv&apos;] = &apos;resultDir ratePerSec durationSec startPauseSec endPauseSec loginThreads connectTimeoutMs responseTimeoutMs&apos;; files.each { entry -&gt; def f = new File(base + &apos;/&apos; + entry.key); def keys = entry.value.split(&apos; &apos;) as List; def lines = f.isFile() ? f.readLines(&apos;UTF-8&apos;).findAll { it.trim() } : []; if (!f.isFile()) { errs.add(&apos;실행 설정 파일이 없음: &apos; + entry.key) } else if (2 &gt; lines.size()) { errs.add(entry.key + &apos;에 항목 이름 줄과 값 줄이 있어야 함&apos;) } else { def names = (lines[0] - bom).split(comma).collect { it.trim() }; def values = lines[1].split(comma).collect { it.trim() }; for (int i = 0; names.size() &gt; i; i++) { def k = names[i]; def v = values.size() &gt; i ? values[i] : &apos;&apos;; if (keys.contains(k)) { if (props[k] == null || marked.contains(k)) { if (v.isEmpty()) { props.remove(k); marked.remove(k) } else { props[k] = v; marked.add(k) } } } } } }; def tag = props[&apos;memberTag&apos;]; props[&apos;cap.runId&apos;] = (tag == null ? &apos;&apos; : tag) + &apos;-&apos; + new java.text.SimpleDateFormat(&apos;yyyyMMdd-HHmmss&apos;).format(new Date()); def rd = props[&apos;resultDir&apos;]; def dir = rd == null ? new File(base) : new File(rd.toString()); if (!dir.isAbsolute()) { dir = new File(base + &apos;/&apos; + rd) }; dir.mkdirs(); if (rd == null) { marked.add(&apos;resultDir&apos;) }; props[&apos;resultDir&apos;] = dir.getPath(); props[&apos;cap.resultFile&apos;] = dir.getPath() + &apos;/실행06_&apos; + props[&apos;cap.runId&apos;] + &apos;_JMeter요청별결과.jtl&apos;; props[&apos;sample_variables&apos;] = &apos;runId traceRequestId productId businessRequestId errorCode offerId allocationNo orderId reservationId&apos;.split(&apos; &apos;).join(comma); org.apache.jmeter.samplers.SampleEvent.initSampleVariables() } catch (Exception e) { errs.add(&apos;실행 설정을 읽는 중 오류: &apos; + e) }; if (errs.isEmpty()) { props.remove(&apos;cap.settingsError&apos;); log.info(&apos;[측정] 실행 설정 파일의 값을 JMeter 속성으로 저장. 실행 ID &apos; + props[&apos;cap.runId&apos;] + &apos; / 요청별 결과 파일 &apos; + props[&apos;cap.resultFile&apos;]) } else { props[&apos;cap.settingsError&apos;] = errs.join(&apos; / &apos;); log.error(&apos;[실행 중단] &apos; + errs.join(&apos; / &apos;)) }; errs.isEmpty() ? &apos;OK&apos; : &apos;FAIL&apos;)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="filePrefix" elementType="Argument">
+            <stringProp name="Argument.name">filePrefix</stringProp>
+            <stringProp name="Argument.value">실행06</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="contextPath" elementType="Argument">
+            <stringProp name="Argument.name">contextPath</stringProp>
+            <stringProp name="Argument.value">${__P(contextPath,/ChatService)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="connectTimeoutMs" elementType="Argument">
+            <stringProp name="Argument.name">connectTimeoutMs</stringProp>
+            <stringProp name="Argument.value">${__P(connectTimeoutMs,3000)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="responseTimeoutMs" elementType="Argument">
+            <stringProp name="Argument.name">responseTimeoutMs</stringProp>
+            <stringProp name="Argument.value">${__P(responseTimeoutMs,10000)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="runId" elementType="Argument">
+            <stringProp name="Argument.name">runId</stringProp>
+            <stringProp name="Argument.value">${__P(cap.runId)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="testLogName" elementType="Argument">
+            <stringProp name="Argument.name">testLogName</stringProp>
+            <stringProp name="Argument.value">%EC%84%9C%EB%B2%84%20%EA%B8%B0%EB%B3%B8%20%EC%B2%98%EB%A6%AC%20%EC%84%B1%EB%8A%A5%20%EC%B8%A1%EC%A0%95</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="testLogNameText" elementType="Argument">
+            <stringProp name="Argument.name">testLogNameText</stringProp>
+            <stringProp name="Argument.value">서버 기본 처리 성능 측정</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="startPauseSec" elementType="Argument">
+            <stringProp name="Argument.name">startPauseSec</stringProp>
+            <stringProp name="Argument.value">${__P(startPauseSec,10)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="endPauseSec" elementType="Argument">
+            <stringProp name="Argument.name">endPauseSec</stringProp>
+            <stringProp name="Argument.value">${__P(endPauseSec,15)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="traceRequestId" elementType="Argument">
+            <stringProp name="Argument.name">traceRequestId</stringProp>
+            <stringProp name="Argument.value"></stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="productId" elementType="Argument">
+            <stringProp name="Argument.name">productId</stringProp>
+            <stringProp name="Argument.value"></stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="businessRequestId" elementType="Argument">
+            <stringProp name="Argument.name">businessRequestId</stringProp>
+            <stringProp name="Argument.value"></stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="errorCode" elementType="Argument">
+            <stringProp name="Argument.name">errorCode</stringProp>
+            <stringProp name="Argument.value"></stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="offerId" elementType="Argument">
+            <stringProp name="Argument.name">offerId</stringProp>
+            <stringProp name="Argument.value"></stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="allocationNo" elementType="Argument">
+            <stringProp name="Argument.name">allocationNo</stringProp>
+            <stringProp name="Argument.value"></stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="orderId" elementType="Argument">
+            <stringProp name="Argument.name">orderId</stringProp>
+            <stringProp name="Argument.value"></stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="reservationId" elementType="Argument">
+            <stringProp name="Argument.name">reservationId</stringProp>
+            <stringProp name="Argument.value"></stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+        </collectionProp>
+      </elementProp>
+      <boolProp name="TestPlan.functional_mode">false</boolProp>
+      <boolProp name="TestPlan.serialize_threadgroups">false</boolProp>
+    </TestPlan>
+    <hashTree>
+      <ConfigTestElement guiclass="HttpDefaultsGui" testclass="ConfigTestElement" testname="HTTP 요청 기본값(서버 주소는 JMeter 속성 serverHost, serverPort)">
+        <stringProp name="TestPlan.comments">모든 HTTP 요청에 적용할 공통 설정(HTTP Request Defaults)이다.
+서버 주소와 포트는 각각 JMeter 속성 serverHost와 serverPort를 사용한다. 프로토콜은 serverProtocol을 사용하며, 생략 시 http를 적용한다. 공통 연결·응답 타임아웃, UTF-8 인코딩, HttpClient4 구현도 이 요소에 지정되어 있다.
+serverHost와 serverPort는 필수 속성이다. 「실행 조건 확인」에서 누락 여부를 검사하고, 값이 없으면 테스트 중단을 요청한다.</stringProp>
+        <stringProp name="HTTPSampler.connect_timeout">${connectTimeoutMs}</stringProp>
+        <stringProp name="HTTPSampler.response_timeout">${responseTimeoutMs}</stringProp>
+        <stringProp name="HTTPSampler.domain">${__P(serverHost)}</stringProp>
+        <stringProp name="HTTPSampler.port">${__P(serverPort)}</stringProp>
+        <stringProp name="HTTPSampler.protocol">${__P(serverProtocol,http)}</stringProp>
+        <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+        <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+          <collectionProp name="Arguments.arguments"/>
+        </elementProp>
+        <stringProp name="HTTPSampler.implementation">HttpClient4</stringProp>
+      </ConfigTestElement>
+      <hashTree/>
+      <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="결과 보기(화면에서 요청과 응답 확인)">
+        <boolProp name="ResultCollector.error_logging">false</boolProp>
+        <objProp>
+          <name>saveConfig</name>
+          <value class="SampleSaveConfiguration">
+            <time>true</time>
+            <latency>true</latency>
+            <timestamp>true</timestamp>
+            <success>true</success>
+            <label>true</label>
+            <code>true</code>
+            <message>true</message>
+            <threadName>true</threadName>
+            <dataType>true</dataType>
+            <encoding>false</encoding>
+            <assertions>true</assertions>
+            <subresults>true</subresults>
+            <responseData>false</responseData>
+            <samplerData>false</samplerData>
+            <xml>false</xml>
+            <fieldNames>true</fieldNames>
+            <responseHeaders>false</responseHeaders>
+            <requestHeaders>false</requestHeaders>
+            <responseDataOnError>false</responseDataOnError>
+            <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+            <assertionsResultsToSave>0</assertionsResultsToSave>
+            <bytes>true</bytes>
+            <sentBytes>true</sentBytes>
+            <url>true</url>
+            <threadCounts>true</threadCounts>
+            <idleTime>true</idleTime>
+            <connectTime>true</connectTime>
+          </value>
+        </objProp>
+        <stringProp name="TestPlan.comments">GUI에서 요청·응답과 처리 결과를 확인하는 리스너(View Results Tree)다. 테스트 계획 바로 아래에 있어 모든 스레드 그룹의 샘플 결과가 수집 대상이다. Filename이 비어 있으므로 이 리스너에서 별도 결과 파일을 저장하지 않는다.
+기능 확인이나 오류 분석에 사용하며, 성능 측정 시에는 비활성화한다. GUI에 결과를 표시하면 메모리와 CPU를 사용해 측정에 영향을 줄 수 있다. 활성화와 비활성화는 요소의 우클릭 메뉴에서 Enable 또는 Disable을 선택한다.</stringProp>
+        <stringProp name="filename"></stringProp>
+      </ResultCollector>
+      <hashTree/>
+      <ResultCollector guiclass="SimpleDataWriter" testclass="ResultCollector" testname="요청별 결과 파일 저장(resultDir의 실행06_{실행 ID}_JMeter요청별결과.jtl)" enabled="true">
+        <boolProp name="ResultCollector.error_logging">false</boolProp>
+        <objProp>
+          <name>saveConfig</name>
+          <value class="SampleSaveConfiguration">
+            <time>true</time>
+            <latency>true</latency>
+            <timestamp>true</timestamp>
+            <success>true</success>
+            <label>true</label>
+            <code>true</code>
+            <message>true</message>
+            <threadName>true</threadName>
+            <dataType>true</dataType>
+            <encoding>false</encoding>
+            <assertions>true</assertions>
+            <subresults>true</subresults>
+            <responseData>false</responseData>
+            <samplerData>false</samplerData>
+            <xml>false</xml>
+            <fieldNames>true</fieldNames>
+            <responseHeaders>false</responseHeaders>
+            <requestHeaders>false</requestHeaders>
+            <responseDataOnError>false</responseDataOnError>
+            <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+            <assertionsResultsToSave>0</assertionsResultsToSave>
+            <bytes>true</bytes>
+            <sentBytes>true</sentBytes>
+            <url>true</url>
+            <threadCounts>true</threadCounts>
+            <idleTime>true</idleTime>
+            <connectTime>true</connectTime>
+          </value>
+        </objProp>
+        <stringProp name="TestPlan.comments">모든 스레드 그룹의 샘플 결과를 CSV 형식의 결과 파일로 저장하는 리스너(Simple Data Writer)다. 화면에 결과를 표시하지 않고 파일 저장만 수행한다.
+저장 경로는 JMeter 속성 cap.resultFile의 값이다. 테스트 시작 시 사용자 정의 변수 settingsLoadResult의 스크립트가 이 속성에 resultDir 디렉터리의 실행06_{실행 ID}_JMeter요청별결과.jtl을 설정한다. 실행 ID에 초 단위 시각이 포함되므로 실행마다 새 파일이 생성된다.
+저장하는 열은 timeStamp, elapsed, label, responseCode, responseMessage, threadName, dataType, success, failureMessage, bytes, sentBytes, grpThreads, allThreads, URL, Latency, IdleTime, Connect와 sample_variables에 지정한 변수다.
+측정 결과를 엑셀로 집계하는 스크립트는 이 파일을 JMeter 결과 파일로 입력받는다.</stringProp>
+        <stringProp name="filename">${__P(cap.resultFile,)}</stringProp>
+      </ResultCollector>
+      <hashTree/>
+      <SetupThreadGroup guiclass="SetupThreadGroupGui" testclass="SetupThreadGroup" testname="시작 단계: 실행 조건 확인과 로그인(판매자, 결제용 구매자)">
+        <stringProp name="TestPlan.comments">측정에 필요한 사전 작업을 수행하는 setUp Thread Group이다. 이 그룹이 종료된 뒤 실행 정보 기록과 두 측정용 스레드 그룹이 시작된다.
+loginThreads개 스레드(기본 4개)가 회원 CSV를 나누어 읽으며 다음 작업을 반복한다.
+1. 「회원 파일 한 줄 읽기」에서 다음 회원 정보를 읽는다. CSV 데이터는 트리 표시 순서와 관계없이 반복 시작 시 읽는다.
+2. 각 스레드의 첫 반복에서 「실행 조건 확인」을 호출한다. 공통 검사는 최초 진입 스레드가 수행하고, 나머지 스레드는 결과를 공유한다.
+3. 판매자 또는 결제용 구매자이면 로그인하고, 측정 요청에서 사용할 인증 쿠키를 JMeter 속성에 저장한다. 수락용 구매 희망자(offerBuyer)는 로그인 대상에서 제외한다.
+4. 파일 끝에 도달한 스레드는 종료한다. 모든 스레드가 종료되면 준비 단계가 끝난다.</stringProp>
+        <stringProp name="ThreadGroup.num_threads">${__P(loginThreads,4)}</stringProp>
+        <intProp name="ThreadGroup.ramp_time">0</intProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller">
+          <intProp name="LoopController.loops">-1</intProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+      </SetupThreadGroup>
+      <hashTree>
+        <OnceOnlyController guiclass="OnceOnlyControllerGui" testclass="OnceOnlyController" testname="스레드마다 한 번">
+          <stringProp name="TestPlan.comments">하위 요소를 각 스레드의 첫 반복에서만 실행하는 Once Only Controller다.
+회원 CSV를 읽을 때마다 반복되는 실행 조건 검사를 방지한다. 각 스레드는 「실행 조건 확인」을 한 번씩 호출하되, 해당 스크립트의 동기화 처리로 공통 검사는 한 번만 수행한다.</stringProp>
+        </OnceOnlyController>
+        <hashTree>
+          <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="실행 조건 확인" enabled="true">
+            <stringProp name="TestPlan.comments">Groovy 스크립트로 실행 전 필수 조건을 검사하는 JSR223 Sampler다. 이 샘플러 자체는 HTTP 요청을 전송하지 않는다.
+
+[검사 항목]
+- 실행 설정 파일의 값을 JMeter 속성으로 저장하는 스크립트(사용자 정의 변수 settingsLoadResult)가 오류 없이 종료했는지 확인한다.
+- serverHost, serverPort, memberTag, resultDir, ratePerSec, durationSec 속성에 비어 있지 않은 값이 있는지 확인한다.
+- sample_variables 값이 Parameters에 지정된 변수 목록과 순서까지 일치하는지 확인한다.
+- sampleresult.timestamp.start 값이 true인지 확인한다.
+- resultDir 디렉터리가 존재하고, 같은 이름의 실행 정보 CSV가 없는지 확인한다. 기존 파일이 있으면 덮어쓰지 않는다.
+- 계획 파일과 같은 디렉터리에 회원·수락 요청·결제 요청 CSV가 있는지 확인한다.
+
+조건을 충족하지 않으면 사유를 「[실행 중단]」 접두어와 함께 JMeter 로그에 기록하고 테스트 중단을 요청한다.
+검사를 통과하면 로그인 대상 회원 수와 두 요청 데이터 파일의 데이터 행 수를 계산해 JMeter 속성에 저장한다. 로그인 대상은 회원 CSV에서 role이 offerBuyer가 아닌 행이다.
+동기화 구간에 최초로 진입한 스레드가 검사와 집계를 수행하고, 나머지 스레드는 저장된 결과를 확인한다.
+JMeter GUI에서는 JMeter 속성이 다음 실행까지 유지된다. 각 실행에서 동기화 구간에 최초로 진입한 스레드는 검사 전에 이전 실행의 검사 결과, 로그인 대상 회원 수, 로그인 완료 건수, 로그인 완료 시각, 초기 대기 시간, 요청 데이터 행 수를 삭제한다. 실행의 구분에는 테스트 시작 시각을 사용한다.
+CSV 파일 읽기가 먼저 수행되므로 파일 읽기 오류가 발생하면 이 검사에 도달하지 못할 수 있다.</stringProp>
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="parameters">runId,traceRequestId,productId,businessRequestId,errorCode,offerId,allocationNo,orderId,reservationId</stringProp>
+            <stringProp name="filename"></stringProp>
+            <stringProp name="cacheKey">true</stringProp>
+            <stringProp name="script">import groovy.json.JsonSlurper
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicInteger
+
+// JMeter 속성 값. 없거나 빈 값이면 null
+def P = { String k -&gt; def v = props.get(k); (v == null || String.valueOf(v).trim().isEmpty()) ? null : String.valueOf(v).trim() }
+def KST = ZoneId.of(&apos;Asia/Seoul&apos;)
+def fmtMs = { long ms -&gt; DateTimeFormatter.ofPattern(&quot;yyyy-MM-dd&apos;T&apos;HH:mm:ss.SSSXXX&quot;).withZone(KST).format(Instant.ofEpochMilli(ms)) }
+def BOM = &apos;﻿&apos;
+// 계획 파일이 있는 폴더의 「실행NN_{memberTag}_이름.csv」
+def dataFile = { String name -&gt; new File(new File(org.apache.jmeter.services.FileServer.getFileServer().getBaseDir()), vars.get(&apos;filePrefix&apos;) + &apos;_&apos; + P(&apos;memberTag&apos;) + &apos;_&apos; + name + &apos;.csv&apos;) }
+def cell = { Object v -&gt; String s = (v == null ? &apos;&apos; : String.valueOf(v)); (s.contains(&apos;,&apos;) || s.contains(&apos;&quot;&apos;) || s.contains(&apos;\n&apos;) || s.contains(&apos;\r&apos;)) ? (&apos;&quot;&apos; + s.replace(&apos;&quot;&apos;, &apos;&quot;&quot;&apos;) + &apos;&quot;&apos;) : s }
+def writeCsv = { File f, List header, List rows -&gt;
+    StringBuilder sb = new StringBuilder(BOM)
+    sb.append(header.collect { cell(it) }.join(&apos;,&apos;)).append(&apos;\n&apos;)
+    rows.each { r -&gt; sb.append((r as List).collect { cell(it) }.join(&apos;,&apos;)).append(&apos;\n&apos;) }
+    f.setText(sb.toString(), &apos;UTF-8&apos;)
+}
+def parse = { String body -&gt; try { return (body == null || body.isEmpty()) ? null : new JsonSlurper().parseText(body) } catch (Exception e) { return null } }
+// 사유를 JMeter 로그와 요청 결과에 기록하고 실행 전체를 중단한다
+def fail = { def res, String msg -&gt;
+    log.error(&apos;[실행 중단] &apos; + msg)
+    props.put(&apos;cap.failed&apos;, msg)
+    res.setSuccessful(false)
+    res.setResponseMessage(msg)
+    res.setStopTestNow(true)
+}
+
+synchronized (props) {
+    // JMeter GUI에서는 JMeter 속성이 다음 실행까지 유지된다. 이번 실행에서 최초로 진입한 스레드가 이전 실행의 준비 상태를 삭제한다.
+    long testStart = org.apache.jmeter.threads.JMeterContextService.getTestStartTime()
+    if (props.get(&apos;cap.measure.testStart&apos;) != testStart) {
+        props.put(&apos;cap.measure.testStart&apos;, testStart)
+        [&apos;cap.measure.checked&apos;, &apos;cap.failed&apos;, &apos;cap.expectedLogin&apos;, &apos;cap.loginCount&apos;, &apos;cap.loginDoneMs&apos;, &apos;cap.leadPauseSec&apos;, &apos;cap.acceptRowCount&apos;, &apos;cap.payRowCount&apos;].each { props.remove(it) }
+    }
+    if (props.get(&apos;cap.measure.checked&apos;) == null) {
+        List errs = []
+        // 실행 설정 파일의 값을 JMeter 속성으로 저장하는 스크립트(사용자 정의 변수 settingsLoadResult)의 결과
+        if (vars.get(&apos;settingsLoadResult&apos;) != &apos;OK&apos;) errs &lt;&lt; (P(&apos;cap.settingsError&apos;) ?: &apos;실행 설정 파일의 값을 JMeter 속성으로 저장하는 스크립트(사용자 정의 변수 settingsLoadResult)가 실행되지 않음&apos;)
+        [&apos;serverHost&apos;, &apos;serverPort&apos;, &apos;memberTag&apos;, &apos;resultDir&apos;, &apos;ratePerSec&apos;, &apos;durationSec&apos;].each {
+            if (P(it) == null) errs &lt;&lt; (&apos;JMeter 속성 &apos; + it + &apos;가 없음(실행 설정 파일의 둘째 줄에 입력하거나 -J&apos; + it + &apos;=값으로 전달)&apos;)
+        }
+        String expected = args[0]
+        if (P(&apos;sample_variables&apos;) != expected) errs &lt;&lt; (&apos;JMeter 속성 sample_variables가 &apos; + expected + &apos;가 아님(지금 값 &apos; + P(&apos;sample_variables&apos;) + &apos;). 이 값이 아니면 결과 파일에 필요한 열이 기록되지 않음&apos;)
+        if (P(&apos;sampleresult.timestamp.start&apos;) != &apos;true&apos;) errs &lt;&lt; &apos;JMeter 속성 sampleresult.timestamp.start가 true가 아님. 결과 파일의 timeStamp가 요청 시작 시각이 아니게 됨&apos;
+        File dir = P(&apos;resultDir&apos;) == null ? null : new File(P(&apos;resultDir&apos;))
+        if (dir != null &amp;&amp; !dir.isDirectory()) errs &lt;&lt; (&apos;결과 폴더가 없음: &apos; + dir)
+        if (P(&apos;memberTag&apos;) != null) {
+            if (dir != null &amp;&amp; new File(dir, vars.get(&apos;filePrefix&apos;) + &apos;_&apos; + P(&apos;memberTag&apos;) + &apos;_실행정보.csv&apos;).exists()) errs &lt;&lt; &apos;결과 폴더에 실행정보 파일이 이미 있음. 덮어쓰지 않음&apos;
+            [&apos;회원&apos;, &apos;수락요청데이터&apos;, &apos;결제요청데이터&apos;].each { if (!dataFile(it).isFile()) errs &lt;&lt; (&apos;파일이 없음: &apos; + dataFile(it).getName()) }
+        }
+        if (errs.isEmpty()) {
+            // 로그인 대상: 판매자와 결제용 구매자. 회원 파일의 값에는 쉼표가 없다
+            List lines = dataFile(&apos;회원&apos;).readLines(&apos;UTF-8&apos;)
+            int expectedLogin = lines.drop(1).count { String line -&gt; line.trim() &amp;&amp; line.split(&apos;,&apos;)[1] != &apos;offerBuyer&apos; } as int
+            props.put(&apos;cap.expectedLogin&apos;, expectedLogin)
+            props.put(&apos;cap.loginCount&apos;, new AtomicInteger())
+            props.put(&apos;cap.acceptRowCount&apos;, Math.max(0, dataFile(&apos;수락요청데이터&apos;).readLines(&apos;UTF-8&apos;).count { it.trim() } - 1))
+            props.put(&apos;cap.payRowCount&apos;, Math.max(0, dataFile(&apos;결제요청데이터&apos;).readLines(&apos;UTF-8&apos;).count { it.trim() } - 1))
+            props.put(&apos;cap.measure.checked&apos;, &apos;OK&apos;)
+            log.info(&apos;[측정] 실행 조건 확인 완료. 실행 ID &apos; + vars.get(&apos;runId&apos;) + &apos;, 로그인 대상 &apos; + expectedLogin + &apos;명&apos;)
+        } else {
+            props.put(&apos;cap.measure.checked&apos;, &apos;FAIL&apos;)
+            fail(SampleResult, errs.join(&apos; / &apos;))
+            return
+        }
+    } else if (props.get(&apos;cap.measure.checked&apos;) != &apos;OK&apos;) {
+        SampleResult.setSuccessful(false)
+        SampleResult.setResponseMessage(&apos;실행 조건 확인 실패&apos;)
+        return
+    }
+}
+SampleResult.setResponseMessage(&apos;실행 조건 확인 완료&apos;)
+</stringProp>
+          </JSR223Sampler>
+          <hashTree/>
+        </hashTree>
+        <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="회원 파일 한 줄 읽기(실행06_{memberTag}_회원.csv)" enabled="true">
+          <stringProp name="TestPlan.comments">로그인에 사용할 회원 정보를 읽는 CSV Data Set Config다. 입력 파일은 계획 파일과 같은 디렉터리의 실행06_{memberTag}_회원.csv이며, {memberTag}에는 JMeter 속성 memberTag를 적용한다.
+첫 행을 변수명으로 사용하고, 두 번째 행부터 반복마다 한 행씩 읽는다. 각 열의 값은 다음 변수에 저장한다.
+- tag: 회원 ID 구분값
+- role: 역할(seller: 판매자, offerBuyer: 수락용 구매 희망자, payBuyer: 결제용 구매자)
+- roleName: 역할의 한글 이름
+- seq: 역할별 순번
+- memberId: 회원 ID
+- password: 비밀번호
+
+같은 스레드 그룹의 스레드가 파일 읽기 위치를 공유하므로 각 스레드는 서로 다른 행을 읽는다. 파일을 모두 읽으면 재사용하지 않고 해당 스레드를 종료한다.
+CSV 읽기는 반복 시작 시 수행된다. memberTag는 테스트 시작 시 실행06_실행설정.csv에서 읽어 JMeter 속성으로 저장한 값이다. 이 값을 읽지 못하면 파일명에 1이 적용된다. 이때 실행06_1_회원.csv가 없거나 읽을 수 없으면 「실행 조건 확인」보다 먼저 파일 읽기 오류가 발생한다.</stringProp>
+          <stringProp name="delimiter">,</stringProp>
+          <stringProp name="fileEncoding">UTF-8</stringProp>
+          <stringProp name="filename">실행06_${__P(memberTag)}_회원.csv</stringProp>
+          <boolProp name="ignoreFirstLine">false</boolProp>
+          <boolProp name="quotedData">true</boolProp>
+          <boolProp name="recycle">false</boolProp>
+          <stringProp name="shareMode">shareMode.group</stringProp>
+          <boolProp name="stopThread">true</boolProp>
+          <stringProp name="variableNames"></stringProp>
+        </CSVDataSet>
+        <hashTree/>
+        <IfController guiclass="IfControllerPanel" testclass="IfController" testname="판매자와 결제용 구매자만(수락용 구매 희망자는 측정 중 요청을 보내지 않음)" enabled="true">
+          <stringProp name="TestPlan.comments">회원의 역할에 따라 로그인 실행 여부를 결정하는 If Controller다. 조건은 role != &apos;offerBuyer&apos;이며, 수락용 구매 희망자를 제외한 회원에 대해 하위 로그인 요청을 실행한다.
+준비 계획에서 생성하는 역할 구성을 기준으로 판매자와 결제용 구매자가 로그인 대상이다. 가격 제안 수락은 판매자, 등록 가격 결제는 결제용 구매자의 인증 쿠키를 사용한다. 수락용 구매 희망자는 준비 단계에서 가격 제안을 등록한 후 측정 중에는 요청을 보내지 않으므로 로그인하지 않는다.</stringProp>
+          <stringProp name="IfController.condition">${__groovy(vars.get(&apos;role&apos;) != &apos;offerBuyer&apos;)}</stringProp>
+          <boolProp name="IfController.evaluateAll">false</boolProp>
+          <boolProp name="IfController.useExpression">true</boolProp>
+        </IfController>
+        <hashTree>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="로그인" enabled="true">
+            <stringProp name="TestPlan.comments">회원 CSV에서 읽은 memberId와 password로 로그인을 요청하는 HTTP Request 샘플러다. POST ${contextPath}/login으로 userid와 password를 폼 형식으로 전송한다.
+이 계획의 로그인 성공 조건은 HTTP 상태 코드 302와 Authorization 쿠키 수신이다.
+요청 전에는 하위 Header Manager가 폼 형식의 Content-Type을 적용한다. 응답 후에는 정규식 추출기가 인증 쿠키를 추출하고, 후처리 스크립트가 성공 여부를 확인해 쿠키를 공유 속성에 저장한다.</stringProp>
+            <stringProp name="HTTPSampler.connect_timeout">${connectTimeoutMs}</stringProp>
+            <stringProp name="HTTPSampler.response_timeout">${responseTimeoutMs}</stringProp>
+            <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+            <stringProp name="HTTPSampler.path">${contextPath}/login</stringProp>
+            <stringProp name="HTTPSampler.method">POST</stringProp>
+            <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+            <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+              <collectionProp name="Arguments.arguments">
+                <elementProp name="userid" elementType="HTTPArgument">
+                  <boolProp name="HTTPArgument.always_encode">true</boolProp>
+                  <stringProp name="Argument.name">userid</stringProp>
+                  <stringProp name="Argument.value">${memberId}</stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                  <boolProp name="HTTPArgument.use_equals">true</boolProp>
+                </elementProp>
+                <elementProp name="password" elementType="HTTPArgument">
+                  <boolProp name="HTTPArgument.always_encode">true</boolProp>
+                  <stringProp name="Argument.name">password</stringProp>
+                  <stringProp name="Argument.value">${password}</stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                  <boolProp name="HTTPArgument.use_equals">true</boolProp>
+                </elementProp>
+              </collectionProp>
+            </elementProp>
+          </HTTPSamplerProxy>
+          <hashTree>
+            <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="폼 헤더" enabled="true">
+              <collectionProp name="HeaderManager.headers">
+                <elementProp name="" elementType="Header">
+                  <stringProp name="Header.name">Content-Type</stringProp>
+                  <stringProp name="Header.value">application/x-www-form-urlencoded</stringProp>
+                </elementProp>
+              </collectionProp>
+              <stringProp name="TestPlan.comments">로그인 요청에 Content-Type: application/x-www-form-urlencoded를 설정하는 HTTP Header Manager다. 회원 ID와 비밀번호를 이름=값 형태의 폼 데이터로 전송하기 위한 헤더다.</stringProp>
+            </HeaderManager>
+            <hashTree/>
+            <RegexExtractor guiclass="RegexExtractorGui" testclass="RegexExtractor" testname="응답 헤더의 로그인 쿠키(Authorization)를 변수 loginCookie에 저장" enabled="true">
+              <stringProp name="TestPlan.comments">로그인 응답 헤더에서 Authorization 쿠키 값을 추출하는 Regular Expression Extractor다.
+정규식 Authorization=([^;\s]+)의 첫 번째 일치 항목에서 쿠키 값만 추출해 loginCookie 변수에 저장한다. 일치 항목이 없으면 기본값 NOT_FOUND를 저장한다.
+이후 JSR223 PostProcessor가 HTTP 상태 코드와 loginCookie 값을 함께 확인해 로그인 성공 여부를 판단한다.</stringProp>
+              <stringProp name="RegexExtractor.useHeaders">true</stringProp>
+              <stringProp name="RegexExtractor.refname">loginCookie</stringProp>
+              <stringProp name="RegexExtractor.regex">Authorization=([^;\s]+)</stringProp>
+              <stringProp name="RegexExtractor.template">$1$</stringProp>
+              <stringProp name="RegexExtractor.default">NOT_FOUND</stringProp>
+              <boolProp name="RegexExtractor.default_empty_value">false</boolProp>
+              <stringProp name="RegexExtractor.match_number">1</stringProp>
+            </RegexExtractor>
+            <hashTree/>
+            <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="302와 로그인 쿠키 확인, 쿠키를 속성에 보관(실패하면 실행 전체 중단)" enabled="true">
+              <stringProp name="TestPlan.comments">로그인 응답을 검증하고 인증 쿠키와 진행 상태를 저장하는 JSR223 PostProcessor다.
+1. HTTP 상태 코드가 302이고 loginCookie가 null 또는 NOT_FOUND가 아닌지 확인한다. 조건을 충족하지 않으면 회원 정보와 응답 코드를 로그에 기록하고 테스트 중단을 요청한다.
+2. 쿠키를 JMeter 속성 cap.tok.{회원 ID}에 저장한다. 다른 스레드 그룹의 측정 요청에서도 해당 회원의 인증 정보를 사용할 수 있도록 공유 속성을 사용하며, 이 스크립트는 쿠키를 파일에 저장하지 않는다.
+3. 로그인 완료 건수를 1 증가시킨다. 「실행 정보 기록」에서 이 값을 로그인 대상 회원 수와 비교한다.
+4. 로그인 완료 건수가 대상 회원 수에 도달하면 로그인 완료 시각을 cap.loginDoneMs에 저장하고, 초기 대기 시간을 계산해 cap.leadPauseSec에 저장한다.
+
+초기 대기 시간은 「테스트 시작부터 로그인 완료까지의 경과 시간(초 단위 올림) + startPauseSec」로 계산한다. 테스트 시작 시각을 기준으로 측정 시작 예정 시각을 산출하기 위한 값이다. 경과 시간이 42.3초이고 startPauseSec가 10이면 cap.leadPauseSec는 53초다.</stringProp>
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename"></stringProp>
+              <stringProp name="cacheKey">true</stringProp>
+              <stringProp name="script">import groovy.json.JsonSlurper
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicInteger
+
+// JMeter 속성 값. 없거나 빈 값이면 null
+def P = { String k -&gt; def v = props.get(k); (v == null || String.valueOf(v).trim().isEmpty()) ? null : String.valueOf(v).trim() }
+def KST = ZoneId.of(&apos;Asia/Seoul&apos;)
+def fmtMs = { long ms -&gt; DateTimeFormatter.ofPattern(&quot;yyyy-MM-dd&apos;T&apos;HH:mm:ss.SSSXXX&quot;).withZone(KST).format(Instant.ofEpochMilli(ms)) }
+def BOM = &apos;﻿&apos;
+// 계획 파일이 있는 폴더의 「실행NN_{memberTag}_이름.csv」
+def dataFile = { String name -&gt; new File(new File(org.apache.jmeter.services.FileServer.getFileServer().getBaseDir()), vars.get(&apos;filePrefix&apos;) + &apos;_&apos; + P(&apos;memberTag&apos;) + &apos;_&apos; + name + &apos;.csv&apos;) }
+def cell = { Object v -&gt; String s = (v == null ? &apos;&apos; : String.valueOf(v)); (s.contains(&apos;,&apos;) || s.contains(&apos;&quot;&apos;) || s.contains(&apos;\n&apos;) || s.contains(&apos;\r&apos;)) ? (&apos;&quot;&apos; + s.replace(&apos;&quot;&apos;, &apos;&quot;&quot;&apos;) + &apos;&quot;&apos;) : s }
+def writeCsv = { File f, List header, List rows -&gt;
+    StringBuilder sb = new StringBuilder(BOM)
+    sb.append(header.collect { cell(it) }.join(&apos;,&apos;)).append(&apos;\n&apos;)
+    rows.each { r -&gt; sb.append((r as List).collect { cell(it) }.join(&apos;,&apos;)).append(&apos;\n&apos;) }
+    f.setText(sb.toString(), &apos;UTF-8&apos;)
+}
+def parse = { String body -&gt; try { return (body == null || body.isEmpty()) ? null : new JsonSlurper().parseText(body) } catch (Exception e) { return null } }
+// 사유를 JMeter 로그와 요청 결과에 기록하고 실행 전체를 중단한다
+def fail = { def res, String msg -&gt;
+    log.error(&apos;[실행 중단] &apos; + msg)
+    props.put(&apos;cap.failed&apos;, msg)
+    res.setSuccessful(false)
+    res.setResponseMessage(msg)
+    res.setStopTestNow(true)
+}
+
+String token = vars.get(&apos;loginCookie&apos;)
+String code = prev.getResponseCode()
+if (code != &apos;302&apos; || token == null || token == &apos;NOT_FOUND&apos;) {
+    fail(prev, vars.get(&apos;roleName&apos;) + &apos; &apos; + vars.get(&apos;memberId&apos;) + &apos; 로그인 응답 &apos; + code + &apos;(기대 302), 로그인 쿠키 &apos; + ((token == null || token == &apos;NOT_FOUND&apos;) ? &apos;없음&apos; : &apos;있음&apos;))
+    return
+}
+props.put(&apos;cap.tok.&apos; + vars.get(&apos;memberId&apos;), token)
+int done = (props.get(&apos;cap.loginCount&apos;) as AtomicInteger).incrementAndGet()
+// 측정 파일에서만: 마지막 로그인이 끝나면 요청 발생 전 대기 시간을 정한다.
+// Open Model Thread Group의 일정은 스레드 그룹 시작이 아니라 테스트 시작 시각부터 계산되므로, 로그인에 걸린 시간을 대기 시간에 더한다.
+def expectedLogin = props.get(&apos;cap.expectedLogin&apos;)
+if (expectedLogin != null &amp;&amp; done == (expectedLogin as int)) {
+    long now = System.currentTimeMillis()
+    long sinceStart = now - org.apache.jmeter.threads.JMeterContextService.getTestStartTime()
+    long lead = (long) Math.ceil(sinceStart / 1000.0d) + (vars.get(&apos;startPauseSec&apos;) as long)
+    props.put(&apos;cap.loginDoneMs&apos;, now)
+    props.put(&apos;cap.leadPauseSec&apos;, String.valueOf(lead))
+}
+</stringProp>
+            </JSR223PostProcessor>
+            <hashTree/>
+          </hashTree>
+        </hashTree>
+      </hashTree>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="실행 정보 기록(Open Model Thread Group과 같은 시점에 시작)" enabled="true">
+        <stringProp name="TestPlan.comments">실행 정보를 저장하기 위한 일반 Thread Group이다. 준비 단계가 끝나면 두 측정용 스레드 그룹과 병렬로 실행된다.
+스레드 1개가 하위 「실행 정보 기록」 샘플러를 한 번 실행한 뒤 종료한다. 생성한 실행 정보 CSV는 측정 결과를 엑셀로 집계하는 스크립트의 입력으로 사용한다.</stringProp>
+        <intProp name="ThreadGroup.num_threads">1</intProp>
+        <intProp name="ThreadGroup.ramp_time">0</intProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller">
+          <stringProp name="LoopController.loops">1</stringProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+      </ThreadGroup>
+      <hashTree>
+        <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="실행 정보 기록" enabled="true">
+          <stringProp name="TestPlan.comments">준비 단계의 결과를 확인하고 실행 정보 CSV를 저장하는 JSR223 Sampler다. 이 샘플러 자체는 HTTP 요청을 전송하지 않는다.
+
+[준비 상태 확인]
+- 실행 조건 검사 결과가 OK인지 확인한다.
+- 로그인 완료 건수가 로그인 대상 회원 수와 일치하는지 확인한다.
+- 초기 대기 시간(cap.leadPauseSec)이 설정되어 있는지 확인한다.
+- 요청 시작 예정 시각이 아직 지나지 않았는지 확인한다.
+조건을 충족하지 않으면 사유를 JMeter 로그에 기록하고 테스트 중단을 요청한다. 요청 시작 예정 시각이 이미 지났다면 startPauseSec를 늘려 다시 실행하도록 오류 메시지를 남긴다.
+
+[실행 정보 저장]
+resultDir 디렉터리의 실행06_{memberTag}_실행정보.csv에 항목과 값을 저장한다. 주요 항목은 실행 ID, 테스트 이름, 서버 주소, 유형별 목표 요청률, 부하 발생 시간, 부하 일정, 테스트 시작·로그인 완료·요청 시작 및 종료 예정 시각, 타임아웃, 로그인 완료 건수, 요청 데이터 행 수, JMeter 버전이다. sample_variables와 sampleresult.timestamp.start 값도 함께 기록한다.
+시각은 Asia/Seoul 기준으로 표시하며, 테스트 시작 시각과 요청 시작 예정 시각은 밀리초 값도 별도로 저장한다.</stringProp>
+          <stringProp name="scriptLanguage">groovy</stringProp>
+          <stringProp name="parameters"></stringProp>
+          <stringProp name="filename"></stringProp>
+          <stringProp name="cacheKey">true</stringProp>
+          <stringProp name="script">import groovy.json.JsonSlurper
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicInteger
+
+// JMeter 속성 값. 없거나 빈 값이면 null
+def P = { String k -&gt; def v = props.get(k); (v == null || String.valueOf(v).trim().isEmpty()) ? null : String.valueOf(v).trim() }
+def KST = ZoneId.of(&apos;Asia/Seoul&apos;)
+def fmtMs = { long ms -&gt; DateTimeFormatter.ofPattern(&quot;yyyy-MM-dd&apos;T&apos;HH:mm:ss.SSSXXX&quot;).withZone(KST).format(Instant.ofEpochMilli(ms)) }
+def BOM = &apos;﻿&apos;
+// 계획 파일이 있는 폴더의 「실행NN_{memberTag}_이름.csv」
+def dataFile = { String name -&gt; new File(new File(org.apache.jmeter.services.FileServer.getFileServer().getBaseDir()), vars.get(&apos;filePrefix&apos;) + &apos;_&apos; + P(&apos;memberTag&apos;) + &apos;_&apos; + name + &apos;.csv&apos;) }
+def cell = { Object v -&gt; String s = (v == null ? &apos;&apos; : String.valueOf(v)); (s.contains(&apos;,&apos;) || s.contains(&apos;&quot;&apos;) || s.contains(&apos;\n&apos;) || s.contains(&apos;\r&apos;)) ? (&apos;&quot;&apos; + s.replace(&apos;&quot;&apos;, &apos;&quot;&quot;&apos;) + &apos;&quot;&apos;) : s }
+def writeCsv = { File f, List header, List rows -&gt;
+    StringBuilder sb = new StringBuilder(BOM)
+    sb.append(header.collect { cell(it) }.join(&apos;,&apos;)).append(&apos;\n&apos;)
+    rows.each { r -&gt; sb.append((r as List).collect { cell(it) }.join(&apos;,&apos;)).append(&apos;\n&apos;) }
+    f.setText(sb.toString(), &apos;UTF-8&apos;)
+}
+def parse = { String body -&gt; try { return (body == null || body.isEmpty()) ? null : new JsonSlurper().parseText(body) } catch (Exception e) { return null } }
+// 사유를 JMeter 로그와 요청 결과에 기록하고 실행 전체를 중단한다
+def fail = { def res, String msg -&gt;
+    log.error(&apos;[실행 중단] &apos; + msg)
+    props.put(&apos;cap.failed&apos;, msg)
+    res.setSuccessful(false)
+    res.setResponseMessage(msg)
+    res.setStopTestNow(true)
+}
+
+long now = System.currentTimeMillis()
+if (props.get(&apos;cap.measure.checked&apos;) != &apos;OK&apos;) { fail(SampleResult, &apos;실행 조건 확인을 통과하지 못함&apos;); return }
+int expected = props.get(&apos;cap.expectedLogin&apos;) as int
+int got = (props.get(&apos;cap.loginCount&apos;) as AtomicInteger).get()
+if (got != expected) { fail(SampleResult, &apos;로그인 &apos; + got + &apos;건(기대 &apos; + expected + &apos;건)&apos;); return }
+if (P(&apos;cap.leadPauseSec&apos;) == null) { fail(SampleResult, &apos;요청 발생 전 대기 시간이 정해지지 않음&apos;); return }
+long testStart = org.apache.jmeter.threads.JMeterContextService.getTestStartTime()
+long lead = P(&apos;cap.leadPauseSec&apos;) as long
+long loginDone = props.get(&apos;cap.loginDoneMs&apos;) as long
+long arrivalStart = testStart + lead * 1000L
+long arrivalEnd = arrivalStart + (P(&apos;durationSec&apos;) as long) * 1000L
+if (arrivalStart &lt;= now) { fail(SampleResult, &apos;요청 발생 시작 예정 시각이 이미 지남. startPauseSec를 늘려 다시 실행&apos;); return }
+File f = new File(new File(P(&apos;resultDir&apos;)), vars.get(&apos;filePrefix&apos;) + &apos;_&apos; + P(&apos;memberTag&apos;) + &apos;_실행정보.csv&apos;)
+writeCsv(f, [&apos;항목&apos;, &apos;값&apos;], [
+    [&apos;실행 ID&apos;, vars.get(&apos;runId&apos;)],
+    [&apos;테스트 이름&apos;, vars.get(&apos;testLogNameText&apos;)],
+    [&apos;회원 ID 구분값(memberTag)&apos;, P(&apos;memberTag&apos;)],
+    [&apos;서버&apos;, (P(&apos;serverProtocol&apos;) ?: &apos;http&apos;) + &apos;://&apos; + P(&apos;serverHost&apos;) + &apos;:&apos; + P(&apos;serverPort&apos;) + vars.get(&apos;contextPath&apos;)],
+    [&apos;유형별 초당 요청 수&apos;, P(&apos;ratePerSec&apos;)],
+    [&apos;요청을 발생시키는 시간(초)&apos;, P(&apos;durationSec&apos;)],
+    [&apos;로그인 종료 뒤 요청 발생 전 대기(초, 속성 startPauseSec)&apos;, vars.get(&apos;startPauseSec&apos;)],
+    [&apos;요청 발생 종료 뒤 대기(초)&apos;, vars.get(&apos;endPauseSec&apos;)],
+    [&apos;Open Model Thread Group 일정(기준은 테스트 시작 시각)&apos;, &apos;pause(&apos; + lead + &apos; sec) rate(&apos; + P(&apos;ratePerSec&apos;) + &apos;/sec) random_arrivals(&apos; + P(&apos;durationSec&apos;) + &apos; sec) pause(&apos; + vars.get(&apos;endPauseSec&apos;) + &apos; sec)&apos;],
+    [&apos;테스트 시작 시각(ms)&apos;, testStart],
+    [&apos;테스트 시작 시각&apos;, fmtMs(testStart)],
+    [&apos;로그인 종료 시각&apos;, fmtMs(loginDone)],
+    [&apos;로그인에 걸린 시간(초)&apos;, String.format(&apos;%.1f&apos;, (loginDone - testStart) / 1000.0d)],
+    [&apos;스레드 그룹 시작 시각&apos;, fmtMs(now)],
+    [&apos;요청 발생 시작 예정 시각(ms)&apos;, arrivalStart],
+    [&apos;요청 발생 시작 예정 시각&apos;, fmtMs(arrivalStart)],
+    [&apos;요청 발생 종료 예정 시각(ms)&apos;, arrivalEnd],
+    [&apos;요청 발생 종료 예정 시각&apos;, fmtMs(arrivalEnd)],
+    [&apos;연결 제한(ms)&apos;, vars.get(&apos;connectTimeoutMs&apos;)],
+    [&apos;응답 제한(ms)&apos;, vars.get(&apos;responseTimeoutMs&apos;)],
+    [&apos;로그인한 회원 수&apos;, got],
+    [&apos;수락 요청 데이터 행 수&apos;, props.get(&apos;cap.acceptRowCount&apos;)],
+    [&apos;결제 요청 데이터 행 수&apos;, props.get(&apos;cap.payRowCount&apos;)],
+    [&apos;JMeter 버전&apos;, org.apache.jmeter.util.JMeterUtils.getJMeterVersion()],
+    [&apos;sample_variables&apos;, P(&apos;sample_variables&apos;)],
+    [&apos;sampleresult.timestamp.start&apos;, P(&apos;sampleresult.timestamp.start&apos;)],
+])
+SampleResult.setResponseMessage(&apos;실행 정보 기록: &apos; + f.getName())
+log.info(&apos;[측정] 스레드 그룹 시작 &apos; + fmtMs(now) + &apos;, 실행 ID &apos; + vars.get(&apos;runId&apos;) + &apos;, 로그인 &apos; + got + &apos;명&apos;)
+</stringProp>
+        </JSR223Sampler>
+        <hashTree/>
+      </hashTree>
+      <OpenModelThreadGroup guiclass="OpenModelThreadGroupGui" testclass="OpenModelThreadGroup" testname="가격 제안 수락: 일정에 따라 요청 발생">
+        <stringProp name="TestPlan.comments">가격 제안 수락 부하를 발생시키는 Open Model Thread Group이다. 이전 요청의 응답 완료 여부와 관계없이 Schedule에 지정한 요청률을 목표로 요청을 시작한다.
+
+[부하 일정]
+1. pause(cap.leadPauseSec sec): 로그인 소요 시간과 startPauseSec를 반영한 초기 대기 구간
+2. rate(ratePerSec/sec): 목표 요청률(건/초) 설정
+3. random_arrivals(durationSec sec): 지정한 시간 동안 무작위 간격으로 요청 시작
+4. pause(endPauseSec sec): 새 요청을 시작하지 않고 진행 중인 요청의 완료를 기다리는 구간
+
+ratePerSec가 5이고 durationSec가 90이면 요청률과 시간으로 계산한 목표 요청 수는 450건이다. 실제 전송 건수는 부하 발생 일정, 실행 환경, 데이터 수량에 따라 달라질 수 있다. 일정 종료 시 아직 실행 중인 요청은 중단된다.
+요청을 실행할 때 수락 요청 CSV에서 한 행을 읽어 「가격 제안 수락」을 한 번 수행한다. 파일을 모두 읽으면 추가 요청을 보내지 않는다.
+
+[난수 시드]
+Random Seed는 12345다. 0이 아닌 값을 지정하면 random_arrivals가 정하는 요청 시작 시각의 간격이 실행마다 동일하게 생성된다. 0을 지정하면 실행마다 다른 간격이 생성된다.
+「등록 가격 결제」 스레드 그룹은 다른 값(31415)을 사용한다. 두 스레드 그룹의 Random Seed가 같으면 수락 요청과 결제 요청이 매번 같은 시각에 시작된다.
+반복 측정에서 다른 간격을 사용하려면 두 스레드 그룹의 Random Seed를 변경하고, 서로 비교할 실행에는 같은 값을 사용한다.
+Random Seed가 같아도 요청이 실제로 전송되는 시각은 JMeter의 스레드 스케줄링과 네트워크 지연에 따라 달라질 수 있다.
+
+GUI의 일정 미리 보기에서 필요한 속성값을 해석하지 못하면 오류가 표시될 수 있다. 미리 보기 오류와 실제 실행 결과는 구분해 확인한다.</stringProp>
+        <stringProp name="OpenModelThreadGroup.schedule">pause(${__P(cap.leadPauseSec)} sec) rate(${__P(ratePerSec)}/sec) random_arrivals(${__P(durationSec)} sec) pause(${endPauseSec} sec)</stringProp>
+        <longProp name="OpenModelThreadGroup.random_seed">12345</longProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="OpenModelThreadGroupController"/>
+      </OpenModelThreadGroup>
+      <hashTree>
+        <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="수락 요청 데이터 한 줄 읽기(실행06_{memberTag}_수락요청데이터.csv)" enabled="true">
+          <stringProp name="TestPlan.comments">가격 제안 수락 요청에 사용할 데이터를 읽는 CSV Data Set Config다. 입력 파일은 준비 계획에서 생성한 실행06_{memberTag}_수락요청데이터.csv이며, 계획 파일과 같은 디렉터리에 둔다.
+첫 행을 변수명으로 사용하며, 데이터 한 행이 수락 요청 한 건에 해당한다.
+- tag: 회원 ID 구분값
+- allocationNo: 요청 데이터 순번
+- traceRequestId: 로그 추적용 요청 ID(accept-00001 형식). JMeter 결과와 서버 로그를 대조하는 데 사용한다.
+- productSeq, productId: 수락 대상 상품의 순번과 ID
+- sellerId: 상품을 등록한 판매자의 회원 ID. 해당 회원의 인증 쿠키로 요청한다.
+- offerBuyerId: 가격 제안을 등록한 구매 희망자의 회원 ID
+- conversationId: 가격 제안이 등록된 대화 ID
+- offerId: 수락할 가격 제안 ID
+
+같은 스레드 그룹에서 파일 읽기 위치를 공유한다. 파일을 모두 읽으면 데이터를 재사용하지 않고 해당 스레드를 종료한다.</stringProp>
+          <stringProp name="delimiter">,</stringProp>
+          <stringProp name="fileEncoding">UTF-8</stringProp>
+          <stringProp name="filename">실행06_${__P(memberTag)}_수락요청데이터.csv</stringProp>
+          <boolProp name="ignoreFirstLine">false</boolProp>
+          <boolProp name="quotedData">true</boolProp>
+          <boolProp name="recycle">false</boolProp>
+          <stringProp name="shareMode">shareMode.group</stringProp>
+          <boolProp name="stopThread">true</boolProp>
+          <stringProp name="variableNames"></stringProp>
+        </CSVDataSet>
+        <hashTree/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="가격 제안 수락" enabled="true">
+          <stringProp name="TestPlan.comments">판매자가 가격 제안을 수락하는 측정 대상 HTTP Request 샘플러다.
+수락 요청 CSV의 offerId를 사용해 POST ${contextPath}/api/offers/${offerId}/accept를 호출한다. 요청 본문은 없으며, sellerId에 해당하는 판매자의 인증 쿠키를 헤더로 전달한다.
+준비 시나리오의 가격 제안 조건은 개당 9,000원, 수량 1개다. 이 요청은 가격이나 수량을 전송하지 않고, 준비 단계에서 등록한 가격 제안을 ID로 지정해 수락한다.
+이 계획에는 실패한 수락 요청을 다시 실행하는 재시도 로직이 없다. 결과 파일의 label 값은 「가격 제안 수락」이다.</stringProp>
+          <stringProp name="HTTPSampler.connect_timeout">${connectTimeoutMs}</stringProp>
+          <stringProp name="HTTPSampler.response_timeout">${responseTimeoutMs}</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+          <stringProp name="HTTPSampler.path">${contextPath}/api/offers/${offerId}/accept</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="JSON 헤더, 판매자 로그인 쿠키, 서버 로그용 헤더" enabled="true">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/json</stringProp>
+              </elementProp>
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Cookie</stringProp>
+                <stringProp name="Header.value">Authorization=${__P(cap.tok.${sellerId},)}</stringProp>
+              </elementProp>
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">X-Test-Log-Name</stringProp>
+                <stringProp name="Header.value">${testLogName}</stringProp>
+              </elementProp>
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">X-Test-Log-Run-Id</stringProp>
+                <stringProp name="Header.value">${runId}</stringProp>
+              </elementProp>
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">X-Test-Log-Request-Id</stringProp>
+                <stringProp name="Header.value">${traceRequestId}</stringProp>
+              </elementProp>
+            </collectionProp>
+            <stringProp name="TestPlan.comments">가격 제안 수락 요청에 다음 HTTP 헤더를 설정한다.
+- Content-Type: application/json. 이 요청에는 본문이 없지만 헤더 값은 JSON으로 설정되어 있다.
+- Cookie: Authorization={인증 쿠키}. 준비 단계에서 cap.tok.{회원 ID}에 저장한 쿠키 중 sellerId에 해당하는 값을 사용한다.
+- X-Test-Log-Name: 테스트 이름
+- X-Test-Log-Run-Id: 실행 ID
+- X-Test-Log-Request-Id: 로그 추적용 요청 ID
+
+로그용 헤더는 서버에서 실행과 요청을 식별하기 위한 값이다. 실행 ID와 로그 추적용 요청 ID로 JMeter 결과와 서버 로그를 대조한다.</stringProp>
+          </HeaderManager>
+          <hashTree/>
+          <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="응답에서 오류 코드 또는 예약 ID 추출" enabled="true">
+            <stringProp name="TestPlan.comments">가격 제안 수락 응답에서 결과 기록에 필요한 값을 추출하는 JSR223 PostProcessor다. 응답 본문을 JSON 객체로 해석할 수 있을 때 다음 조건에 따라 변수에 저장한다.
+- HTTP 상태 코드가 200 또는 201이고 reservation.reservationId가 있으면 reservationId 변수에 저장한다.
+- 그 밖의 상태 코드이고 code 필드가 있으면 errorCode 변수에 저장한다.
+
+JSON 객체가 아니거나 해당 필드가 없으면 값을 저장하지 않는다. 추출한 값은 sample_variables 설정에 따라 결과 파일의 reservationId 또는 errorCode 열에 기록된다.
+이 후처리기는 값 추출만 수행하며, 응답 내용에 따라 테스트 중단을 요청하지 않는다.</stringProp>
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="parameters">accept</stringProp>
+            <stringProp name="filename"></stringProp>
+            <stringProp name="cacheKey">true</stringProp>
+            <stringProp name="script">import groovy.json.JsonSlurper
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicInteger
+
+// JMeter 속성 값. 없거나 빈 값이면 null
+def P = { String k -&gt; def v = props.get(k); (v == null || String.valueOf(v).trim().isEmpty()) ? null : String.valueOf(v).trim() }
+def KST = ZoneId.of(&apos;Asia/Seoul&apos;)
+def fmtMs = { long ms -&gt; DateTimeFormatter.ofPattern(&quot;yyyy-MM-dd&apos;T&apos;HH:mm:ss.SSSXXX&quot;).withZone(KST).format(Instant.ofEpochMilli(ms)) }
+def BOM = &apos;﻿&apos;
+// 계획 파일이 있는 폴더의 「실행NN_{memberTag}_이름.csv」
+def dataFile = { String name -&gt; new File(new File(org.apache.jmeter.services.FileServer.getFileServer().getBaseDir()), vars.get(&apos;filePrefix&apos;) + &apos;_&apos; + P(&apos;memberTag&apos;) + &apos;_&apos; + name + &apos;.csv&apos;) }
+def cell = { Object v -&gt; String s = (v == null ? &apos;&apos; : String.valueOf(v)); (s.contains(&apos;,&apos;) || s.contains(&apos;&quot;&apos;) || s.contains(&apos;\n&apos;) || s.contains(&apos;\r&apos;)) ? (&apos;&quot;&apos; + s.replace(&apos;&quot;&apos;, &apos;&quot;&quot;&apos;) + &apos;&quot;&apos;) : s }
+def writeCsv = { File f, List header, List rows -&gt;
+    StringBuilder sb = new StringBuilder(BOM)
+    sb.append(header.collect { cell(it) }.join(&apos;,&apos;)).append(&apos;\n&apos;)
+    rows.each { r -&gt; sb.append((r as List).collect { cell(it) }.join(&apos;,&apos;)).append(&apos;\n&apos;) }
+    f.setText(sb.toString(), &apos;UTF-8&apos;)
+}
+def parse = { String body -&gt; try { return (body == null || body.isEmpty()) ? null : new JsonSlurper().parseText(body) } catch (Exception e) { return null } }
+// 사유를 JMeter 로그와 요청 결과에 기록하고 실행 전체를 중단한다
+def fail = { def res, String msg -&gt;
+    log.error(&apos;[실행 중단] &apos; + msg)
+    props.put(&apos;cap.failed&apos;, msg)
+    res.setSuccessful(false)
+    res.setResponseMessage(msg)
+    res.setStopTestNow(true)
+}
+
+String code = prev.getResponseCode()
+def j = parse(prev.getResponseDataAsString())
+if (j instanceof Map) {
+    if (code == &apos;200&apos; || code == &apos;201&apos;) {
+        if (args[0] == &apos;pay&apos; &amp;&amp; j.orderId != null) vars.put(&apos;orderId&apos;, String.valueOf(j.orderId))
+        if (args[0] == &apos;accept&apos; &amp;&amp; (j.reservation instanceof Map) &amp;&amp; j.reservation.reservationId != null) vars.put(&apos;reservationId&apos;, String.valueOf(j.reservation.reservationId))
+    } else if (j.code != null) {
+        vars.put(&apos;errorCode&apos;, String.valueOf(j.code))
+    }
+}
+</stringProp>
+          </JSR223PostProcessor>
+          <hashTree/>
+        </hashTree>
+      </hashTree>
+      <OpenModelThreadGroup guiclass="OpenModelThreadGroupGui" testclass="OpenModelThreadGroup" testname="등록 가격 결제: 일정에 따라 요청 발생">
+        <stringProp name="TestPlan.comments">등록 가격 결제 부하를 발생시키는 Open Model Thread Group이다. 이전 요청의 응답 완료 여부와 관계없이 Schedule에 지정한 요청률을 목표로 요청을 시작한다.
+
+[부하 일정]
+1. pause(cap.leadPauseSec sec): 로그인 소요 시간과 startPauseSec를 반영한 초기 대기 구간
+2. rate(ratePerSec/sec): 목표 요청률(건/초) 설정
+3. random_arrivals(durationSec sec): 지정한 시간 동안 무작위 간격으로 요청 시작
+4. pause(endPauseSec sec): 새 요청을 시작하지 않고 진행 중인 요청의 완료를 기다리는 구간
+
+ratePerSec가 5이고 durationSec가 90이면 요청률과 시간으로 계산한 목표 요청 수는 450건이다. 실제 전송 건수는 부하 발생 일정, 실행 환경, 데이터 수량에 따라 달라질 수 있다. 일정 종료 시 아직 실행 중인 요청은 중단된다.
+요청을 실행할 때 결제 요청 CSV에서 한 행을 읽어 「등록 가격 결제」를 한 번 수행한다. 파일을 모두 읽으면 추가 요청을 보내지 않는다.
+
+[난수 시드]
+Random Seed는 31415다. 0이 아닌 값을 지정하면 random_arrivals가 정하는 요청 시작 시각의 간격이 실행마다 동일하게 생성된다. 0을 지정하면 실행마다 다른 간격이 생성된다.
+「가격 제안 수락」 스레드 그룹은 다른 값(12345)을 사용한다. 두 스레드 그룹의 Random Seed가 같으면 수락 요청과 결제 요청이 매번 같은 시각에 시작된다.
+반복 측정에서 다른 간격을 사용하려면 두 스레드 그룹의 Random Seed를 변경하고, 서로 비교할 실행에는 같은 값을 사용한다.
+Random Seed가 같아도 요청이 실제로 전송되는 시각은 JMeter의 스레드 스케줄링과 네트워크 지연에 따라 달라질 수 있다.
+
+GUI의 일정 미리 보기에서 필요한 속성값을 해석하지 못하면 오류가 표시될 수 있다. 미리 보기 오류와 실제 실행 결과는 구분해 확인한다.</stringProp>
+        <stringProp name="OpenModelThreadGroup.schedule">pause(${__P(cap.leadPauseSec)} sec) rate(${__P(ratePerSec)}/sec) random_arrivals(${__P(durationSec)} sec) pause(${endPauseSec} sec)</stringProp>
+        <longProp name="OpenModelThreadGroup.random_seed">31415</longProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="OpenModelThreadGroupController"/>
+      </OpenModelThreadGroup>
+      <hashTree>
+        <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="결제 요청 데이터 한 줄 읽기(실행06_{memberTag}_결제요청데이터.csv)" enabled="true">
+          <stringProp name="TestPlan.comments">등록 가격 결제 요청에 사용할 데이터를 읽는 CSV Data Set Config다. 입력 파일은 준비 계획에서 생성한 실행06_{memberTag}_결제요청데이터.csv이며, 계획 파일과 같은 디렉터리에 둔다.
+첫 행을 변수명으로 사용하며, 데이터 한 행이 결제 요청 한 건에 해당한다.
+- tag: 회원 ID 구분값
+- allocationNo: 요청 데이터 순번
+- traceRequestId: 로그 추적용 요청 ID(pay-00001 형식). JMeter 결과와 서버 로그를 대조하는 데 사용한다.
+- productSeq, productId: 결제 대상 상품의 순번과 ID
+- sellerId: 상품을 등록한 판매자의 회원 ID
+- payBuyerId: 결제용 구매자의 회원 ID. 해당 회원의 인증 쿠키로 요청한다.
+
+같은 스레드 그룹에서 파일 읽기 위치를 공유한다. 파일을 모두 읽으면 데이터를 재사용하지 않고 해당 스레드를 종료한다.</stringProp>
+          <stringProp name="delimiter">,</stringProp>
+          <stringProp name="fileEncoding">UTF-8</stringProp>
+          <stringProp name="filename">실행06_${__P(memberTag)}_결제요청데이터.csv</stringProp>
+          <boolProp name="ignoreFirstLine">false</boolProp>
+          <boolProp name="quotedData">true</boolProp>
+          <boolProp name="recycle">false</boolProp>
+          <stringProp name="shareMode">shareMode.group</stringProp>
+          <boolProp name="stopThread">true</boolProp>
+          <stringProp name="variableNames"></stringProp>
+        </CSVDataSet>
+        <hashTree/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="등록 가격 결제" enabled="true">
+          <stringProp name="TestPlan.comments">결제용 구매자가 가격 제안 없이 등록 가격으로 상품 1개를 결제하는 측정 대상 HTTP Request 샘플러다.
+POST ${contextPath}/api/orders로 상품 ID(productId), 수량 1, 수령인 이름, 배송지, 결제 요청 ID(businessRequestId)를 JSON 본문에 담아 전송한다. payBuyerId에 해당하는 구매자의 인증 쿠키를 사용한다.
+준비 시나리오의 상품 등록 가격은 10,000원이다. 이 요청의 본문에는 가격 필드가 없으며, 상품 ID와 수량을 전달한다.
+이 계획에는 실패한 결제 요청을 다시 실행하는 재시도 로직이 없다. 결과 파일의 label 값은 「등록 가격 결제」다.</stringProp>
+          <stringProp name="HTTPSampler.connect_timeout">${connectTimeoutMs}</stringProp>
+          <stringProp name="HTTPSampler.response_timeout">${responseTimeoutMs}</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+          <stringProp name="HTTPSampler.path">${contextPath}/api/orders</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{&quot;productId&quot;:${productId},&quot;quantity&quot;:1,&quot;recipientName&quot;:&quot;테스트 수령인 ${traceRequestId}&quot;,&quot;shippingAddress&quot;:&quot;서울특별시 테스트구 테스트로 1, 101호&quot;,&quot;requestId&quot;:&quot;${businessRequestId}&quot;}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="JSON 헤더, 결제용 구매자 로그인 쿠키, 서버 로그용 헤더" enabled="true">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/json</stringProp>
+              </elementProp>
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Cookie</stringProp>
+                <stringProp name="Header.value">Authorization=${__P(cap.tok.${payBuyerId},)}</stringProp>
+              </elementProp>
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">X-Test-Log-Name</stringProp>
+                <stringProp name="Header.value">${testLogName}</stringProp>
+              </elementProp>
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">X-Test-Log-Run-Id</stringProp>
+                <stringProp name="Header.value">${runId}</stringProp>
+              </elementProp>
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">X-Test-Log-Request-Id</stringProp>
+                <stringProp name="Header.value">${traceRequestId}</stringProp>
+              </elementProp>
+            </collectionProp>
+            <stringProp name="TestPlan.comments">등록 가격 결제 요청에 다음 HTTP 헤더를 설정한다.
+- Content-Type: application/json. 요청 본문이 JSON 형식임을 나타낸다.
+- Cookie: Authorization={인증 쿠키}. 준비 단계에서 cap.tok.{회원 ID}에 저장한 쿠키 중 payBuyerId에 해당하는 값을 사용한다.
+- X-Test-Log-Name: 테스트 이름
+- X-Test-Log-Run-Id: 실행 ID
+- X-Test-Log-Request-Id: 로그 추적용 요청 ID
+
+로그용 헤더는 서버에서 실행과 요청을 식별하기 위한 값이다. 실행 ID와 로그 추적용 요청 ID로 JMeter 결과와 서버 로그를 대조한다.</stringProp>
+          </HeaderManager>
+          <hashTree/>
+          <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="결제 요청 ID 만들기(실행 ID + 로그용 요청 ID)" enabled="true">
+            <stringProp name="TestPlan.comments">결제 요청 직전에 businessRequestId를 생성하는 JSR223 PreProcessor다.
+실행 ID(runId)와 로그 추적용 요청 ID(traceRequestId)를 하이픈(-)으로 연결하고, 생성한 값을 결제 요청 JSON의 requestId에 사용한다.
+예: runId가 run06-20261204-150000이고 traceRequestId가 pay-00001이면 businessRequestId는 run06-20261204-150000-pay-00001이다.
+runId는 memberTag와 초 단위 시각으로 구성된다. 실행 또는 요청을 구분하는 값이 달라지면 businessRequestId도 달라진다.</stringProp>
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename"></stringProp>
+            <stringProp name="cacheKey">true</stringProp>
+            <stringProp name="script">import groovy.json.JsonSlurper
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicInteger
+
+// JMeter 속성 값. 없거나 빈 값이면 null
+def P = { String k -&gt; def v = props.get(k); (v == null || String.valueOf(v).trim().isEmpty()) ? null : String.valueOf(v).trim() }
+def KST = ZoneId.of(&apos;Asia/Seoul&apos;)
+def fmtMs = { long ms -&gt; DateTimeFormatter.ofPattern(&quot;yyyy-MM-dd&apos;T&apos;HH:mm:ss.SSSXXX&quot;).withZone(KST).format(Instant.ofEpochMilli(ms)) }
+def BOM = &apos;﻿&apos;
+// 계획 파일이 있는 폴더의 「실행NN_{memberTag}_이름.csv」
+def dataFile = { String name -&gt; new File(new File(org.apache.jmeter.services.FileServer.getFileServer().getBaseDir()), vars.get(&apos;filePrefix&apos;) + &apos;_&apos; + P(&apos;memberTag&apos;) + &apos;_&apos; + name + &apos;.csv&apos;) }
+def cell = { Object v -&gt; String s = (v == null ? &apos;&apos; : String.valueOf(v)); (s.contains(&apos;,&apos;) || s.contains(&apos;&quot;&apos;) || s.contains(&apos;\n&apos;) || s.contains(&apos;\r&apos;)) ? (&apos;&quot;&apos; + s.replace(&apos;&quot;&apos;, &apos;&quot;&quot;&apos;) + &apos;&quot;&apos;) : s }
+def writeCsv = { File f, List header, List rows -&gt;
+    StringBuilder sb = new StringBuilder(BOM)
+    sb.append(header.collect { cell(it) }.join(&apos;,&apos;)).append(&apos;\n&apos;)
+    rows.each { r -&gt; sb.append((r as List).collect { cell(it) }.join(&apos;,&apos;)).append(&apos;\n&apos;) }
+    f.setText(sb.toString(), &apos;UTF-8&apos;)
+}
+def parse = { String body -&gt; try { return (body == null || body.isEmpty()) ? null : new JsonSlurper().parseText(body) } catch (Exception e) { return null } }
+// 사유를 JMeter 로그와 요청 결과에 기록하고 실행 전체를 중단한다
+def fail = { def res, String msg -&gt;
+    log.error(&apos;[실행 중단] &apos; + msg)
+    props.put(&apos;cap.failed&apos;, msg)
+    res.setSuccessful(false)
+    res.setResponseMessage(msg)
+    res.setStopTestNow(true)
+}
+
+vars.put(&apos;businessRequestId&apos;, vars.get(&apos;runId&apos;) + &apos;-&apos; + vars.get(&apos;traceRequestId&apos;))
+</stringProp>
+          </JSR223PreProcessor>
+          <hashTree/>
+          <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="응답에서 오류 코드 또는 주문 ID 추출" enabled="true">
+            <stringProp name="TestPlan.comments">등록 가격 결제 응답에서 결과 기록에 필요한 값을 추출하는 JSR223 PostProcessor다. 응답 본문을 JSON 객체로 해석할 수 있을 때 다음 조건에 따라 변수에 저장한다.
+- HTTP 상태 코드가 200 또는 201이고 orderId 필드가 있으면 orderId 변수에 저장한다.
+- 그 밖의 상태 코드이고 code 필드가 있으면 errorCode 변수에 저장한다.
+
+JSON 객체가 아니거나 해당 필드가 없으면 값을 저장하지 않는다. 추출한 값은 sample_variables 설정에 따라 결과 파일의 orderId 또는 errorCode 열에 기록된다.
+이 후처리기는 값 추출만 수행하며, 응답 내용에 따라 테스트 중단을 요청하지 않는다.</stringProp>
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="parameters">pay</stringProp>
+            <stringProp name="filename"></stringProp>
+            <stringProp name="cacheKey">true</stringProp>
+            <stringProp name="script">import groovy.json.JsonSlurper
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicInteger
+
+// JMeter 속성 값. 없거나 빈 값이면 null
+def P = { String k -&gt; def v = props.get(k); (v == null || String.valueOf(v).trim().isEmpty()) ? null : String.valueOf(v).trim() }
+def KST = ZoneId.of(&apos;Asia/Seoul&apos;)
+def fmtMs = { long ms -&gt; DateTimeFormatter.ofPattern(&quot;yyyy-MM-dd&apos;T&apos;HH:mm:ss.SSSXXX&quot;).withZone(KST).format(Instant.ofEpochMilli(ms)) }
+def BOM = &apos;﻿&apos;
+// 계획 파일이 있는 폴더의 「실행NN_{memberTag}_이름.csv」
+def dataFile = { String name -&gt; new File(new File(org.apache.jmeter.services.FileServer.getFileServer().getBaseDir()), vars.get(&apos;filePrefix&apos;) + &apos;_&apos; + P(&apos;memberTag&apos;) + &apos;_&apos; + name + &apos;.csv&apos;) }
+def cell = { Object v -&gt; String s = (v == null ? &apos;&apos; : String.valueOf(v)); (s.contains(&apos;,&apos;) || s.contains(&apos;&quot;&apos;) || s.contains(&apos;\n&apos;) || s.contains(&apos;\r&apos;)) ? (&apos;&quot;&apos; + s.replace(&apos;&quot;&apos;, &apos;&quot;&quot;&apos;) + &apos;&quot;&apos;) : s }
+def writeCsv = { File f, List header, List rows -&gt;
+    StringBuilder sb = new StringBuilder(BOM)
+    sb.append(header.collect { cell(it) }.join(&apos;,&apos;)).append(&apos;\n&apos;)
+    rows.each { r -&gt; sb.append((r as List).collect { cell(it) }.join(&apos;,&apos;)).append(&apos;\n&apos;) }
+    f.setText(sb.toString(), &apos;UTF-8&apos;)
+}
+def parse = { String body -&gt; try { return (body == null || body.isEmpty()) ? null : new JsonSlurper().parseText(body) } catch (Exception e) { return null } }
+// 사유를 JMeter 로그와 요청 결과에 기록하고 실행 전체를 중단한다
+def fail = { def res, String msg -&gt;
+    log.error(&apos;[실행 중단] &apos; + msg)
+    props.put(&apos;cap.failed&apos;, msg)
+    res.setSuccessful(false)
+    res.setResponseMessage(msg)
+    res.setStopTestNow(true)
+}
+
+String code = prev.getResponseCode()
+def j = parse(prev.getResponseDataAsString())
+if (j instanceof Map) {
+    if (code == &apos;200&apos; || code == &apos;201&apos;) {
+        if (args[0] == &apos;pay&apos; &amp;&amp; j.orderId != null) vars.put(&apos;orderId&apos;, String.valueOf(j.orderId))
+        if (args[0] == &apos;accept&apos; &amp;&amp; (j.reservation instanceof Map) &amp;&amp; j.reservation.reservationId != null) vars.put(&apos;reservationId&apos;, String.valueOf(j.reservation.reservationId))
+    } else if (j.code != null) {
+        vars.put(&apos;errorCode&apos;, String.valueOf(j.code))
+    }
+}
+</stringProp>
+          </JSR223PostProcessor>
+          <hashTree/>
+        </hashTree>
+      </hashTree>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>

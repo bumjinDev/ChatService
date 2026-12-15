@@ -152,9 +152,9 @@ public class LoginFilter extends UsernamePasswordAuthenticationFilter {
         // JWT 토큰 생성
         String jwtToken = jwtUtil.generateToken(username, userId, roles, key);
         /* 실제 인증 정보 저장 [ 키 : JWT - 값 : key(문자열) ]. */
-        redisHandler.getValueOperations().set(jwtToken,jwtUtil.encodeKeyToBase64(key), 30, TimeUnit.MINUTES);
+        redisHandler.getValueOperations().set(jwtToken,jwtUtil.encodeKeyToBase64(key), 2, TimeUnit.HOURS);
         /* 매핑 정보 저장 [ 키 : userId - 값 : JWT ] */
-        redisHandler.getValueOperations().set(userId, jwtToken, 30, TimeUnit.MINUTES);
+        redisHandler.getValueOperations().set(userId, jwtToken, 2, TimeUnit.HOURS);
         return jwtToken;
     }
     /**

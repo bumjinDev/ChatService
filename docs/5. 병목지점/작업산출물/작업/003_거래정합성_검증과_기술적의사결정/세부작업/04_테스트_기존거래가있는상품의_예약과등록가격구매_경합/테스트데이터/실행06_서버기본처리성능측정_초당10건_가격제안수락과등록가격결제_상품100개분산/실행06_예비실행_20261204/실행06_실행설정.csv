@@ -1,0 +1,2 @@
+﻿serverHost,serverPort,memberTag,sellerCount,productsPerType,offerBuyerCount,payBuyerCount,productQuantity,joinThreads,connectTimeoutMs,responseTimeoutMs,serverProtocol,contextPath
+wherehouse.it.kr,8186,pre06,2,4,6,24,7,4,5000,30000,http,/ChatService

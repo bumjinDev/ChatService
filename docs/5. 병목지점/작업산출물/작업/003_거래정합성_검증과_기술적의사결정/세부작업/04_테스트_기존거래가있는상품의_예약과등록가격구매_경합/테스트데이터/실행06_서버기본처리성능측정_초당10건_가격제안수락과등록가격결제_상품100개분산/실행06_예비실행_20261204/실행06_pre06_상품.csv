@@ -1,0 +1,9 @@
+﻿tag,productType,productTypeName,productSeq,productId,sellerId,quantity,price
+pre06,accept,수락 전용,1,270161,pre06_seller01,7,10000
+pre06,accept,수락 전용,2,270162,pre06_seller02,7,10000
+pre06,accept,수락 전용,3,270163,pre06_seller01,7,10000
+pre06,accept,수락 전용,4,270164,pre06_seller02,7,10000
+pre06,pay,결제 전용,1,270165,pre06_seller01,7,10000
+pre06,pay,결제 전용,2,270166,pre06_seller02,7,10000
+pre06,pay,결제 전용,3,270167,pre06_seller01,7,10000
+pre06,pay,결제 전용,4,270168,pre06_seller02,7,10000

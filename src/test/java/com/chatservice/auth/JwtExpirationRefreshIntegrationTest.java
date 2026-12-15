@@ -49,9 +49,9 @@ class JwtExpirationRefreshIntegrationTest extends IntegrationTestSupport {
     }
 
     @Test
-    void JWT_남은시간이_30분_이상이면_Redis_보존시간을_30분으로_다시_늘리고_JWT는_그대로_쓴다() throws Exception {
+    void JWT_남은시간이_2시간_이상이면_Redis_보존시간을_2시간으로_다시_늘리고_JWT는_그대로_쓴다() throws Exception {
         TestMember member = member("refresh");
-        // 로그인 뒤 29분이 지나 1분이 남은 상태를 만든다.
+        // 로그인 뒤 1시간 59분이 지나 1분이 남은 상태를 만든다.
         redis().expire(member.token(), Duration.ofMinutes(1));
         redis().expire(member.id(), Duration.ofMinutes(1));
 
@@ -64,11 +64,11 @@ class JwtExpirationRefreshIntegrationTest extends IntegrationTestSupport {
     }
 
     @Test
-    void JWT_남은시간이_30분보다_짧으면_새_JWT를_발급하고_예전_JWT는_30초_동안만_인증한다() throws Exception {
+    void JWT_남은시간이_2시간보다_짧으면_새_JWT를_발급하고_예전_JWT는_30초_동안만_인증한다() throws Exception {
         TestMember member = member("reissue");
         Key key = jwtUtil.generateSigningKey();
         String keyValue = jwtUtil.encodeKeyToBase64(key);
-        // 로그인 뒤 50분이 지나 JWT 만료까지 10분이 남은 상태를 만든다.
+        // JWT 만료까지 10분이 남은 상태를 만든다.
         String oldToken = tokenExpiringIn(member, key, Duration.ofMinutes(10));
         redisHandler.getValueOperations().set(oldToken, keyValue, 30, TimeUnit.MINUTES);
         redisHandler.getValueOperations().set(member.id(), oldToken, 30, TimeUnit.MINUTES);
@@ -101,7 +101,7 @@ class JwtExpirationRefreshIntegrationTest extends IntegrationTestSupport {
         assertThat(redisHandler.getValueOperations().get(member.id())).isEqualTo(newToken);
         assertThat(ttlSeconds(oldToken)).isBetween(1L, JwtExpirationRefresher.OLD_TOKEN_GRACE.toSeconds());
 
-        // 새 JWT 로 요청하면 남은 시간이 30분 이상이므로 보존 시간만 늘린다.
+        // 새 JWT 로 요청하면 남은 시간이 2시간 이상이므로 보존 시간만 늘린다.
         MockHttpServletResponse third = getWallet(newToken);
 
         assertThat(third.getStatus()).isEqualTo(200);
