@@ -1,0 +1,27 @@
+﻿항목,값
+실행 ID,run15-20261217-054614
+테스트 이름,서버 기본 처리 성능 측정
+회원 ID 구분값(memberTag),run15
+서버,http://wherehouse.it.kr:8186/ChatService
+유형별 초당 요청 수,25
+요청을 발생시키는 시간(초),90
+"로그인 종료 뒤 요청 발생 전 대기(초, 속성 startPauseSec)",10
+요청 발생 종료 뒤 대기(초),15
+Open Model Thread Group 일정(기준은 테스트 시작 시각),pause(87 sec) rate(25/sec) random_arrivals(90 sec) pause(15 sec)
+테스트 시작 시각(ms),1797453974121
+테스트 시작 시각,2026-12-17T05:46:14.121+09:00
+로그인 종료 시각,2026-12-17T05:47:30.772+09:00
+로그인에 걸린 시간(초),76.7
+스레드 그룹 시작 시각,2026-12-17T05:47:30.892+09:00
+요청 발생 시작 예정 시각(ms),1797454061121
+요청 발생 시작 예정 시각,2026-12-17T05:47:41.121+09:00
+요청 발생 종료 예정 시각(ms),1797454151121
+요청 발생 종료 예정 시각,2026-12-17T05:49:11.121+09:00
+연결 제한(ms),3000
+응답 제한(ms),10000
+로그인한 회원 수,2800
+수락 요청 데이터 행 수,2750
+결제 요청 데이터 행 수,2750
+JMeter 버전,5.6.3
+sample_variables,"runId,traceRequestId,productId,businessRequestId,errorCode,offerId,allocationNo,orderId,reservationId"
+sampleresult.timestamp.start,true
