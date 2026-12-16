@@ -1,0 +1,12 @@
+cpu 3735992 term
+process 3735993 term
+process_threads 3735994 term
+memory 3735995 term
+memory_available 3735996 term
+disk 3735997 term
+network 3735998 term
+jvm_gc 3736003 term
+oracle_container 3736005 term
+oracle_sessions 3736007 flag
+oracle_sysstat 3736011 flag
+oracle_system_event 3736012 flag
