@@ -1,5 +1,8 @@
 package com.chatservice.marketplace.offer.service;
 
+import java.time.Instant;
+import java.util.concurrent.locks.ReentrantLock;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -127,9 +130,11 @@ public class OfferService implements IOfferService {
     @Override
     public OfferResponse respond(String memberId, Long offerId, boolean accept) {
         // 수락은 같은 상품의 결제와 한 번에 한 건만 실행한다. 수락 요청에는 상품 ID 가 없으므로 가격 제안의 상품 ID 만 먼저 조회해 그 상품의 잠금 객체를 받는다. 없으면 OFFER_NOT_FOUND
-        // 거절은 예약을 만들지 않으므로 상품의 잠금 객체를 쓰지 않는다. 다른 요청과 함께 쓰지 않는 새 객체를 지정해, 기다리지 않고 블록에 들어간다
-        Object productLock;
+        // 거절은 예약을 만들지 않으므로 상품의 잠금 객체를 쓰지 않는다. 다른 요청과 함께 쓰지 않는 새 잠금 객체로 락을 획득하므로 기다리지 않는다
+        ReentrantLock productLock;
         Long productId = null;
+        // 접수순번. 수락하는 요청 중 테스트 헤더가 있는 요청에만 부여하며, 획득순번로그에도 같은 값을 기록한다
+        long receivedSeq = 0;
         if (accept) {
             productId = priceOfferRepository.findProductIdByOfferId(offerId)
                     .orElseThrow(() -> new BusinessException(ErrorCode.OFFER_NOT_FOUND));
@@ -137,16 +142,32 @@ public class OfferService implements IOfferService {
             // 잠금을 요구한 시각을 남긴다. 다른 요청이 잠금을 가지고 있으면 이 로그를 남긴 뒤 아래 블록 앞에서 기다린다
             TradeTestLog.event(logger, "가격 제안 수락", "OfferService.java", "respond", "잠금요구",
                     "상품ID", productId, "제안ID", offerId);
+            // 접수순번은 락을 호출하기 전에 부여한다. 접수시각은 접수순번을 부여한 시각이고, 잠금모드는 잠금 객체에 실제로 적용된 모드다
+            receivedSeq = TradeTestLog.isActive() ? productLockRegistry.nextReceivedSequence(productId) : 0;
+            Instant receivedAt = timeRules.now();
+            String lockMode = productLock.isFair() ? "공정" : "비공정";
+            // 1~6차 잠금 모드 비교에 사용하는 접수순번로그를 기록한다
+            TradeTestLog.event(logger, "가격 제안 수락", "OfferService.java", "respond", "접수순번로그",
+                    "상품ID", productId, "제안ID", offerId, "잠금모드", lockMode,
+                    "접수순번", receivedSeq, "접수시각", receivedAt);
         } else {
-            productLock = new Object();
+            productLock = new ReentrantLock();
         }
-        // 잠금 객체로 synchronized 블록에 들어간 뒤에 트랜잭션을 시작하고, 커밋이나 롤백이 끝난 뒤에 블록을 나간다.
-        // 그래서 다음에 블록에 들어오는 요청은 이 수락이 커밋한 예약이 반영된 수량으로 판단한다
-        synchronized (productLock) {
+        // 잠금 객체로 락을 획득한 뒤에 트랜잭션을 시작하고, 커밋이나 롤백이 끝난 뒤에 락을 해제한다.
+        // 그래서 다음에 락을 획득하는 요청은 이 수락이 커밋한 예약이 반영된 수량으로 판단한다. 대기 시간 제한은 두지 않는다
+        productLock.lock();
+        try {
             if (accept) {
+                // 획득순번은 락을 획득한 직후, 락을 보유한 상태에서 부여하므로 번호의 순서가 실제 락 획득 순서와 같다. 획득시각은 획득순번을 부여한 시각이다
+                long acquiredSeq = TradeTestLog.isActive() ? productLockRegistry.nextAcquiredSequence(productId) : 0;
+                Instant acquiredAt = timeRules.now();
                 // 잠금을 얻은 시각을 남긴다. 트랜잭션을 시작하기 전이다
                 TradeTestLog.event(logger, "가격 제안 수락", "OfferService.java", "respond", "잠금획득",
                         "상품ID", productId, "제안ID", offerId);
+                // 1~6차 잠금 모드 비교에 사용하는 획득순번로그를 기록한다
+                TradeTestLog.event(logger, "가격 제안 수락", "OfferService.java", "respond", "획득순번로그",
+                        "상품ID", productId, "제안ID", offerId,
+                        "접수순번", receivedSeq, "획득순번", acquiredSeq, "획득시각", acquiredAt);
             }
             try {
                 // 트랜잭션을 시작해 아래 본문을 실행한다. 본문이 정상으로 끝나면 커밋하고, 예외가 나오면 롤백한다
@@ -227,6 +248,9 @@ public class OfferService implements IOfferService {
                             "상품ID", productId, "제안ID", offerId);
                 }
             }
+        } finally {
+            // 커밋이나 롤백과 잠금해제 로그 기록이 끝난 뒤 락을 해제한다. 수락이나 거절이 성공했을 때와 예외로 끝났을 때 모두 해제한다
+            productLock.unlock();
         }
     }
 
