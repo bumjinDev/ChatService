@@ -81,6 +81,10 @@ marketplace:
   reservation:
     # 예약 시각부터 만료 시각까지의 기간(ISO-8601 Duration). 시나리오를 구성해 테스트하면서 정책을 정할 때 다시 정한다.
     duration: PT20M
+  product-lock:
+    # 가격 제안 수락과 결제가 상품마다 사용하는 ReentrantLock 잠금 객체의 모드. false이면 비공정 모드, true이면 공정 모드다.
+    # 공정 모드는 환경 변수 MARKETPLACE_PRODUCTLOCK_FAIR=true로 서버를 시작해 적용한다.
+    fair: false
   test-support:
     # 겹침 재현 테스트용 요청 일시 중지. 테스트하는 동안에만 true로 켠다.
     enabled: false

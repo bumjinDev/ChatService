@@ -1,6 +1,7 @@
 package com.chatservice.marketplace.order.service;
 
 import java.time.Instant;
+import java.util.concurrent.locks.ReentrantLock;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -93,15 +94,33 @@ public class OrderService implements IOrderService {
      */
     @Override
     public Long placeOrder(String buyerId, PlaceOrderRequest request) {
-        // 같은 상품의 결제와 가격 제안 수락은 한 번에 한 건만 실행한다. 상품의 잠금 객체로 synchronized 블록에 들어간 뒤에 트랜잭션을 시작하고,
-        // 커밋이나 롤백이 끝난 뒤에 블록을 나간다. 그래서 다음에 블록에 들어오는 요청은 이 결제가 커밋한 주문과 남은 수량으로 판단한다
+        // 같은 상품의 결제와 가격 제안 수락은 한 번에 한 건만 실행한다. 상품의 잠금 객체로 락을 획득한 뒤에 트랜잭션을 시작하고,
+        // 커밋이나 롤백이 끝난 뒤에 락을 해제한다. 그래서 다음에 락을 획득하는 요청은 이 결제가 커밋한 주문과 남은 수량으로 판단한다
         // 잠금을 요구한 시각을 남긴다. 다른 요청이 잠금을 가지고 있으면 이 로그를 남긴 뒤 아래 블록 앞에서 기다린다
         TradeTestLog.event(logger, "결제", "OrderService.java", "placeOrder", "잠금요구",
                 "상품ID", request.productId(), "구매자ID", buyerId);
-        synchronized (productLockRegistry.lockOf(request.productId())) {
+        ReentrantLock productLock = productLockRegistry.lockOf(request.productId());
+        // 접수순번은 테스트 헤더가 있는 요청에만, 락을 호출하기 전에 부여한다. 접수시각은 접수순번을 부여한 시각이고, 잠금모드는 잠금 객체에 실제로 적용된 모드다
+        long receivedSeq = TradeTestLog.isActive() ? productLockRegistry.nextReceivedSequence(request.productId()) : 0;
+        Instant receivedAt = timeRules.now();
+        String lockMode = productLock.isFair() ? "공정" : "비공정";
+        // 1~6차 잠금 모드 비교에 사용하는 접수순번로그를 기록한다
+        TradeTestLog.event(logger, "결제", "OrderService.java", "placeOrder", "접수순번로그",
+                "상품ID", request.productId(), "구매자ID", buyerId, "잠금모드", lockMode,
+                "접수순번", receivedSeq, "접수시각", receivedAt);
+        // 락을 획득한다. 다른 요청이 락을 보유하고 있으면 해제될 때까지 기다리며, 대기 시간 제한은 두지 않는다
+        productLock.lock();
+        try {
+            // 획득순번은 락을 획득한 직후, 락을 보유한 상태에서 부여하므로 번호의 순서가 실제 락 획득 순서와 같다. 획득시각은 획득순번을 부여한 시각이다
+            long acquiredSeq = TradeTestLog.isActive() ? productLockRegistry.nextAcquiredSequence(request.productId()) : 0;
+            Instant acquiredAt = timeRules.now();
             // 잠금을 얻은 시각을 남긴다. 트랜잭션을 시작하기 전이다
             TradeTestLog.event(logger, "결제", "OrderService.java", "placeOrder", "잠금획득",
                     "상품ID", request.productId(), "구매자ID", buyerId);
+            // 1~6차 잠금 모드 비교에 사용하는 획득순번로그를 기록한다
+            TradeTestLog.event(logger, "결제", "OrderService.java", "placeOrder", "획득순번로그",
+                    "상품ID", request.productId(), "구매자ID", buyerId,
+                    "접수순번", receivedSeq, "획득순번", acquiredSeq, "획득시각", acquiredAt);
             try {
                 // 트랜잭션을 시작해 아래 본문을 실행한다. 본문이 정상으로 끝나면 커밋하고, 예외가 나오면 롤백한다
                 return transactionTemplate.execute(status -> {
@@ -262,6 +281,9 @@ public class OrderService implements IOrderService {
                 TradeTestLog.event(logger, "결제", "OrderService.java", "placeOrder", "잠금해제",
                         "상품ID", request.productId(), "구매자ID", buyerId);
             }
+        } finally {
+            // 커밋이나 롤백과 잠금해제 로그 기록이 끝난 뒤 락을 해제한다. 결제가 성공했을 때와 예외로 끝났을 때 모두 해제한다
+            productLock.unlock();
         }
     }
 }
