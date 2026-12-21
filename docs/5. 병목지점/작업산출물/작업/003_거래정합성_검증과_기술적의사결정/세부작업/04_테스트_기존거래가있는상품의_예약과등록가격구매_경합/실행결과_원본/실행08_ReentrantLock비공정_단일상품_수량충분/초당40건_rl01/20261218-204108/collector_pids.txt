@@ -1,0 +1,12 @@
+cpu 4032453 term
+process 4032454 term
+process_threads 4032455 term
+memory 4032456 term
+memory_available 4032457 term
+disk 4032459 term
+network 4032460 term
+jvm_gc 4032463 term
+oracle_container 4032467 term
+oracle_sessions 4032470 flag
+oracle_sysstat 4032471 flag
+oracle_system_event 4032474 flag

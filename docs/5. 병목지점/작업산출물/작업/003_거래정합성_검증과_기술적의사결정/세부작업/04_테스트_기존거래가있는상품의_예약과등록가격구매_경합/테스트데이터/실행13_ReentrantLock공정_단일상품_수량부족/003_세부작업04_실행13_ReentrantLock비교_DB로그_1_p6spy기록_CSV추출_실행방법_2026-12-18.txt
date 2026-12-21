@@ -11,15 +11,15 @@ CSV에는 p6spy 기록 한 건을 한 행으로 둔다. 열은 원본 줄 번호
 실행05의 DB로그_1_p6spy기록_CSV추출.py를 그대로 가져왔다. 실행06의 서버 로그도 p6spy 기록의 형식이 실행05와 같아 동작은 바꾸지 않았다.
 원본 로그는 바꾸지 않는다. 출력 파일이 이미 있으면 덮어쓰지 않고 중단한다.
 
-[실행 명령] PowerShell에서 아래 명령을 한 줄씩 차례로 실행한다. $test는 이 폴더, $raw는 측정 결과 디렉터리(측정설정 파일의 resultDir 아래 「초당40건_rl06」), $out은 가공 결과를 저장할 디렉터리다.
-$raw와 $out의 마지막 디렉터리(「초당40건_rl06」)는 유형별 초당 20건(합계 초당 40건)의 측정 가운데 회원 ID 구분값이 rl06인 측정의 자료를 저장하는 디렉터리의 이름이다. $raw의 디렉터리는 측정 계획이 「초당{ratePerSec × 2}건_{memberTag}」 형식으로 생성하고, $out의 디렉터리는 가공 결과를 저장하기 위해 같은 이름으로 만든다. 다른 memberTag로 다시 측정한 결과를 정리할 때는 $raw와 $out의 디렉터리 이름과 서버 로그 파일 이름에 들어간 회원 ID 구분값을 그 측정의 memberTag로 바꾼다.
+[실행 명령] PowerShell에서 아래 명령을 한 줄씩 차례로 실행한다. $test는 이 폴더, $raw는 측정 결과 디렉터리(측정설정 파일의 resultDir 아래 「초당3건_rl06」), $out은 가공 결과를 저장할 디렉터리다.
+$raw와 $out의 마지막 디렉터리(「초당3건_rl06」)는 유형별 초당 1.5건(합계 초당 3.0건)의 측정 가운데 회원 ID 구분값이 rl06인 측정의 자료를 저장하는 디렉터리의 이름이다. $raw의 디렉터리는 측정 계획이 「초당{ratePerSec × 2}건_{memberTag}」 형식으로 생성하고, $out의 디렉터리는 가공 결과를 저장하기 위해 같은 이름으로 만든다. 다른 memberTag로 다시 측정한 결과를 정리할 때는 $raw와 $out의 디렉터리 이름과 서버 로그 파일 이름에 들어간 회원 ID 구분값을 그 측정의 memberTag로 바꾼다.
 서버 로그는 $raw의 chatservice-rl06.log다. 측정이 끝난 뒤 미니PC의 /var/log/chatservice/chatservice.log를 이 이름으로 $raw에 복사한다.
 미니PC의 서버 로그 회전 기준은 2026-12-16에 10MB에서 1GB로 변경했다. 날짜가 바뀌면 파일 크기와 관계없이 회전된다.
 측정 구간의 로그가 회전된 파일(chatservice.log.{날짜}.{번호}.gz)에 있으면 그 파일도 함께 가져온다. 압축을 푼 내용과 chatservice-rl06.log를 시각 순서대로 이어 붙여 chatservice-rl06_회전파일포함.log로 저장하고, 아래 명령에서 --log의 파일 이름을 이 이름으로 바꾼다.
 
 $test = "E:\devSpace\SpringBootProjects\ChatService\docs\5. 병목지점\작업산출물\작업\003_거래정합성_검증과_기술적의사결정\세부작업\04_테스트_기존거래가있는상품의_예약과등록가격구매_경합\테스트데이터\실행13_ReentrantLock공정_단일상품_수량부족"
-$raw = "E:\devSpace\SpringBootProjects\ChatService\docs\5. 병목지점\작업산출물\작업\003_거래정합성_검증과_기술적의사결정\세부작업\04_테스트_기존거래가있는상품의_예약과등록가격구매_경합\실행결과_원본\실행13_ReentrantLock공정_단일상품_수량부족\초당40건_rl06"
-$out = "E:\devSpace\SpringBootProjects\ChatService\docs\5. 병목지점\작업산출물\작업\003_거래정합성_검증과_기술적의사결정\세부작업\04_테스트_기존거래가있는상품의_예약과등록가격구매_경합\실행결과_가공\실행13_ReentrantLock공정_단일상품_수량부족\초당40건_rl06"
+$raw = "E:\devSpace\SpringBootProjects\ChatService\docs\5. 병목지점\작업산출물\작업\003_거래정합성_검증과_기술적의사결정\세부작업\04_테스트_기존거래가있는상품의_예약과등록가격구매_경합\실행결과_원본\실행13_ReentrantLock공정_단일상품_수량부족\초당3건_rl06"
+$out = "E:\devSpace\SpringBootProjects\ChatService\docs\5. 병목지점\작업산출물\작업\003_거래정합성_검증과_기술적의사결정\세부작업\04_테스트_기존거래가있는상품의_예약과등록가격구매_경합\실행결과_가공\실행13_ReentrantLock공정_단일상품_수량부족\초당3건_rl06"
 cd $test
 
 py -V:3.13 .\003_세부작업04_실행13_ReentrantLock비교_DB로그_1_p6spy기록_CSV추출_2026-12-14.py --log "$raw\chatservice-rl06.log" --output "$out\rl06_DB로그_1_p6spy기록_원본추출.csv"
