@@ -91,8 +91,11 @@ public class RealtimePublisher {
                 continue;
             }
             try {
-                // 세션으로 JSON 문자열을 보낸다. 한 번만 시도한다
-                session.sendMessage(new TextMessage(payload));
+                // 세션으로 JSON 문자열을 보낸다. 한 번만 시도한다.
+                // 상태 이벤트는 락 밖에서 보내므로 같은 세션에 여러 스레드가 동시에 보낼 수 있다. 세션 단위로 한 번에 하나씩 보낸다
+                synchronized (session) {
+                    session.sendMessage(new TextMessage(payload));
+                }
             } catch (Exception e) {
                 // 실패하면 로그만 남기고 다음 세션으로 넘어간다
                 logger.warn("[실시간 전달] 전송 실패 conversationId={}, memberId={}, reason={}",
