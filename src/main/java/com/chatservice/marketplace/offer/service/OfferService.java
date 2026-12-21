@@ -155,6 +155,8 @@ public class OfferService implements IOfferService {
         }
         // 잠금 객체로 락을 획득한 뒤에 트랜잭션을 시작하고, 커밋이나 롤백이 끝난 뒤에 락을 해제한다.
         // 그래서 다음에 락을 획득하는 요청은 이 수락이 커밋한 예약이 반영된 수량으로 판단한다. 대기 시간 제한은 두지 않는다
+        // 트랜잭션의 결과. 락을 해제하고 상태 이벤트를 보낸 뒤에 반환한다
+        OfferResponse response;
         productLock.lock();
         try {
             if (accept) {
@@ -171,7 +173,7 @@ public class OfferService implements IOfferService {
             }
             try {
                 // 트랜잭션을 시작해 아래 본문을 실행한다. 본문이 정상으로 끝나면 커밋하고, 예외가 나오면 롤백한다
-                return transactionTemplate.execute(status -> {
+                response = transactionTemplate.execute(status -> {
                     if (accept) {
                         TradeTestLog.registerTransactionEnd(logger, "가격 제안 수락", "OfferService.java", "respond",
                                 "제안ID", offerId);
@@ -252,6 +254,16 @@ public class OfferService implements IOfferService {
             // 커밋이나 롤백과 잠금해제 로그 기록이 끝난 뒤 락을 해제한다. 수락이나 거절이 성공했을 때와 예외로 끝났을 때 모두 해제한다
             productLock.unlock();
         }
+        // 수락이 커밋된 뒤, 락을 해제한 상태에서 상품의 모든 대화에 상태 이벤트를 보낸다. 롤백되면 예외가 위로 전달되어 여기까지 오지 않는다.
+        // 그 사이 다른 요청이 커밋한 거래도 반영되도록 상품을 다시 조회한다. 거래는 이미 커밋되었으므로 전송에 실패해도 기록만 하고 응답은 그대로 반환한다
+        if (accept) {
+            try {
+                conversationService.publishStateToProductConversations(productService.getProduct(productId));
+            } catch (RuntimeException e) {
+                logger.warn("[실시간 전달] 상태 이벤트 전송 실패 productId={}, reason={}", productId, e.getMessage());
+            }
+        }
+        return response;
     }
 
     @Override

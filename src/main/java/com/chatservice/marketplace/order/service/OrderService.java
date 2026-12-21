@@ -108,6 +108,8 @@ public class OrderService implements IOrderService {
         TradeTestLog.event(logger, "결제", "OrderService.java", "placeOrder", "접수순번로그",
                 "상품ID", request.productId(), "구매자ID", buyerId, "잠금모드", lockMode,
                 "접수순번", receivedSeq, "접수시각", receivedAt);
+        // 트랜잭션의 결과(주문 ID). 락을 해제하고 상태 이벤트를 보낸 뒤에 반환한다
+        Long orderId;
         // 락을 획득한다. 다른 요청이 락을 보유하고 있으면 해제될 때까지 기다리며, 대기 시간 제한은 두지 않는다
         productLock.lock();
         try {
@@ -123,7 +125,7 @@ public class OrderService implements IOrderService {
                     "접수순번", receivedSeq, "획득순번", acquiredSeq, "획득시각", acquiredAt);
             try {
                 // 트랜잭션을 시작해 아래 본문을 실행한다. 본문이 정상으로 끝나면 커밋하고, 예외가 나오면 롤백한다
-                return transactionTemplate.execute(status -> {
+                orderId = transactionTemplate.execute(status -> {
 
                     TradeTestLog.registerTransactionEnd(logger, "결제", "OrderService.java", "placeOrder",
                             "상품ID", request.productId(), "구매자ID", buyerId);
@@ -261,8 +263,8 @@ public class OrderService implements IOrderService {
                                 order.getOrderId(), buyerId, product.getProductId(), quantity, paidAmount,
                                 order.getTradeStatus(), order.getShippingStatus());
 
-                        // 상품의 모든 대화에 보낼 상태 이벤트를 등록한다. 실제 전송은 커밋 후에 한다
-                        conversationService.publishStateToProductConversations(product);
+                        // 상품의 모든 대화에 보내는 상태 이벤트는 락을 해제한 뒤에 보낸다(이 메서드 끝).
+                        // 상태 이벤트를 만드는 조회가 대화 수만큼 실행되어 락 보유 시간을 늘리기 때문이다
                         // 잠금 대기 관찰용 중지 위치. 여기까지 실행된 UPDATE의 행 잠금을 유지한 채 커밋 직전에 멈춘다. flush를 호출하지 않으므로 SQL 실행 순서는 바꾸지 않는다.
                         testPause.reach(PausePoint.PAYMENT_BEFORE_COMMIT);
                         // 메서드가 반환되면 트랜잭션이 커밋된다
@@ -285,5 +287,13 @@ public class OrderService implements IOrderService {
             // 커밋이나 롤백과 잠금해제 로그 기록이 끝난 뒤 락을 해제한다. 결제가 성공했을 때와 예외로 끝났을 때 모두 해제한다
             productLock.unlock();
         }
+        // 결제가 커밋된 뒤, 락을 해제한 상태에서 상품의 모든 대화에 상태 이벤트를 보낸다. 롤백되면 예외가 위로 전달되어 여기까지 오지 않는다.
+        // 그 사이 다른 요청이 커밋한 거래도 반영되도록 상품을 다시 조회한다. 거래는 이미 커밋되었으므로 전송에 실패해도 기록만 하고 응답은 그대로 반환한다
+        try {
+            conversationService.publishStateToProductConversations(productService.getProduct(request.productId()));
+        } catch (RuntimeException e) {
+            logger.warn("[실시간 전달] 상태 이벤트 전송 실패 productId={}, reason={}", request.productId(), e.getMessage());
+        }
+        return orderId;
     }
 }

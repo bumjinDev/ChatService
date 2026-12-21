@@ -1,0 +1,12 @@
+cpu 176932 term
+process 176933 term
+process_threads 176934 term
+memory 176935 term
+memory_available 176936 term
+disk 176938 term
+network 176940 term
+jvm_gc 176944 term
+oracle_container 176946 term
+oracle_sessions 176949 flag
+oracle_sysstat 176952 flag
+oracle_system_event 176953 flag

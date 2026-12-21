@@ -67,7 +67,7 @@ public class ReservationService implements IReservationService {
      * 판매자가 수락한 가격 제안의 구매 희망자에게 제안 수량만큼 예약을 건다.
      *
      * 대화·판매자·상품·기존 예약·수량 검사를 모두 마친 뒤 예약을 저장한다. 예약은 상품의 남은 수량을 줄이지 않는다.
-     * 가격 제안 수락과 같은 트랜잭션에서 실행되므로, 여기서 거절되면 수락도 반영되지 않는다. 대화 상태 이벤트는 커밋 후 전송된다.
+     * 가격 제안 수락과 같은 트랜잭션에서 실행되므로, 여기서 거절되면 수락도 반영되지 않는다. 대화 상태 이벤트는 가격 제안 수락 처리가 락을 해제한 뒤 전송한다.
      *
      * @param memberId       예약을 거는 회원 ID. 가격 제안을 수락한 판매자다
      * @param conversationId 가격 제안이 있는 대화 ID. 이 대화의 구매 희망자에게 예약을 건다
@@ -144,8 +144,8 @@ public class ReservationService implements IReservationService {
                 "구매자ID", conversation.getBuyerId(), "예약수량", quantity,
                 "예약시각", reservation.getReservedAt(), "만료시각", reservation.getExpiresAt());
 
-        // 상품의 모든 대화에 보낼 상태 이벤트를 등록한다. 다른 대화의 구매 가능 수량이 바뀌기 때문이다. 실제 전송은 커밋 후에 한다
-        conversationService.publishStateToProductConversations(product);
+        // 상품의 모든 대화에 보내는 상태 이벤트는 가격 제안 수락 처리가 락을 해제한 뒤에 보낸다(OfferService.respond).
+        // 상태 이벤트를 만드는 조회가 대화 수만큼 실행되어 락 보유 시간을 늘리기 때문이다
         // 메서드가 반환되면 가격 제안 수락 처리로 돌아가고, 수락 처리가 끝날 때 트랜잭션이 커밋된다
         return ReservationResponse.of(reservation);
     }

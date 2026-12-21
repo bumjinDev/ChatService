@@ -1,0 +1,38 @@
+﻿항목,값
+실행 ID,rl01c-20261221-162354
+테스트 이름,ReentrantLock 1차 비공정 단일상품 수량충분
+테스트,1차 · 비공정 모드 · 상품 1개 · 수량 충분
+서버에 적용해야 하는 잠금 모드,비공정
+회원 ID 구분값(memberTag),rl01c
+서버,http://wherehouse.it.kr:8186/ChatService
+유형별 초당 요청 수,1.5
+요청을 발생시키는 시간(초),90
+"로그인 종료 뒤 요청 발생 전 대기(초, 속성 startPauseSec)",10
+요청 발생 종료 뒤 대기(초),15
+Open Model Thread Group 일정(기준은 테스트 시작 시각),pause(16 sec) rate(1.5/sec) random_arrivals(90 sec) pause(15 sec)
+가격 제안 수락 스레드 그룹의 난수 시드,12345
+등록 가격 결제 스레드 그룹의 난수 시드,31415
+테스트 시작 시각(ms),1797837833674
+테스트 시작 시각,2026-12-21T16:23:53.674+09:00
+로그인 종료 시각,2026-12-21T16:23:59.048+09:00
+로그인에 걸린 시간(초),5.4
+스레드 그룹 시작 시각,2026-12-21T16:23:59.193+09:00
+요청 발생 시작 예정 시각(ms),1797837849674
+요청 발생 시작 예정 시각,2026-12-21T16:24:09.674+09:00
+요청 발생 종료 예정 시각(ms),1797837939674
+요청 발생 종료 예정 시각,2026-12-21T16:25:39.674+09:00
+연결 제한(ms),3000
+응답 제한(ms),10000
+로그인한 회원 수,136
+수락 요청 데이터 행 수,135
+결제 요청 데이터 행 수,135
+수락 요청 데이터의 상품 ID,275102
+결제 요청 데이터의 상품 ID,275102
+배정 파일,rl01c_배정.csv
+배정 파일 행 수,270
+httpclient4.retrycount,0(기본값)
+httpclient4.request_sent_retry_enabled,false(기본값)
+JMeter 버전,5.6.3
+sample_variables,"runId,traceRequestId,productId,businessRequestId,errorCode,offerId,allocationNo,orderId,reservationId"
+sampleresult.timestamp.start,true
+종료 단계 시작 시각(측정 스레드 그룹 종료 뒤),2026-12-21T16:25:54.721+09:00
