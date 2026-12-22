@@ -6,6 +6,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import java.time.Duration;
 import java.time.Instant;
+import java.util.HashMap;
 import java.util.Map;
 
 import org.junit.jupiter.api.Test;
@@ -387,6 +388,54 @@ class ReservationIntegrationTest extends IntegrationTestSupport {
             assertThat(event.get("writable").asBoolean()).isTrue();
         } finally {
             buyerBWs.close();
+        }
+    }
+
+    @Test
+    void 예약이_여러_개이면_각_대화의_CONVERSATION_STATE에_그_구매_희망자의_예약을_빼지_않은_수량이_담긴다() throws Exception {
+        prepare();
+        TestMember buyerC = member("buyerC");
+        long conversationC = startConversation(buyerC, productId);
+        reserveByOffer(buyerA, conversationA, 3);
+        long offerB = propose(buyerB, conversationB, OFFER_AMOUNT, 1);
+        Map<TestMember, Long> conversations = Map.of(buyerA, conversationA, buyerB, conversationB, buyerC, conversationC);
+        // 남은 수량 5 에서 다른 회원의 예약만 뺀다. A : 5 - 1, B : 5 - 3, C : 5 - 3 - 1
+        Map<TestMember, Long> expected = Map.of(buyerA, 4L, buyerB, 2L, buyerC, 1L);
+        Map<TestMember, WsTestClient.Connection> connections = new HashMap<>();
+        try {
+            for (Map.Entry<TestMember, Long> entry : conversations.entrySet()) {
+                TestMember buyer = entry.getKey();
+                connections.put(buyer, WsTestClient.connect(port, buyer, "?conversationId=" + entry.getValue()));
+                long deadline = System.currentTimeMillis() + 5_000;
+                while (!registry.sessionsOf(entry.getValue()).containsKey(buyer.id()) && System.currentTimeMillis() < deadline) {
+                    Thread.sleep(20);
+                }
+            }
+            acceptRequest(offerB).andExpect(status().isOk());
+            for (Map.Entry<TestMember, Long> entry : conversations.entrySet()) {
+                JsonNode event = nextState(connections.get(entry.getKey()));
+                assertThat(event.get("conversationId").asLong()).isEqualTo(entry.getValue());
+                assertThat(event.get("remainingQuantity").asLong()).isEqualTo(5);
+                assertThat(event.get("availableQuantity").asLong()).isEqualTo(expected.get(entry.getKey()));
+                // 상품 상세에서 같은 회원으로 조회한 구매 가능 수량과 같다
+                assertThat(availableQuantityOfProduct(entry.getKey())).isEqualTo(expected.get(entry.getKey()));
+            }
+        } finally {
+            for (WsTestClient.Connection connection : connections.values()) {
+                connection.close();
+            }
+        }
+    }
+
+    /** CONVERSATION_STATE 가 아닌 이벤트는 건너뛰고 다음 상태 이벤트를 받는다. */
+    private JsonNode nextState(WsTestClient.Connection connection) throws Exception {
+        while (true) {
+            String payload = connection.next(5_000);
+            assertThat(payload).as("CONVERSATION_STATE 이벤트를 기다림").isNotNull();
+            JsonNode event = objectMapper.readTree(payload);
+            if ("CONVERSATION_STATE".equals(event.get("type").asText())) {
+                return event;
+            }
         }
     }
 }
