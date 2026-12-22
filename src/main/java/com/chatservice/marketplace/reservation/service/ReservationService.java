@@ -145,7 +145,7 @@ public class ReservationService implements IReservationService {
                 "예약시각", reservation.getReservedAt(), "만료시각", reservation.getExpiresAt());
 
         // 상품의 모든 대화에 보내는 상태 이벤트는 가격 제안 수락 처리가 락을 해제한 뒤에 보낸다(OfferService.respond).
-        // 상태 이벤트를 만드는 조회가 대화 수만큼 실행되어 락 보유 시간을 늘리기 때문이다
+        // 상태 이벤트를 만들고 전송을 등록하는 시간이 락 보유 시간에 포함되지 않게 하기 위해서다
         // 메서드가 반환되면 가격 제안 수락 처리로 돌아가고, 수락 처리가 끝날 때 트랜잭션이 커밋된다
         return ReservationResponse.of(reservation);
     }

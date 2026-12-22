@@ -264,7 +264,7 @@ public class OrderService implements IOrderService {
                                 order.getTradeStatus(), order.getShippingStatus());
 
                         // 상품의 모든 대화에 보내는 상태 이벤트는 락을 해제한 뒤에 보낸다(이 메서드 끝).
-                        // 상태 이벤트를 만드는 조회가 대화 수만큼 실행되어 락 보유 시간을 늘리기 때문이다
+                        // 상태 이벤트를 만들고 전송을 등록하는 시간이 락 보유 시간에 포함되지 않게 하기 위해서다
                         // 잠금 대기 관찰용 중지 위치. 여기까지 실행된 UPDATE의 행 잠금을 유지한 채 커밋 직전에 멈춘다. flush를 호출하지 않으므로 SQL 실행 순서는 바꾸지 않는다.
                         testPause.reach(PausePoint.PAYMENT_BEFORE_COMMIT);
                         // 메서드가 반환되면 트랜잭션이 커밋된다

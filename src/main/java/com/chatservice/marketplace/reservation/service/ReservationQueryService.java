@@ -45,9 +45,10 @@ public class ReservationQueryService implements IReservationQueryService {
      *
      * 구매 가능 수량은 정의가 하나이고 조회하는 회원마다 값이 다르므로, 계산을 이 메서드 한 곳에 두고 호출하는 쪽이 그때 요청한 회원의 ID 를 넘긴다.
      * 그래서 화면에 보이는 수량과 요청을 거절하는 기준이 같은 계산에서 나온다. 호출하는 곳은 다음과 같다.
-     * - 상품 상세·대화 상세 조회, 대화 상태 이벤트 : 화면에 보여 줄 수량
+     * - 상품 상세·대화 상세 조회, 거래 당사자의 대화에 보내는 대화 상태 이벤트 : 화면에 보여 줄 수량
      * - 가격 제안 등록, 결제 : 요청 수량이 이 값보다 많으면 거절한다
      * - 가격 제안 수락의 예약 생성 : 판매자 ID 를 넘긴다. 판매자 본인에게 걸린 예약은 없으므로 만료 전인 예약을 모두 남은 수량에서 뺀다
+     * 상품의 모든 대화에 보내는 대화 상태 이벤트는 대화 수만큼 조회가 반복되지 않도록 {@link #availableQuantitiesByViewer}를 쓴다.
      *
      * @param product  수량을 계산할 상품
      * @param viewerId 조회하는 회원 ID. 로그인하지 않은 조회는 null 이며, 이때도 만료 전인 예약을 모두 남은 수량에서 뺀다
@@ -91,6 +92,38 @@ public class ReservationQueryService implements IReservationQueryService {
         for (Product product : products) {
             result.put(product.getProductId(),
                     product.getRemainingQuantity() - reservedByProduct.getOrDefault(product.getProductId(), 0L));
+        }
+        return result;
+    }
+
+    /**
+     * 상품 하나의 구매 가능 수량을 여러 회원 기준으로 한꺼번에 계산한다. 데이터는 바꾸지 않으며 잠금 없이 조회한 값으로 계산한다.
+     *
+     * 계산에 쓰는 예약 목록은 회원이 달라도 같으므로 한 번만 조회하고, 회원마다 달라지는 본인 예약 제외만 조회한 목록에서 계산한다.
+     * 모든 회원의 값이 같은 예약 목록과 같은 처리 기준 시각으로 계산된다.
+     *
+     * @param product   수량을 계산할 상품
+     * @param viewerIds 구매 가능 수량을 계산할 회원 ID 목록. 비어 있으면 예약을 조회하지 않고 빈 Map 을 돌려준다
+     * @return 회원 ID → 그 회원 기준 구매 가능 수량
+     */
+    @Override
+    @Transactional(readOnly = true)
+    public Map<String, Long> availableQuantitiesByViewer(Product product, List<String> viewerIds) {
+        Map<String, Long> result = new HashMap<>();
+        if (viewerIds.isEmpty()) {
+            return result;
+        }
+        // 처리 기준 시각. 예약의 만료 여부를 이 시각으로 확인한다
+        Instant now = timeRules.now();
+        // 이 상품의 예약 가운데 상태가 예약 중(ACTIVE)인 예약을 한 번만 가져온다(테이블 "RESERVATION")
+        List<Reservation> reservations = reservationRepository.findByProductIdAndStatus(product.getProductId(), ReservationStatus.ACTIVE);
+        for (String viewerId : viewerIds) {
+            // 이 회원의 구매를 막는 예약(만료 전이고 다른 회원에게 걸린 예약)의 수량을 더한다
+            long reserved = reservations.stream()
+                    .filter(reservation -> blocksViewer(reservation, viewerId, now))
+                    .mapToLong(Reservation::getQuantity)
+                    .sum();
+            result.put(viewerId, product.getRemainingQuantity() - reserved);
         }
         return result;
     }

@@ -187,9 +187,14 @@ public class ConversationService implements IConversationService {
         // 대화 ID 별로 보낼 상태 이벤트를 담는다
         Map<Long, ConversationStateEvent> events = new LinkedHashMap<>();
         // 이 상품의 대화를 전부 조회한다(테이블 "CONVERSATION")
-        for (Conversation conversation : conversationRepository.findByProductIdOrderByConversationIdAsc(product.getProductId())) {
-            // 대화마다 상태 이벤트를 만든다. 구매 가능 수량을 대화마다 다시 계산하므로 예약 조회(테이블 "RESERVATION")가 대화 수만큼 실행된다
-            events.put(conversation.getConversationId(), stateEvent(conversation, product));
+        List<Conversation> conversations = conversationRepository.findByProductIdOrderByConversationIdAsc(product.getProductId());
+        // 대화마다 구매 희망자 기준 구매 가능 수량을 계산한다. 예약 조회(테이블 "RESERVATION")는 대화 수와 관계없이 한 번만 실행된다
+        Map<String, Long> availableQuantities = reservationQueryService.availableQuantitiesByViewer(product,
+                conversations.stream().map(Conversation::getBuyerId).toList());
+        for (Conversation conversation : conversations) {
+            // 대화마다 상태 이벤트를 만든다. 구매 가능 수량은 위에서 계산한 이 대화의 구매 희망자 기준 값을 담는다
+            events.put(conversation.getConversationId(),
+                    stateEvent(conversation, product, availableQuantities.get(conversation.getBuyerId())));
         }
         // 대화별 상태 이벤트를 등록한다. 실제 전송은 커밋 후에 한다. DB 는 바꾸지 않는다
         realtimePublisher.publishToProductConversations(product.getProductId(), events);
@@ -209,25 +214,27 @@ public class ConversationService implements IConversationService {
     public void publishStateToTradeConversation(Long productId, String buyerId) {
         conversationRepository.findByProductIdAndBuyerId(productId, buyerId).ifPresent(conversation -> {
             Product product = productService.getProduct(productId);
-            realtimePublisher.publish(conversation.getConversationId(), stateEvent(conversation, product), null);
+            // 대화가 하나이므로 구매 가능 수량을 그 대화의 구매 희망자 기준으로 바로 계산한다. 예약 조회(테이블 "RESERVATION")가 한 번 실행된다
+            realtimePublisher.publish(conversation.getConversationId(),
+                    stateEvent(conversation, product, reservationQueryService.availableQuantity(product, conversation.getBuyerId())), null);
         });
     }
 
     /**
      * 대화 하나의 상태 이벤트를 만든다.
      *
-     * @param conversation 대상 대화
-     * @param product      대화의 상품
+     * @param conversation      대상 대화
+     * @param product           대화의 상품
+     * @param availableQuantity 이 대화의 구매 희망자 기준 구매 가능 수량. 호출하는 쪽이 계산해 넘긴다
      * @return 상품 상태, 남은 수량, 이 대화의 구매 희망자 기준 구매 가능 수량, 쓰기 가능 여부, 읽기 전용 사유를 담은 이벤트
      */
-    private ConversationStateEvent stateEvent(Conversation conversation, Product product) {
+    private ConversationStateEvent stateEvent(Conversation conversation, Product product, long availableQuantity) {
         // 쓰기 가능 여부 계산. 상품이 판매 중이면 쓰기 가능이다
         ConversationWritability writability = writability(conversation, product);
         // 대화 ID, 상품 상태, 남은 수량, 이 대화의 구매 희망자 기준 구매 가능 수량, 쓰기 가능 여부, 읽기 전용 사유를 담는다
-        // 구매 가능 수량은 예약을 다시 조회해 계산한다. 같은 트랜잭션에서 방금 저장한 예약도 조회된다
         return ConversationStateEvent.of(conversation.getConversationId(), product.getStatus().name(),
                 product.getRemainingQuantity(),
-                reservationQueryService.availableQuantity(product, conversation.getBuyerId()),
+                availableQuantity,
                 writability.writable(),
                 writability.readOnlyReason() == null ? null : writability.readOnlyReason().name());
     }
