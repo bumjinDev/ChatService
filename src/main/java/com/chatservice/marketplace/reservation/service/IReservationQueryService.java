@@ -22,6 +22,12 @@ public interface IReservationQueryService {
     /** 공개 목록용. 상품 ID → 조회한 회원 기준 구매 가능 수량. 예약은 한 번에 조회한다. */
     Map<Long, Long> availableQuantities(List<Product> products, String viewerId);
 
+    /**
+     * 대화 상태 이벤트용. 회원 ID → 그 회원 기준 구매 가능 수량. 계산 규칙은 {@link #availableQuantity}와 같다.
+     * 상품의 예약은 한 번만 조회한다. 회원마다 {@link #availableQuantity}를 호출하면 같은 예약 조회가 회원 수만큼 실행된다.
+     */
+    Map<String, Long> availableQuantitiesByViewer(Product product, List<String> viewerIds);
+
     /** 대화 상세의 예약 표시. 이 상품·구매 희망자의 예약 가운데 가장 최근 것 하나. 없으면 빈 Optional. */
     Optional<Reservation> latestFor(Long productId, String buyerId);
 }
