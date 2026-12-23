@@ -153,6 +153,19 @@ public final class TradeTestLog {
     public static String calculatedReservedSum() { return valueOrNone(MDC_CALC_RESERVED_SUM); }
     public static String calculatedAt()          { return valueOrNone(MDC_CALC_AT); }
 
+    /** 수량을 판단할 때 사용한 거래 가능 수량(남은 수량 − 유효 예약 합계). 수량을 계산하지 않은 요청이면 {@code -}. */
+    public static String calculatedAvailable() {
+        String remaining = MDC.get(MDC_CALC_REMAINING);
+        String reservedSum = MDC.get(MDC_CALC_RESERVED_SUM);
+        return (remaining == null || reservedSum == null) ? NONE : String.valueOf(Long.parseLong(remaining) - Long.parseLong(reservedSum));
+    }
+
+    /** {@link #recordFailure}로 적어 둔 실패 사유. 적어 둔 사유가 없으면 {@code 미상}. */
+    public static String failureReason() {
+        String failure = MDC.get(MDC_FAILURE);
+        return failure == null ? "미상" : failure;
+    }
+
     private static String valueOrNone(String key) {
         String value = MDC.get(key);
         return value == null ? NONE : value;

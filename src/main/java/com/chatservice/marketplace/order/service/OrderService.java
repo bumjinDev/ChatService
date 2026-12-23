@@ -98,20 +98,24 @@ public class OrderService implements IOrderService {
     public Long placeOrder(String buyerId, PlaceOrderRequest request) {
         // 같은 상품의 결제와 가격 제안 수락은 한 번에 한 건만 실행한다. 상품의 잠금 객체로 락을 획득한 뒤에 트랜잭션을 시작하고,
         // 커밋이나 롤백이 끝난 뒤에 락을 해제한다. 그래서 다음에 락을 획득하는 요청은 이 결제가 커밋한 주문과 남은 수량으로 판단한다
-        // 잠금을 요구한 시각을 남긴다. 다른 요청이 잠금을 가지고 있으면 이 로그를 남긴 뒤 아래 블록 앞에서 기다린다
-        TradeTestLog.event(logger, "결제", "OrderService.java", "placeOrder", "잠금요구",
-                "상품ID", request.productId(), "구매자ID", buyerId);
+        // 락을 요청하기 직전, 획득한 직후, 해제하기 직전의 시각은 락 상태 로그 세 개로 확인하므로 잠금요구·잠금획득·잠금해제 로그는 기록하지 않는다. 해당 코드는 주석 처리해 둔다
+        // TradeTestLog.event(logger, "결제", "OrderService.java", "placeOrder", "잠금요구",
+        //         "상품ID", request.productId(), "구매자ID", buyerId);
         ProductLock productLock = productLockRegistry.lockOf(request.productId());
+        // 접수 순서와 획득 순서는 대기열 로그로 구하므로 접수순번로그와 획득순번로그는 기록하지 않는다. 아래 코드는 주석 처리해 둔다
         // 접수순번은 테스트 헤더가 있는 요청에만, 락을 호출하기 전에 부여한다. 접수시각은 접수순번을 부여한 시각이고, 잠금모드는 잠금 객체에 실제로 적용된 모드다
-        long receivedSeq = TradeTestLog.isActive() ? productLockRegistry.nextReceivedSequence(request.productId()) : 0;
-        Instant receivedAt = timeRules.now();
-        String lockMode = productLock.isFair() ? "공정" : "비공정";
+        // long receivedSeq = TradeTestLog.isActive() ? productLockRegistry.nextReceivedSequence(request.productId()) : 0;
+        // Instant receivedAt = timeRules.now();
         // 1~6차 잠금 모드 비교에 사용하는 접수순번로그를 기록한다
-        TradeTestLog.event(logger, "결제", "OrderService.java", "placeOrder", "접수순번로그",
-                "상품ID", request.productId(), "구매자ID", buyerId, "잠금모드", lockMode,
-                "접수순번", receivedSeq, "접수시각", receivedAt);
+        // TradeTestLog.event(logger, "결제", "OrderService.java", "placeOrder", "접수순번로그",
+        //         "상품ID", request.productId(), "구매자ID", buyerId, "잠금모드", lockMode,
+        //         "접수순번", receivedSeq, "접수시각", receivedAt);
+        // 잠금 객체에 실제로 적용된 모드. 락 상태 로그 세 개에 기록한다
+        String lockMode = productLock.isFair() ? "공정" : "비공정";
         // 트랜잭션의 결과(주문 ID). 락을 해제하고 상태 이벤트를 보낸 뒤에 반환한다
         Long orderId;
+        // 트랜잭션이 커밋까지 끝났는지 여부. 락해제상태로그의 거래결과로 기록한다
+        boolean committed = false;
         // 락을 요청하기 직전의 락 상태와 대기열을 기록한다. 이 스레드는 아직 대기열에 없다.
         // 락을 보유하지 않은 상태에서 조회하므로 lock()을 실행하기 전에 보유 스레드와 대기열이 바뀔 수 있다. 경합 여부를 확인하는 참고 자료다
         if (TradeTestLog.isActive()) {
@@ -123,7 +127,7 @@ public class OrderService implements IOrderService {
             List<Thread> waiting = productLock.waitingThreads();
             long queueQueryNanos = System.nanoTime() - queueQueryStartedAt;
             TradeTestLog.event(logger, "결제", "OrderService.java", "placeOrder", "락요청상태로그",
-                    "상품ID", request.productId(), "보유스레드", ownerName, "대기수", waitingCount, "조회시간ns", stateQueryNanos);
+                    "상품ID", request.productId(), "잠금모드", lockMode, "보유스레드", ownerName, "대기수", waitingCount, "조회시간ns", stateQueryNanos);
             TradeTestLog.event(logger, "결제", "OrderService.java", "placeOrder", "요청시대기열로그",
                     "상품ID", request.productId(), "대기수", waiting.size(),
                     "대기열", waiting.isEmpty() ? "-" : waiting.stream().map(Thread::getName).collect(Collectors.joining(",")),
@@ -133,15 +137,15 @@ public class OrderService implements IOrderService {
         productLock.lock();
         try {
             // 획득순번은 락을 획득한 직후, 락을 보유한 상태에서 부여하므로 번호의 순서가 실제 락 획득 순서와 같다. 획득시각은 획득순번을 부여한 시각이다
-            long acquiredSeq = TradeTestLog.isActive() ? productLockRegistry.nextAcquiredSequence(request.productId()) : 0;
-            Instant acquiredAt = timeRules.now();
-            // 잠금을 얻은 시각을 남긴다. 트랜잭션을 시작하기 전이다
-            TradeTestLog.event(logger, "결제", "OrderService.java", "placeOrder", "잠금획득",
-                    "상품ID", request.productId(), "구매자ID", buyerId);
+            // long acquiredSeq = TradeTestLog.isActive() ? productLockRegistry.nextAcquiredSequence(request.productId()) : 0;
+            // Instant acquiredAt = timeRules.now();
+            // 락을 획득한 시각은 아래 락획득상태로그로 확인한다
+            // TradeTestLog.event(logger, "결제", "OrderService.java", "placeOrder", "잠금획득",
+            //         "상품ID", request.productId(), "구매자ID", buyerId);
             // 1~6차 잠금 모드 비교에 사용하는 획득순번로그를 기록한다
-            TradeTestLog.event(logger, "결제", "OrderService.java", "placeOrder", "획득순번로그",
-                    "상품ID", request.productId(), "구매자ID", buyerId,
-                    "접수순번", receivedSeq, "획득순번", acquiredSeq, "획득시각", acquiredAt);
+            // TradeTestLog.event(logger, "결제", "OrderService.java", "placeOrder", "획득순번로그",
+            //         "상품ID", request.productId(), "구매자ID", buyerId,
+            //         "접수순번", receivedSeq, "획득순번", acquiredSeq, "획득시각", acquiredAt);
             // 락을 획득한 직후의 락 상태와 대기열을 기록한다. 보유 스레드는 락을 획득한 이 스레드다.
             // 직전에 락을 보유한 요청의 해제시대기열로그에서 맨 앞에 있던 스레드가 이 대기열의 맨 앞에도 있으면, 이 요청이 그 스레드를 추월한 것이다
             if (TradeTestLog.isActive()) {
@@ -153,7 +157,7 @@ public class OrderService implements IOrderService {
                 List<Thread> waiting = productLock.waitingThreads();
                 long queueQueryNanos = System.nanoTime() - queueQueryStartedAt;
                 TradeTestLog.event(logger, "결제", "OrderService.java", "placeOrder", "락획득상태로그",
-                        "상품ID", request.productId(), "보유스레드", ownerName, "대기수", waitingCount, "조회시간ns", stateQueryNanos);
+                        "상품ID", request.productId(), "잠금모드", lockMode, "보유스레드", ownerName, "대기수", waitingCount, "조회시간ns", stateQueryNanos);
                 TradeTestLog.event(logger, "결제", "OrderService.java", "placeOrder", "획득시대기열로그",
                         "상품ID", request.productId(), "대기수", waiting.size(),
                         "대기열", waiting.isEmpty() ? "-" : waiting.stream().map(Thread::getName).collect(Collectors.joining(",")),
@@ -313,12 +317,14 @@ public class OrderService implements IOrderService {
                     }
 
                 });
+                committed = true;
             } finally {
-                // 잠금을 놓는 시각을 남긴다. 커밋이나 롤백이 끝난 뒤이고 블록을 나가기 직전이다. 결제가 성공했을 때와 예외로 끝났을 때 모두 남긴다.
-                // 블록 안에서 남기므로, 다음에 잠금을 얻는 요청의 잠금획득 로그는 언제나 이 로그보다 뒤에 남는다
-                TradeTestLog.event(logger, "결제", "OrderService.java", "placeOrder", "잠금해제",
-                        "상품ID", request.productId(), "구매자ID", buyerId);
-                // 락을 해제하기 직전의 락 상태와 대기열을 기록한다. 대기열에 스레드가 있는데 다음에 락을 획득한 스레드가 맨 앞 스레드가 아니면 추월이다.
+                // 락을 해제하기 직전의 시각은 아래 락해제상태로그로 확인한다
+                // TradeTestLog.event(logger, "결제", "OrderService.java", "placeOrder", "잠금해제",
+                //         "상품ID", request.productId(), "구매자ID", buyerId);
+                // 락을 해제하기 직전의 락 상태와 대기열을 기록한다. 커밋이나 롤백이 끝난 뒤이며, 결제가 성공했을 때와 예외로 끝났을 때 모두 기록한다.
+                // 대기열에 스레드가 있는데 다음에 락을 획득한 스레드가 맨 앞 스레드가 아니면 추월이다.
+                // 거래결과는 커밋까지 끝났으면 성립, 그 밖에는 거절이다. 거래가능수량은 이 요청이 락을 획득한 뒤 수량을 판단할 때 사용한 값이고, 판단하기 전에 거절됐으면 - 이다
                 // 로그의 순서가 실제 순서와 같도록 락을 보유한 상태에서 기록한다. 그래서 로그를 출력하는 시간이 락 보유 시간에 포함된다
                 if (TradeTestLog.isActive()) {
                     long stateQueryStartedAt = System.nanoTime();
@@ -329,7 +335,9 @@ public class OrderService implements IOrderService {
                     List<Thread> waiting = productLock.waitingThreads();
                     long queueQueryNanos = System.nanoTime() - queueQueryStartedAt;
                     TradeTestLog.event(logger, "결제", "OrderService.java", "placeOrder", "락해제상태로그",
-                            "상품ID", request.productId(), "보유스레드", ownerName, "대기수", waitingCount, "조회시간ns", stateQueryNanos);
+                            "상품ID", request.productId(), "잠금모드", lockMode, "보유스레드", ownerName, "대기수", waitingCount,
+                            "거래결과", committed ? "성립" : "거절", "거절사유", committed ? "-" : TradeTestLog.failureReason(),
+                            "거래가능수량", TradeTestLog.calculatedAvailable(), "조회시간ns", stateQueryNanos);
                     TradeTestLog.event(logger, "결제", "OrderService.java", "placeOrder", "해제시대기열로그",
                             "상품ID", request.productId(), "대기수", waiting.size(),
                             "대기열", waiting.isEmpty() ? "-" : waiting.stream().map(Thread::getName).collect(Collectors.joining(",")),
@@ -337,7 +345,7 @@ public class OrderService implements IOrderService {
                 }
             }
         } finally {
-            // 커밋이나 롤백과 잠금해제 로그 기록이 끝난 뒤 락을 해제한다. 결제가 성공했을 때와 예외로 끝났을 때 모두 해제한다
+            // 커밋이나 롤백이 끝나고 락 해제 직전 로그까지 기록한 뒤 락을 해제한다. 결제가 성공했을 때와 예외로 끝났을 때 모두 해제한다
             productLock.unlock();
         }
         // 결제가 커밋된 뒤, 락을 해제한 상태에서 상품의 모든 대화에 상태 이벤트를 보낸다. 롤백되면 예외가 위로 전달되어 여기까지 오지 않는다.
