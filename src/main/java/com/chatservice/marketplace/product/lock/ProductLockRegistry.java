@@ -2,13 +2,12 @@ package com.chatservice.marketplace.product.lock;
 
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
-import java.util.concurrent.locks.ReentrantLock;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 /**
- * 상품마다 {@link ReentrantLock} 잠금 객체를 하나씩 보관한다.
+ * 상품마다 {@link ProductLock} 잠금 객체를 하나씩 보관한다.
  *
  * 가격 제안 수락과 결제는 같은 상품의 요청을 한 건씩 실행하려고, 이 클래스가 돌려준 잠금 객체의 {@code lock()}을 호출해 락을 획득하고
  * 커밋이나 롤백이 끝난 뒤 {@code unlock()}을 호출해 락을 해제한다. 같은 잠금 객체를 사용하는 요청끼리만 서로 기다리므로,
@@ -27,7 +26,7 @@ import org.springframework.stereotype.Component;
 public class ProductLockRegistry {
 
     // 상품 ID → 그 상품의 잠금 객체. 여러 요청 스레드가 동시에 찾고 넣으므로 ConcurrentHashMap 을 쓴다
-    private final ConcurrentHashMap<Long, ReentrantLock> locks = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<Long, ProductLock> locks = new ConcurrentHashMap<>();
     // 상품 ID → 그 상품에 마지막으로 부여한 접수순번
     private final ConcurrentHashMap<Long, AtomicLong> receivedSequences = new ConcurrentHashMap<>();
     // 상품 ID → 그 상품에 마지막으로 부여한 획득순번
@@ -48,8 +47,8 @@ public class ProductLockRegistry {
      * @param productId 상품 ID
      * @return 그 상품의 잠금 객체. {@code lock()}으로 락을 획득하고 {@code finally} 블록에서 {@code unlock()}으로 해제한다
      */
-    public ReentrantLock lockOf(Long productId) {
-        return locks.computeIfAbsent(productId, id -> new ReentrantLock(fair));
+    public ProductLock lockOf(Long productId) {
+        return locks.computeIfAbsent(productId, id -> new ProductLock(fair));
     }
 
     /**
