@@ -1,0 +1,12 @@
+cpu 211087 term
+process 211088 term
+process_threads 211089 term
+memory 211090 term
+memory_available 211091 term
+disk 211092 term
+network 211093 term
+jvm_gc 211097 term
+oracle_container 211099 term
+oracle_sessions 211103 flag
+oracle_sysstat 211105 flag
+oracle_system_event 211107 flag
