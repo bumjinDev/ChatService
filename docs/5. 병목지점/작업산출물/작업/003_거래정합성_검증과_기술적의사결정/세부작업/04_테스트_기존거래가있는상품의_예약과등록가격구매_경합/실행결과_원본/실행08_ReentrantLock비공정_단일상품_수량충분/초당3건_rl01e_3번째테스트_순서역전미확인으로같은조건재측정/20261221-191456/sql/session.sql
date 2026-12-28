@@ -1,0 +1,1 @@
+select to_char(systimestamp at time zone '+09:00','YYYY-MM-DD"T"HH24:MI:SS.FF3TZH:TZM'), sid, serial#, status, event, wait_class, state, sql_id, blocking_session from v$session where username = 'TOYCHAT_TEST';
