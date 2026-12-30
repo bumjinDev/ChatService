@@ -1,0 +1,660 @@
+SQL 26개
+ 
+====================================================================================================
+[1/26] SQL_ID 60zyb6am0n4wz, CHILD_NUMBER 0, EXECUTIONS 3710, TOTAL_SEC 38.974, AVG_MS 10.51, AVG_BLOCKS 2812.5
+====================================================================================================
+SQL_ID  60zyb6am0n4wz, child number 0
+-------------------------------------
+select ae1_0.userid,ae1_0.password,ae1_0.username from userentity ae1_0 
+where ae1_0.username=:1
+ 
+Plan hash value: 351588276
+ 
+--------------------------------------------------------------------------------
+| Id  | Operation         | Name       | Rows  | Bytes | Cost (%CPU)| Time     |
+--------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT  |            |       |       |   752 (100)|          |
+|*  1 |  TABLE ACCESS FULL| USERENTITY |     1 |    99 |   752   (1)| 00:00:01 |
+--------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   1 - filter("AE1_0"."USERNAME"=:1)
+ 
+ 
+====================================================================================================
+[2/26] SQL_ID aab1c7824yqb0, CHILD_NUMBER 0, EXECUTIONS 381, TOTAL_SEC 7.161, AVG_MS 18.80, AVG_BLOCKS 2796.8
+====================================================================================================
+SQL_ID  aab1c7824yqb0, child number 0
+-------------------------------------
+select bt1_0.TRANSACTION_ID,bt1_0.AMOUNT,bt1_0.BALANCE_AFTER,bt1_0.CREAT
+ED_AT,bt1_0.MEMBER_ID,bt1_0.ORDER_ID,bt1_0.REQUEST_ID,bt1_0.TYPE from 
+BALANCE_TRANSACTION bt1_0 where bt1_0.MEMBER_ID=:1  and 
+bt1_0.ORDER_ID=:2  order by bt1_0.TRANSACTION_ID
+ 
+Plan hash value: 469536267
+ 
+------------------------------------------------------------------------------------------
+| Id  | Operation          | Name                | Rows  | Bytes | Cost (%CPU)| Time     |
+------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT   |                     |       |       |   685 (100)|          |
+|   1 |  SORT ORDER BY     |                     |     1 |    80 |   685   (1)| 00:00:01 |
+|*  2 |   TABLE ACCESS FULL| BALANCE_TRANSACTION |     1 |    80 |   684   (1)| 00:00:01 |
+------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - filter(("BT1_0"."MEMBER_ID"=:1 AND "BT1_0"."ORDER_ID"=:2))
+ 
+ 
+====================================================================================================
+[3/26] SQL_ID f2c3kxfkh59zs, CHILD_NUMBER 0, EXECUTIONS 374, TOTAL_SEC 4.214, AVG_MS 11.27, AVG_BLOCKS 1999.8
+====================================================================================================
+SQL_ID  f2c3kxfkh59zs, child number 0
+-------------------------------------
+select po1_0.ORDER_ID,po1_0.BUYER_ID,po1_0.CANCEL_REASON,po1_0.CANCELLED
+_BY,po1_0.COMPLETION_CAUSE,po1_0.CONFIRMED_AT,po1_0.DELIVERED_AT,po1_0.F
+INALIZED_AT,po1_0.INSPECTION_DEADLINE_AT,po1_0.OFFER_ID,po1_0.PAID_AMOUN
+T,po1_0.PRICE_SOURCE,po1_0.PRODUCT_ID,po1_0.QUANTITY,po1_0.RECIPIENT_NAM
+E,po1_0.REQUEST_ID,po1_0.SELLER_ID,po1_0.SHIP_DEADLINE_AT,po1_0.SHIPPING
+_ADDRESS,po1_0.SHIPPING_STATUS,po1_0.TRADE_STATUS,po1_0.UNIT_PRICE from 
+PURCHASE_ORDER po1_0 where po1_0.PRODUCT_ID=:1  and po1_0.BUYER_ID=:2  
+and po1_0.SELLER_ID=:3  order by po1_0.ORDER_ID desc
+ 
+Plan hash value: 2954333784
+ 
+-------------------------------------------------------------------------------------
+| Id  | Operation          | Name           | Rows  | Bytes | Cost (%CPU)| Time     |
+-------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT   |                |       |       |   513 (100)|          |
+|   1 |  SORT ORDER BY     |                |     1 |   232 |   513   (1)| 00:00:01 |
+|*  2 |   TABLE ACCESS FULL| PURCHASE_ORDER |     1 |   232 |   512   (1)| 00:00:01 |
+-------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - filter(("PO1_0"."BUYER_ID"=:2 AND "PO1_0"."PRODUCT_ID"=:1 AND 
+              "PO1_0"."SELLER_ID"=:3))
+ 
+ 
+====================================================================================================
+[4/26] SQL_ID fcfx7h4vy04fy, CHILD_NUMBER 0, EXECUTIONS 4545, TOTAL_SEC 0.715, AVG_MS 0.16, AVG_BLOCKS 3.1
+====================================================================================================
+SQL_ID  fcfx7h4vy04fy, child number 0
+-------------------------------------
+select p1_0.PRODUCT_ID,p1_0.CATEGORY,p1_0.CREATED_AT,p1_0.DESCRIPTION,p1
+_0.INITIAL_QUANTITY,p1_0.NAME,p1_0.PRICE,p1_0.REMAINING_QUANTITY,p1_0.SE
+LLER_ID,p1_0.SOLD_AT,p1_0.STATUS from PRODUCT p1_0 where 
+p1_0.PRODUCT_ID=:1
+ 
+Plan hash value: 152951050
+ 
+------------------------------------------------------------------------------------------
+| Id  | Operation                   | Name       | Rows  | Bytes | Cost (%CPU)| Time     |
+------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT            |            |       |       |     2 (100)|          |
+|   1 |  TABLE ACCESS BY INDEX ROWID| PRODUCT    |     1 |   194 |     2   (0)| 00:00:01 |
+|*  2 |   INDEX UNIQUE SCAN         | PK_PRODUCT |     1 |       |     1   (0)| 00:00:01 |
+------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - access("P1_0"."PRODUCT_ID"=:1)
+ 
+ 
+====================================================================================================
+[5/26] SQL_ID 4j9bbnmapqgwa, CHILD_NUMBER 0, EXECUTIONS 7379, TOTAL_SEC 0.611, AVG_MS 0.08, AVG_BLOCKS 4.1
+====================================================================================================
+SQL_ID  4j9bbnmapqgwa, child number 0
+-------------------------------------
+select r1_0.userid,r1_0.roles from userentity_roles r1_0 where 
+r1_0.userid=:1
+ 
+Plan hash value: 1708095740
+ 
+------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                           | Name                       | Rows  | Bytes | Cost (%CPU)| Time     |
+------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                    |                            |       |       |     4 (100)|          |
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| USERENTITY_ROLES           |     1 |    29 |     4   (0)| 00:00:01 |
+|*  2 |   INDEX RANGE SCAN                  | IX_USERENTITY_ROLES_USERID |     1 |       |     3   (0)| 00:00:01 |
+------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - access("R1_0"."USERID"=:1)
+ 
+ 
+====================================================================================================
+[6/26] SQL_ID 3ymy3x2mg60hg, CHILD_NUMBER 0, EXECUTIONS 3677, TOTAL_SEC 0.360, AVG_MS 0.10, AVG_BLOCKS 4.0
+====================================================================================================
+SQL_ID  3ymy3x2mg60hg, child number 0
+-------------------------------------
+select ae1_0.userid,ae1_0.password,ae1_0.username from userentity ae1_0 
+where ae1_0.userid=:1
+ 
+Plan hash value: 1437089907
+ 
+---------------------------------------------------------------------------------------------
+| Id  | Operation                   | Name          | Rows  | Bytes | Cost (%CPU)| Time     |
+---------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT            |               |       |       |     3 (100)|          |
+|   1 |  TABLE ACCESS BY INDEX ROWID| USERENTITY    |     1 |    99 |     3   (0)| 00:00:01 |
+|*  2 |   INDEX UNIQUE SCAN         | PK_USERENTITY |     1 |       |     2   (0)| 00:00:01 |
+---------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - access("AE1_0"."USERID"=:1)
+ 
+ 
+====================================================================================================
+[7/26] SQL_ID dczwp6t8nn680, CHILD_NUMBER 0, EXECUTIONS 765, TOTAL_SEC 0.224, AVG_MS 0.29, AVG_BLOCKS 3.6
+====================================================================================================
+SQL_ID  dczwp6t8nn680, child number 0
+-------------------------------------
+select r1_0.RESERVATION_ID,r1_0.BUYER_ID,r1_0.CONVERSATION_ID,r1_0.ENDED
+_AT,r1_0.EXPIRES_AT,r1_0.FULFILLED_ORDER_ID,r1_0.OFFER_ID,r1_0.PRODUCT_I
+D,r1_0.QUANTITY,r1_0.RELEASED_BY,r1_0.RESERVED_AT,r1_0.SELLER_ID,r1_0.ST
+ATUS from RESERVATION r1_0 where r1_0.PRODUCT_ID=:1  and 
+r1_0.BUYER_ID=:2  and r1_0.STATUS=:3
+ 
+Plan hash value: 3284522462
+ 
+---------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                           | Name                                | Rows  | Bytes | Cost (%CPU)| Time     |
+---------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                    |                                     |       |       |     4 (100)|          |
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| RESERVATION                         |     1 |    89 |     4   (0)| 00:00:01 |
+|*  2 |   INDEX RANGE SCAN                  | IX_RESERVATION_PRODUCT_STATUS_BUYER |     1 |       |     3   (0)| 00:00:01 |
+---------------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - access("R1_0"."PRODUCT_ID"=:1 AND "R1_0"."STATUS"=:3 AND "R1_0"."BUYER_ID"=:2)
+ 
+ 
+====================================================================================================
+[8/26] SQL_ID 96fp2gskz2u7h, CHILD_NUMBER 0, EXECUTIONS 381, TOTAL_SEC 0.214, AVG_MS 0.56, AVG_BLOCKS 15.3
+====================================================================================================
+SQL_ID  96fp2gskz2u7h, child number 0
+-------------------------------------
+insert into PURCHASE_ORDER (BUYER_ID,CANCEL_REASON,CANCELLED_BY,COMPLETI
+ON_CAUSE,CONFIRMED_AT,DELIVERED_AT,FINALIZED_AT,INSPECTION_DEADLINE_AT,O
+FFER_ID,PAID_AMOUNT,PRICE_SOURCE,PRODUCT_ID,QUANTITY,RECIPIENT_NAME,REQU
+EST_ID,SELLER_ID,SHIP_DEADLINE_AT,SHIPPING_ADDRESS,SHIPPING_STATUS,TRADE
+_STATUS,UNIT_PRICE,ORDER_ID) values (:1 ,:2 ,:3 ,:4 ,:5 ,:6 ,:7 ,:8 ,:9 
+,:10 ,:11 ,:12 ,:13 ,:14 ,:15 ,:16 ,:17 ,:18 ,:19 ,:20 ,:21 ,default) 
+RETURNING ORDER_ID INTO :22
+ 
+Plan hash value: 3183378613
+ 
+-----------------------------------------------------------
+| Id  | Operation                | Name           | Cost  |
+-----------------------------------------------------------
+|   0 | INSERT STATEMENT         |                |     1 |
+|   1 |  LOAD TABLE CONVENTIONAL | PURCHASE_ORDER |       |
+|   2 |   SEQUENCE               | ISEQ$$_102437  |       |
+-----------------------------------------------------------
+ 
+Note
+-----
+   - cpu costing is off (consider enabling it)
+ 
+ 
+====================================================================================================
+[9/26] SQL_ID f7cs7q1m55uh8, CHILD_NUMBER 0, EXECUTIONS 354, TOTAL_SEC 0.154, AVG_MS 0.43, AVG_BLOCKS 7.2
+====================================================================================================
+SQL_ID  f7cs7q1m55uh8, child number 0
+-------------------------------------
+update PRODUCT set CATEGORY=:1 ,CREATED_AT=:2 ,INITIAL_QUANTITY=:3 
+,NAME=:4 ,PRICE=:5 ,REMAINING_QUANTITY=:6 ,SELLER_ID=:7 ,SOLD_AT=:8 
+,STATUS=:9 ,DESCRIPTION=:10  where PRODUCT_ID=:11
+ 
+Plan hash value: 2480466144
+ 
+---------------------------------------------------------------------------------
+| Id  | Operation          | Name       | Rows  | Bytes | Cost (%CPU)| Time     |
+---------------------------------------------------------------------------------
+|   0 | UPDATE STATEMENT   |            |       |       |     2 (100)|          |
+|   1 |  UPDATE            | PRODUCT    |       |       |            |          |
+|*  2 |   INDEX UNIQUE SCAN| PK_PRODUCT |     1 |   194 |     1   (0)| 00:00:01 |
+---------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - access("PRODUCT_ID"=:11)
+ 
+ 
+====================================================================================================
+[10/26] SQL_ID 4pj0gzvjm0bs0, CHILD_NUMBER 0, EXECUTIONS 381, TOTAL_SEC 0.144, AVG_MS 0.38, AVG_BLOCKS 16.0
+====================================================================================================
+SQL_ID  4pj0gzvjm0bs0, child number 0
+-------------------------------------
+insert into CONVERSATION (BUYER_ID,CREATED_AT,CREATED_BY_SYSTEM,PRODUCT_
+ID,SELLER_ID,CONVERSATION_ID) values (:1 ,:2 ,:3 ,:4 ,:5 ,default) 
+RETURNING CONVERSATION_ID INTO :6
+ 
+Plan hash value: 905505933
+ 
+----------------------------------------------------------
+| Id  | Operation                | Name          | Cost  |
+----------------------------------------------------------
+|   0 | INSERT STATEMENT         |               |     1 |
+|   1 |  LOAD TABLE CONVENTIONAL | CONVERSATION  |       |
+|   2 |   SEQUENCE               | ISEQ$$_102431 |       |
+----------------------------------------------------------
+ 
+Note
+-----
+   - cpu costing is off (consider enabling it)
+ 
+ 
+====================================================================================================
+[11/26] SQL_ID b8tbhmavfyhgb, CHILD_NUMBER 0, EXECUTIONS 381, TOTAL_SEC 0.141, AVG_MS 0.37, AVG_BLOCKS 10.1
+====================================================================================================
+SQL_ID  b8tbhmavfyhgb, child number 0
+-------------------------------------
+insert into BALANCE_TRANSACTION (AMOUNT,BALANCE_AFTER,CREATED_AT,MEMBER_
+ID,ORDER_ID,REQUEST_ID,TYPE,TRANSACTION_ID) values (:1 ,:2 ,:3 ,:4 ,:5 
+,:6 ,:7 ,default) RETURNING TRANSACTION_ID INTO :8
+ 
+Plan hash value: 3866705986
+ 
+----------------------------------------------------------------
+| Id  | Operation                | Name                | Cost  |
+----------------------------------------------------------------
+|   0 | INSERT STATEMENT         |                     |     1 |
+|   1 |  LOAD TABLE CONVENTIONAL | BALANCE_TRANSACTION |       |
+|   2 |   SEQUENCE               | ISEQ$$_102449       |       |
+----------------------------------------------------------------
+ 
+Note
+-----
+   - cpu costing is off (consider enabling it)
+ 
+ 
+====================================================================================================
+[12/26] SQL_ID 1r48a2b861fwd, CHILD_NUMBER 0, EXECUTIONS 910, TOTAL_SEC 0.111, AVG_MS 0.12, AVG_BLOCKS 3.2
+====================================================================================================
+SQL_ID  1r48a2b861fwd, child number 0
+-------------------------------------
+select r1_0.RESERVATION_ID,r1_0.BUYER_ID,r1_0.CONVERSATION_ID,r1_0.ENDED
+_AT,r1_0.EXPIRES_AT,r1_0.FULFILLED_ORDER_ID,r1_0.OFFER_ID,r1_0.PRODUCT_I
+D,r1_0.QUANTITY,r1_0.RELEASED_BY,r1_0.RESERVED_AT,r1_0.SELLER_ID,r1_0.ST
+ATUS from RESERVATION r1_0 where r1_0.PRODUCT_ID=:1  and r1_0.STATUS=:2
+ 
+Plan hash value: 3284522462
+ 
+---------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                           | Name                                | Rows  | Bytes | Cost (%CPU)| Time     |
+---------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                    |                                     |       |       |    12 (100)|          |
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| RESERVATION                         |     9 |   801 |    12   (0)| 00:00:01 |
+|*  2 |   INDEX RANGE SCAN                  | IX_RESERVATION_PRODUCT_STATUS_BUYER |     9 |       |     3   (0)| 00:00:01 |
+---------------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - access("R1_0"."PRODUCT_ID"=:1 AND "R1_0"."STATUS"=:2)
+ 
+ 
+====================================================================================================
+[13/26] SQL_ID 9hdgbdpms6q91, CHILD_NUMBER 0, EXECUTIONS 381, TOTAL_SEC 0.085, AVG_MS 0.22, AVG_BLOCKS 4.4
+====================================================================================================
+SQL_ID  9hdgbdpms6q91, child number 0
+-------------------------------------
+select w1_0.MEMBER_ID,w1_0.BALANCE,w1_0.UPDATED_AT from WALLET w1_0 
+where w1_0.MEMBER_ID=:1
+ 
+Plan hash value: 1253757577
+ 
+-----------------------------------------------------------------------------------------
+| Id  | Operation                   | Name      | Rows  | Bytes | Cost (%CPU)| Time     |
+-----------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT            |           |       |       |     3 (100)|          |
+|   1 |  TABLE ACCESS BY INDEX ROWID| WALLET    |     1 |    33 |     3   (0)| 00:00:01 |
+|*  2 |   INDEX UNIQUE SCAN         | PK_WALLET |     1 |       |     2   (0)| 00:00:01 |
+-----------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - access("W1_0"."MEMBER_ID"=:1)
+ 
+ 
+====================================================================================================
+[14/26] SQL_ID g8d8qs74h6k5t, CHILD_NUMBER 0, EXECUTIONS 381, TOTAL_SEC 0.081, AVG_MS 0.21, AVG_BLOCKS 8.2
+====================================================================================================
+SQL_ID  g8d8qs74h6k5t, child number 0
+-------------------------------------
+select me1_0.id,me1_0.email,me1_0.joinDate,me1_0.nickName,me1_0.pw,me1_0
+.tel from membertbl me1_0 where me1_0.id in (:1 ,:2 )
+ 
+Plan hash value: 1711992523
+ 
+---------------------------------------------------------------------------------------------
+| Id  | Operation                    | Name         | Rows  | Bytes | Cost (%CPU)| Time     |
+---------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT             |              |       |       |     6 (100)|          |
+|   1 |  INLIST ITERATOR             |              |       |       |            |          |
+|   2 |   TABLE ACCESS BY INDEX ROWID| MEMBERTBL    |     2 |   304 |     6   (0)| 00:00:01 |
+|*  3 |    INDEX UNIQUE SCAN         | PK_MEMBERTBL |     2 |       |     4   (0)| 00:00:01 |
+---------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   3 - access(("ME1_0"."ID"=:1 OR "ME1_0"."ID"=:2))
+ 
+ 
+====================================================================================================
+[15/26] SQL_ID 6hrr9t8fdxg3x, CHILD_NUMBER 0, EXECUTIONS 381, TOTAL_SEC 0.080, AVG_MS 0.21, AVG_BLOCKS 3.9
+====================================================================================================
+SQL_ID  6hrr9t8fdxg3x, child number 0
+-------------------------------------
+select po1_0.ORDER_ID,po1_0.BUYER_ID,po1_0.CANCEL_REASON,po1_0.CANCELLED
+_BY,po1_0.COMPLETION_CAUSE,po1_0.CONFIRMED_AT,po1_0.DELIVERED_AT,po1_0.F
+INALIZED_AT,po1_0.INSPECTION_DEADLINE_AT,po1_0.OFFER_ID,po1_0.PAID_AMOUN
+T,po1_0.PRICE_SOURCE,po1_0.PRODUCT_ID,po1_0.QUANTITY,po1_0.RECIPIENT_NAM
+E,po1_0.REQUEST_ID,po1_0.SELLER_ID,po1_0.SHIP_DEADLINE_AT,po1_0.SHIPPING
+_ADDRESS,po1_0.SHIPPING_STATUS,po1_0.TRADE_STATUS,po1_0.UNIT_PRICE from 
+PURCHASE_ORDER po1_0 where po1_0.ORDER_ID=:1
+ 
+Plan hash value: 3572406431
+ 
+-------------------------------------------------------------------------------------------------
+| Id  | Operation                   | Name              | Rows  | Bytes | Cost (%CPU)| Time     |
+-------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT            |                   |       |       |     2 (100)|          |
+|   1 |  TABLE ACCESS BY INDEX ROWID| PURCHASE_ORDER    |     1 |   232 |     2   (0)| 00:00:01 |
+|*  2 |   INDEX UNIQUE SCAN         | PK_PURCHASE_ORDER |     1 |       |     1   (0)| 00:00:01 |
+-------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - access("PO1_0"."ORDER_ID"=:1)
+ 
+ 
+====================================================================================================
+[16/26] SQL_ID bqs5z44ywjc6b, CHILD_NUMBER 0, EXECUTIONS 384, TOTAL_SEC 0.075, AVG_MS 0.20, AVG_BLOCKS 8.5
+====================================================================================================
+SQL_ID  bqs5z44ywjc6b, child number 0
+-------------------------------------
+select c1_0.CONVERSATION_ID,c1_0.BUYER_ID,c1_0.CREATED_AT,c1_0.CREATED_B
+Y_SYSTEM,c1_0.PRODUCT_ID,c1_0.SELLER_ID from CONVERSATION c1_0 where 
+c1_0.PRODUCT_ID=:1  order by c1_0.CONVERSATION_ID
+ 
+Plan hash value: 995793594
+ 
+----------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                            | Name                          | Rows  | Bytes | Cost (%CPU)| Time     |
+----------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                     |                               |       |       |    14 (100)|          |
+|   1 |  SORT ORDER BY                       |                               |    12 |   696 |    14   (8)| 00:00:01 |
+|   2 |   TABLE ACCESS BY INDEX ROWID BATCHED| CONVERSATION                  |    12 |   696 |    13   (0)| 00:00:01 |
+|*  3 |    INDEX RANGE SCAN                  | IX_CONVERSATION_PRODUCT_BUYER |    12 |       |     3   (0)| 00:00:01 |
+----------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   3 - access("C1_0"."PRODUCT_ID"=:1)
+ 
+ 
+====================================================================================================
+[17/26] SQL_ID gu0zdck5v6fpw, CHILD_NUMBER 0, EXECUTIONS 381, TOTAL_SEC 0.064, AVG_MS 0.17, AVG_BLOCKS 6.2
+====================================================================================================
+SQL_ID  gu0zdck5v6fpw, child number 0
+-------------------------------------
+select s1_0.SHIPMENT_ID,s1_0.CARRIER_NAME,s1_0.DELIVERY_DUE_AT,s1_0.ORDE
+R_ID,s1_0.REQUEST_ID,s1_0.SHIPPED_AT,s1_0.TRACKING_NUMBER from SHIPMENT 
+s1_0 where s1_0.ORDER_ID=:1
+ 
+Plan hash value: 4209190143
+ 
+------------------------------------------------------------------------------
+| Id  | Operation         | Name     | Rows  | Bytes | Cost (%CPU)| Time     |
+------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT  |          |       |       |     3 (100)|          |
+|*  1 |  TABLE ACCESS FULL| SHIPMENT |     1 |   101 |     3   (0)| 00:00:01 |
+------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   1 - filter("S1_0"."ORDER_ID"=:1)
+ 
+ 
+====================================================================================================
+[18/26] SQL_ID 8zhj3waq4gtrv, CHILD_NUMBER 0, EXECUTIONS 3, TOTAL_SEC 0.063, AVG_MS 20.99, AVG_BLOCKS 120.7
+====================================================================================================
+SQL_ID  8zhj3waq4gtrv, child number 0
+-------------------------------------
+select c1_0.CONVERSATION_ID,c1_0.BUYER_ID,c1_0.CREATED_AT,c1_0.CREATED_B
+Y_SYSTEM,c1_0.PRODUCT_ID,c1_0.SELLER_ID from CONVERSATION c1_0 where 
+c1_0.CONVERSATION_ID=:1
+ 
+Plan hash value: 4004609556
+ 
+-----------------------------------------------------------------------------------------------
+| Id  | Operation                   | Name            | Rows  | Bytes | Cost (%CPU)| Time     |
+-----------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT            |                 |       |       |     2 (100)|          |
+|   1 |  TABLE ACCESS BY INDEX ROWID| CONVERSATION    |     1 |    58 |     2   (0)| 00:00:01 |
+|*  2 |   INDEX UNIQUE SCAN         | PK_CONVERSATION |     1 |       |     1   (0)| 00:00:01 |
+-----------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - access("C1_0"."CONVERSATION_ID"=:1)
+ 
+ 
+====================================================================================================
+[19/26] SQL_ID 54g2j5d1z5f1a, CHILD_NUMBER 0, EXECUTIONS 381, TOTAL_SEC 0.058, AVG_MS 0.15, AVG_BLOCKS 4.1
+====================================================================================================
+SQL_ID  54g2j5d1z5f1a, child number 0
+-------------------------------------
+update WALLET set BALANCE=:1 ,UPDATED_AT=:2  where MEMBER_ID=:3
+ 
+Plan hash value: 2427269622
+ 
+--------------------------------------------------------------------------------
+| Id  | Operation          | Name      | Rows  | Bytes | Cost (%CPU)| Time     |
+--------------------------------------------------------------------------------
+|   0 | UPDATE STATEMENT   |           |       |       |     3 (100)|          |
+|   1 |  UPDATE            | WALLET    |       |       |            |          |
+|*  2 |   INDEX UNIQUE SCAN| PK_WALLET |     1 |    33 |     2   (0)| 00:00:01 |
+--------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - access("MEMBER_ID"=:3)
+ 
+ 
+====================================================================================================
+[20/26] SQL_ID 3qv892whmv5ms, CHILD_NUMBER 0, EXECUTIONS 3, TOTAL_SEC 0.054, AVG_MS 17.87, AVG_BLOCKS 120.0
+====================================================================================================
+SQL_ID  3qv892whmv5ms, child number 0
+-------------------------------------
+insert into RESERVATION (BUYER_ID,CONVERSATION_ID,ENDED_AT,EXPIRES_AT,FU
+LFILLED_ORDER_ID,OFFER_ID,PRODUCT_ID,QUANTITY,RELEASED_BY,RESERVED_AT,SE
+LLER_ID,STATUS,RESERVATION_ID) values (:1 ,:2 ,:3 ,:4 ,:5 ,:6 ,:7 ,:8 
+,:9 ,:10 ,:11 ,:12 ,default) RETURNING RESERVATION_ID INTO :13
+ 
+Plan hash value: 2358054277
+ 
+----------------------------------------------------------
+| Id  | Operation                | Name          | Cost  |
+----------------------------------------------------------
+|   0 | INSERT STATEMENT         |               |     1 |
+|   1 |  LOAD TABLE CONVENTIONAL | RESERVATION   |       |
+|   2 |   SEQUENCE               | ISEQ$$_106325 |       |
+----------------------------------------------------------
+ 
+Note
+-----
+   - cpu costing is off (consider enabling it)
+ 
+ 
+====================================================================================================
+[21/26] SQL_ID gj2hyx45wy3hj, CHILD_NUMBER 0, EXECUTIONS 381, TOTAL_SEC 0.053, AVG_MS 0.14, AVG_BLOCKS 1.2
+====================================================================================================
+SQL_ID  gj2hyx45wy3hj, child number 0
+-------------------------------------
+select rr1_0.REFUND_REQUEST_ID,rr1_0.BUYER_ID,rr1_0.DECIDED_AT,rr1_0.DEC
+ISION,rr1_0.DETAIL,rr1_0.ORDER_ID,rr1_0.REASON_CODE,rr1_0.REQUEST_ID,rr1
+_0.REQUESTED_AT,rr1_0.RESPONSE_DEADLINE_AT from REFUND_REQUEST rr1_0 
+where rr1_0.ORDER_ID=:1
+ 
+Plan hash value: 1676750998
+ 
+------------------------------------------------------------------------------------
+| Id  | Operation         | Name           | Rows  | Bytes | Cost (%CPU)| Time     |
+------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT  |                |       |       |     2 (100)|          |
+|*  1 |  TABLE ACCESS FULL| REFUND_REQUEST |     1 |  2264 |     2   (0)| 00:00:01 |
+------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   1 - filter("RR1_0"."ORDER_ID"=:1)
+ 
+ 
+====================================================================================================
+[22/26] SQL_ID 19y1cqk2mbpyy, CHILD_NUMBER 0, EXECUTIONS 381, TOTAL_SEC 0.041, AVG_MS 0.11, AVG_BLOCKS 3.0
+====================================================================================================
+SQL_ID  19y1cqk2mbpyy, child number 0
+-------------------------------------
+select c1_0.CONVERSATION_ID,c1_0.BUYER_ID,c1_0.CREATED_AT,c1_0.CREATED_B
+Y_SYSTEM,c1_0.PRODUCT_ID,c1_0.SELLER_ID from CONVERSATION c1_0 where 
+c1_0.PRODUCT_ID=:1  and c1_0.BUYER_ID=:2
+ 
+Plan hash value: 2141653083
+ 
+---------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                           | Name                          | Rows  | Bytes | Cost (%CPU)| Time     |
+---------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                    |                               |       |       |     4 (100)|          |
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| CONVERSATION                  |     1 |    58 |     4   (0)| 00:00:01 |
+|*  2 |   INDEX RANGE SCAN                  | IX_CONVERSATION_PRODUCT_BUYER |     1 |       |     3   (0)| 00:00:01 |
+---------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - access("C1_0"."PRODUCT_ID"=:1 AND "C1_0"."BUYER_ID"=:2)
+ 
+ 
+====================================================================================================
+[23/26] SQL_ID f7cs7q1m55uh8, CHILD_NUMBER 1, EXECUTIONS 27, TOTAL_SEC 0.038, AVG_MS 1.42, AVG_BLOCKS 7.6
+====================================================================================================
+SQL_ID  f7cs7q1m55uh8, child number 1
+-------------------------------------
+update PRODUCT set CATEGORY=:1 ,CREATED_AT=:2 ,INITIAL_QUANTITY=:3 
+,NAME=:4 ,PRICE=:5 ,REMAINING_QUANTITY=:6 ,SELLER_ID=:7 ,SOLD_AT=:8 
+,STATUS=:9 ,DESCRIPTION=:10  where PRODUCT_ID=:11
+ 
+Plan hash value: 2480466144
+ 
+---------------------------------------------------------------------------------
+| Id  | Operation          | Name       | Rows  | Bytes | Cost (%CPU)| Time     |
+---------------------------------------------------------------------------------
+|   0 | UPDATE STATEMENT   |            |       |       |     2 (100)|          |
+|   1 |  UPDATE            | PRODUCT    |       |       |            |          |
+|*  2 |   INDEX UNIQUE SCAN| PK_PRODUCT |     1 |   194 |     1   (0)| 00:00:01 |
+---------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - access("PRODUCT_ID"=:11)
+ 
+ 
+====================================================================================================
+[24/26] SQL_ID ftzq3cdqu4knm, CHILD_NUMBER 0, EXECUTIONS 30, TOTAL_SEC 0.024, AVG_MS 0.80, AVG_BLOCKS 8.5
+====================================================================================================
+SQL_ID  ftzq3cdqu4knm, child number 0
+-------------------------------------
+select po1_0.OFFER_ID,po1_0.AMOUNT,po1_0.BUYER_ID,po1_0.CONVERSATION_ID,
+po1_0.CREATED_AT,po1_0.PRODUCT_ID,po1_0.QUANTITY,po1_0.REQUEST_ID,po1_0.
+RESPONDED_AT,po1_0.SELLER_ID,po1_0.STATUS from PRICE_OFFER po1_0 where 
+po1_0.OFFER_ID=:1
+ 
+Plan hash value: 2355858336
+ 
+----------------------------------------------------------------------------------------------
+| Id  | Operation                   | Name           | Rows  | Bytes | Cost (%CPU)| Time     |
+----------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT            |                |       |       |     2 (100)|          |
+|   1 |  TABLE ACCESS BY INDEX ROWID| PRICE_OFFER    |     1 |   123 |     2   (0)| 00:00:01 |
+|*  2 |   INDEX UNIQUE SCAN         | PK_PRICE_OFFER |     1 |       |     1   (0)| 00:00:01 |
+----------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - access("PO1_0"."OFFER_ID"=:1)
+ 
+ 
+====================================================================================================
+[25/26] SQL_ID 63kxbaw3vx8u2, CHILD_NUMBER 0, EXECUTIONS 30, TOTAL_SEC 0.016, AVG_MS 0.53, AVG_BLOCKS 9.7
+====================================================================================================
+SQL_ID  63kxbaw3vx8u2, child number 0
+-------------------------------------
+select po1_0.PRODUCT_ID from PRICE_OFFER po1_0 where po1_0.OFFER_ID=:1
+ 
+Plan hash value: 2355858336
+ 
+----------------------------------------------------------------------------------------------
+| Id  | Operation                   | Name           | Rows  | Bytes | Cost (%CPU)| Time     |
+----------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT            |                |       |       |     2 (100)|          |
+|   1 |  TABLE ACCESS BY INDEX ROWID| PRICE_OFFER    |     1 |    10 |     2   (0)| 00:00:01 |
+|*  2 |   INDEX UNIQUE SCAN         | PK_PRICE_OFFER |     1 |       |     1   (0)| 00:00:01 |
+----------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - access("PO1_0"."OFFER_ID"=:1)
+ 
+ 
+====================================================================================================
+[26/26] SQL_ID 8sn7nuxm98df3, CHILD_NUMBER 0, EXECUTIONS 3, TOTAL_SEC 0.009, AVG_MS 2.97, AVG_BLOCKS 17.0
+====================================================================================================
+SQL_ID  8sn7nuxm98df3, child number 0
+-------------------------------------
+update PRICE_OFFER set AMOUNT=:1 ,BUYER_ID=:2 ,CONVERSATION_ID=:3 
+,CREATED_AT=:4 ,PRODUCT_ID=:5 ,QUANTITY=:6 ,REQUEST_ID=:7 
+,RESPONDED_AT=:8 ,SELLER_ID=:9 ,STATUS=:10  where OFFER_ID=:11
+ 
+Plan hash value: 3235664391
+ 
+-------------------------------------------------------------------------------------
+| Id  | Operation          | Name           | Rows  | Bytes | Cost (%CPU)| Time     |
+-------------------------------------------------------------------------------------
+|   0 | UPDATE STATEMENT   |                |       |       |     2 (100)|          |
+|   1 |  UPDATE            | PRICE_OFFER    |       |       |            |          |
+|*  2 |   INDEX UNIQUE SCAN| PK_PRICE_OFFER |     1 |   123 |     1   (0)| 00:00:01 |
+-------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - access("OFFER_ID"=:11)
+ 
+
