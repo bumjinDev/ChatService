@@ -2,12 +2,12 @@ package com.chatservice.marketplace.order.service;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Supplier;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
 
 import com.chatservice.marketplace.common.error.BusinessException;
@@ -21,6 +21,8 @@ import com.chatservice.marketplace.order.domain.OrderEnums.ShippingStatus;
 import com.chatservice.marketplace.order.domain.OrderEnums.TradeStatus;
 import com.chatservice.marketplace.order.domain.PurchaseOrder;
 import com.chatservice.marketplace.product.domain.Product;
+import com.chatservice.marketplace.product.lock.ProductLock;
+import com.chatservice.marketplace.product.lock.ProductLockRegistry;
 import com.chatservice.marketplace.product.service.IProductService;
 import com.chatservice.marketplace.reservation.service.IReservationService;
 import com.chatservice.marketplace.testsupport.PausePoint;
@@ -45,12 +47,15 @@ public class OrderCancellationService implements IOrderCancellationService {
     private final TransactionTemplate transactionTemplate;
     private final TimeRules timeRules;
     private final TestPause testPause;
+    // [주문 취소 상품 락 적용 2026-12-31] 추가: 결제·수락과 같은 잠금 객체를 사용하기 위한 의존성. 생성자로 주입받는다
+    private final ProductLockRegistry productLockRegistry;
 
     public OrderCancellationService(PurchaseOrderRepository purchaseOrderRepository,
                                     ShipmentRepository shipmentRepository, IWalletService walletService,
                                     IConversationService conversationService, IProductService productService,
                                     IReservationService reservationService,
-                                    TransactionTemplate transactionTemplate, TimeRules timeRules, TestPause testPause) {
+                                    TransactionTemplate transactionTemplate, TimeRules timeRules, TestPause testPause,
+                                    ProductLockRegistry productLockRegistry) {
         this.purchaseOrderRepository = purchaseOrderRepository;
         this.shipmentRepository = shipmentRepository;
         this.walletService = walletService;
@@ -60,6 +65,7 @@ public class OrderCancellationService implements IOrderCancellationService {
         this.transactionTemplate = transactionTemplate;
         this.timeRules = timeRules;
         this.testPause = testPause;
+        this.productLockRegistry = productLockRegistry;
     }
 
     /*
@@ -68,8 +74,20 @@ public class OrderCancellationService implements IOrderCancellationService {
      * 이미 취소한 주문을 다시 취소하면 상태 검사에서 거절되므로 순차 요청에서는 반환이 반복되지 않는다.
      */
     @Override
-    @Transactional
     public void cancelByParty(String memberId, Long orderId, String reason) {
+        // [주문 취소 상품 락 적용 2026-12-31] 변경: 메서드의 @Transactional을 제거하고, 락을 획득한 뒤 트랜잭션을 시작한다. 기존 본문은 checkAndCancelByParty로 옮겼다
+        // 취소 요청에는 상품 ID가 없으므로 주문의 상품 ID를 먼저 조회해 락을 획득할 상품을 정한다. 주문이 없으면 404로 거절한다.
+        Long productId = purchaseOrderRepository.findProductIdByOrderId(orderId)
+                .orElseThrow(() -> new BusinessException(ErrorCode.ORDER_NOT_FOUND));
+        cancelWithProductLock(productId, () -> {
+            checkAndCancelByParty(memberId, orderId, reason);
+            return true;
+        });
+    }
+
+    // [주문 취소 상품 락 적용 2026-12-31] 이동: 변경 전 cancelByParty의 본문이다. 내용은 바꾸지 않았다
+    /** 당사자 취소의 조건을 검사하고 취소한다. 상품 락을 획득한 뒤 시작한 트랜잭션 안에서 실행한다. */
+    private void checkAndCancelByParty(String memberId, Long orderId, String reason) {
         // 주문을 조회한다. 주문이 없으면 404로 거절한다.
         PurchaseOrder order = purchaseOrderRepository.findById(orderId)
                 .orElseThrow(() -> new BusinessException(ErrorCode.ORDER_NOT_FOUND));
@@ -111,7 +129,7 @@ public class OrderCancellationService implements IOrderCancellationService {
      *
      * 처리 흐름:
      *   1. 진행 중(IN_PROGRESS)·발송 대기(WAITING_SHIPMENT)이고 발송 기한이 {@code now} 이하인 주문의 ID 목록을 조회한다. 이 조회는 트랜잭션 밖에서 실행한다.
-     *   2. 주문 ID마다 {@link TransactionTemplate}으로 새 트랜잭션을 열고 {@link #cancelIfStillExpired}를 실행한다.
+     *   2. 주문 ID마다 {@link #cancelWithProductLock}으로 상품 락을 획득하고 새 트랜잭션을 열어 {@link #cancelIfStillExpired}를 실행한다.
      *   3. 한 건에서 예외가 발생하면 그 건의 트랜잭션만 롤백하고 오류 로그를 남긴 뒤 다음 건을 처리한다.
      *   4. 대상 건수와 취소한 건수를 로그로 남긴다.
      *
@@ -131,10 +149,12 @@ public class OrderCancellationService implements IOrderCancellationService {
         int processed = 0;  // 단순 로깅 : 작업 끝난 후 몇 개의 주문 건이 발송 기간이 지나서 취소가 되었는지 확인.
         for (Long orderId : targets) {
             try {
-                // 2. 주문마다 새 트랜잭션에서 상태를 다시 확인하고 취소한다. 콜백이 정상 종료하면 커밋하고, 예외를 던지면 롤백한다.
-                //    호출 흐름: TransactionTemplate.execute() → cancelIfStillExpired() → cancel()
-                Boolean cancelled = transactionTemplate.execute(status -> cancelIfStillExpired(orderId, now));
-                if (Boolean.TRUE.equals(cancelled)) {
+                // 2. 주문마다 상품 락을 획득하고 새 트랜잭션에서 상태를 다시 확인해 취소한다. 콜백이 정상 종료하면 커밋하고, 예외를 던지면 롤백한다.
+                //    호출 흐름: PurchaseOrderRepository.findProductIdByOrderId() → cancelWithProductLock() → cancelIfStillExpired() → cancel()
+                // [주문 취소 상품 락 적용 2026-12-31] 변경: 변경 전에는 락 없이 transactionTemplate.execute(status -> cancelIfStillExpired(orderId, now))를 바로 실행했다
+                Optional<Long> productId = purchaseOrderRepository.findProductIdByOrderId(orderId);
+                if (productId.isPresent()
+                        && cancelWithProductLock(productId.get(), () -> cancelIfStillExpired(orderId, now))) {
                     processed++;
                 }
             } catch (RuntimeException e) {
@@ -145,6 +165,39 @@ public class OrderCancellationService implements IOrderCancellationService {
         // 4. 대상 건수와 취소한 건수 기록
         logger.info("[미발송 자동 취소] 대상={}, 처리={}", targets.size(), processed);
         return processed;
+    }
+
+    // [주문 취소 상품 락 적용 2026-12-31] 추가: 당사자 취소와 자동 취소가 함께 사용하는 락과 트랜잭션 처리
+    /**
+     * 상품 락을 획득한 뒤 새 트랜잭션에서 취소를 실행하고, 커밋이나 롤백이 끝난 뒤 락을 해제한다.
+     *
+     * 결제와 가격 제안 수락이 사용하는 것과 같은 잠금 객체를 사용하므로, 같은 상품의 결제, 수락, 취소는 한 건씩 실행된다.
+     * 취소가 상품을 조회하기 전에 락을 획득하므로, 먼저 커밋된 결제가 반영된 남은 수량에 주문 수량을 더한다.
+     * 상태 이벤트는 결제와 같이 락을 해제한 뒤에 보낸다. 이벤트를 만드는 시간이 락 보유 시간에 포함되지 않게 하기 위해서다.
+     *
+     * @param productId    취소할 주문의 상품 ID
+     * @param cancellation 트랜잭션 안에서 실행할 취소. 취소했으면 {@code true}, 건너뛰었으면 {@code false}를 반환한다
+     * @return 취소하고 커밋했으면 {@code true}
+     */
+    private boolean cancelWithProductLock(Long productId, Supplier<Boolean> cancellation) {
+        ProductLock productLock = productLockRegistry.lockOf(productId);
+        boolean cancelled;
+        productLock.lock();
+        try {
+            cancelled = Boolean.TRUE.equals(transactionTemplate.execute(status -> cancellation.get()));
+        } finally {
+            productLock.unlock();
+        }
+        if (cancelled) {
+            // [주문 취소 상품 락 적용 2026-12-31] 이동: 변경 전에는 공통 취소 처리(cancel)의 마지막, 커밋 전에 실행했다
+            // 취소는 이미 커밋되었으므로 전송에 실패해도 기록만 한다.
+            try {
+                conversationService.publishStateToProductConversations(productService.getProduct(productId));
+            } catch (RuntimeException e) {
+                logger.warn("[실시간 전달] 상태 이벤트 전송 실패 productId={}, reason={}", productId, e.getMessage());
+            }
+        }
+        return cancelled;
     }
 
     /**
@@ -160,8 +213,8 @@ public class OrderCancellationService implements IOrderCancellationService {
      *      - 발송 정보(SHIPMENT) 행이 있다. 요구사항은 발송 정보 등록 여부로 발송을 판단한다.
      *   3. 취소 주체 {@code SYSTEM}, 취소 사유 {@link #AUTO_CANCEL_REASON}으로 {@link #cancel}을 실행하고 {@code true}를 반환한다.
      *
-     * {@link #cancelExpiredUnshipped}가 연 트랜잭션 안에서 실행한다.
-     * 상태 검사는 잠금 없이 조회한 값으로 한다. 검사 뒤 이 트랜잭션이 커밋되기 전에 다른 트랜잭션이 커밋한 변경은 검사에 반영되지 않는다.
+     * {@link #cancelWithProductLock}이 상품 락을 획득한 뒤 시작한 트랜잭션 안에서 실행한다.
+     * 발송 등록은 상품 락을 사용하지 않는다. 검사 뒤 이 트랜잭션이 커밋되기 전에 발송 등록이 커밋한 변경은 검사에 반영되지 않는다.
      * 발송 기한 검사는 대상 조회와 같은 {@code now}로 변경되지 않는 {@code shipDeadlineAt}을 비교하므로, 대상 조회에 포함된 주문은 이 검사를 항상 통과한다.
      *
      * @param orderId 확인할 주문 ID
@@ -182,7 +235,7 @@ public class OrderCancellationService implements IOrderCancellationService {
             return false;
         }
         // 3. 공통 취소 처리. 주문을 취소 완료로 바꾸고 상품의 남은 수량을 되돌리며 구매자에게 결제 금액 전액을 반환한다.
-        //    호출 흐름: cancel() → WalletService.ensureCreditable() → PurchaseOrder.cancel() → ProductService.restoreStock() → ReservationService.reserveAgainOnCancel() → WalletService.credit() → ConversationService.publishStateToProductConversations()
+        //    호출 흐름: cancel() → WalletService.ensureCreditable() → PurchaseOrder.cancel() → ProductService.restoreStock() → ReservationService.reserveAgainOnCancel() → WalletService.credit()
         cancel(order, CancelledBy.SYSTEM, AUTO_CANCEL_REASON, () -> now);
         return true;
     }
@@ -198,9 +251,9 @@ public class OrderCancellationService implements IOrderCancellationService {
      *   3. 주문 수량만큼 상품의 남은 수량을 되돌린다. 판매 종료였으면 판매 중으로 되돌린다. 환불은 재고를 복구하지 않는다.
      *      이 주문으로 결제 종료된 예약이 있으면(합의 가격 주문) 같은 내용의 새 예약 행을 활성으로 만든다. 만료 시각은 취소 시각부터 예약 기간 뒤다.
      *   4. 구매자 잔액에 결제 금액 전액을 더하고 {@code CANCEL_REFUND} 내역을 기록한다.
-     *   5. 상품의 모든 대화에 대화 상태 이벤트 전송을 등록한다. 복구로 다른 대화의 쓰기 가능 여부도 바뀔 수 있기 때문이다. 실제 전송은 커밋 뒤에 실행된다.
      *
-     * 호출하는 쪽의 트랜잭션 안에서 실행한다. 주문 상태 검사는 호출하는 쪽이 먼저 한다.
+     * 호출하는 쪽이 상품 락을 획득한 뒤 시작한 트랜잭션 안에서 실행한다. 주문 상태 검사는 호출하는 쪽이 먼저 한다.
+     * 상품의 모든 대화에 보내는 상태 이벤트는 {@link #cancelWithProductLock}이 락을 해제한 뒤에 보낸다. 복구로 다른 대화의 쓰기 가능 여부도 바뀔 수 있기 때문이다.
      *
      * @param order  취소할 주문. 호출하는 쪽 트랜잭션에서 조회한 영속 상태의 엔티티
      * @param by     취소 주체. 당사자 취소는 {@code BUYER} 또는 {@code SELLER}, 자동 취소는 {@code SYSTEM}
@@ -240,9 +293,5 @@ public class OrderCancellationService implements IOrderCancellationService {
                 order.getOrderId(), now);
         logger.info("[주문 취소] orderId={}, memberId={}, cancelledBy={}, tradeStatus {} -> {}",
                 order.getOrderId(), order.getBuyerId(), by, before, order.getTradeStatus());
-
-        // 5. 상품의 모든 대화에 상태 이벤트 전송 등록. 실제 전송은 커밋이 끝난 뒤 실행된다.
-        //    호출 흐름: ConversationService.publishStateToProductConversations() → stateEvent() → writability() → RealtimePublisher.publishToProductConversations()
-        conversationService.publishStateToProductConversations(product);
     }
 }
