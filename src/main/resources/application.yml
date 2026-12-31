@@ -85,6 +85,9 @@ marketplace:
     # 가격 제안 수락과 결제가 상품마다 사용하는 ReentrantLock 잠금 객체의 모드. false이면 비공정 모드, true이면 공정 모드다.
     # 공정 모드는 환경 변수 MARKETPLACE_PRODUCTLOCK_FAIR=true로 서버를 시작해 적용한다.
     fair: false
+    # 결제와 가격 제안 수락이 락을 기다리는 최대 시간(ms). 0이면 제한 없이 기다린다. 주문 취소에는 적용하지 않는다
+    # 환경 변수 MARKETPLACE_PRODUCTLOCK_MAXWAITMS=600으로 서버를 시작하면 최대 600 ms까지만 기다린다.
+    max-wait-ms: 0
   test-support:
     # 겹침 재현 테스트용 요청 일시 중지. 테스트하는 동안에만 true로 켠다.
     enabled: false
