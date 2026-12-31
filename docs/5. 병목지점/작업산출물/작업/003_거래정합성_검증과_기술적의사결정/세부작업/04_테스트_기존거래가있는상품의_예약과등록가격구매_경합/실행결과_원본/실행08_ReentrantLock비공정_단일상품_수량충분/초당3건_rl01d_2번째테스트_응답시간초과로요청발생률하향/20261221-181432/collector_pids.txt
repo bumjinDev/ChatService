@@ -1,0 +1,12 @@
+cpu 199177 term
+process 199178 term
+process_threads 199179 term
+memory 199180 term
+memory_available 199181 term
+disk 199182 term
+network 199183 term
+jvm_gc 199188 term
+oracle_container 199192 term
+oracle_sessions 199195 flag
+oracle_sysstat 199196 flag
+oracle_system_event 199198 flag

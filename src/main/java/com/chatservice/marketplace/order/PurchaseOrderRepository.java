@@ -2,6 +2,7 @@ package com.chatservice.marketplace.order;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -26,6 +27,18 @@ public interface PurchaseOrderRepository extends JpaRepository<PurchaseOrder, Lo
 
     /* 합의 가격 결제의 OFFER_ALREADY_USED 검사: 한 가격 제안으로 만든 주문 가운데 거래 상태가 tradeStatus 가 아닌 주문이 있는지 */
     boolean existsByOfferIdAndTradeStatusNot(Long offerId, TradeStatus tradeStatus);
+
+    // [주문 취소 상품 락 적용 2026-12-31] 추가: 락을 획득할 상품을 정하기 위한 조회
+    /**
+     * 주문의 상품 ID만 조회한다. 주문 취소가 상품 락을 획득하기 전에 어느 상품의 락을 획득할지 정할 때 사용한다.
+     *
+     * 주문 엔티티를 조회하지 않으므로, 락을 획득한 뒤 트랜잭션에서 조회하는 주문에 영향을 주지 않는다. 주문의 상품 ID는 주문을 만든 뒤 바뀌지 않는다.
+     *
+     * @param orderId 주문 ID
+     * @return 주문의 상품 ID. 주문이 없으면 빈 값
+     */
+    @Query("select o.productId from PurchaseOrder o where o.orderId = :orderId")
+    Optional<Long> findProductIdByOrderId(@Param("orderId") Long orderId);
 
     /**
      * 발송 기한이 지난 주문의 ID 목록을 조회한다.

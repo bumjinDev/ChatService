@@ -1,0 +1,5 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect,"runId","traceRequestId","productId","businessRequestId","errorCode","offerId","allocationNo","orderId","reservationId"
+1798014947652,283,실행 조건 확인,200,결과 폴더에 rl02d_실행정보.csv가 이미 있음. 덮어쓰지 않음 / 결과 폴더에 rl02d_배정.csv가 이미 있음. 덮어쓰지 않음,"시작 단계: 실행 조건 확인과 로그인(판매자, 결제용 구매자) 1-1",text,false,,0,0,4,4,null,0,0,0,rl02d-20261223-173547,,,,,,,,
+1798014947652,284,실행 조건 확인,200,실행 조건 확인 실패,"시작 단계: 실행 조건 확인과 로그인(판매자, 결제용 구매자) 1-4",text,false,,0,0,4,4,null,0,0,0,rl02d-20261223-173547,,,,,,,,
+1798014947652,284,실행 조건 확인,200,실행 조건 확인 실패,"시작 단계: 실행 조건 확인과 로그인(판매자, 결제용 구매자) 1-3",text,false,,0,0,4,4,null,0,0,0,rl02d-20261223-173547,,,,,,,,
+1798014947652,284,실행 조건 확인,200,실행 조건 확인 실패,"시작 단계: 실행 조건 확인과 로그인(판매자, 결제용 구매자) 1-2",text,false,,0,0,4,4,null,0,0,0,rl02d-20261223-173547,,,,,,,,
