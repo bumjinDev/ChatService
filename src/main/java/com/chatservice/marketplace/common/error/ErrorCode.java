@@ -114,7 +114,13 @@ public enum ErrorCode {
     /** 결제에 선택한 제안의 예약이 만료되거나 해제되어, 활성이고 만료 시각 전인 예약이 없다. */
     OFFER_RESERVATION_ENDED(HttpStatus.CONFLICT, "예약이 끝나 합의 가격으로 결제할 수 없습니다."),
     /** 합의 가격 결제의 수량이 제안 수량과 다르다. */
-    OFFER_QUANTITY_MISMATCH(HttpStatus.CONFLICT, "합의한 수량과 같은 수량만 결제할 수 있습니다.");
+    OFFER_QUANTITY_MISMATCH(HttpStatus.CONFLICT, "합의한 수량과 같은 수량만 결제할 수 있습니다."),
+    // [최대 대기 시간 적용 2026-12-31] 추가
+    /**
+     * 결제나 가격 제안 수락이 설정한 시간 동안 락을 기다렸지만 차례가 오지 않았다. 재고를 확인하지 않고 끝냈으며 데이터는 변경되지 않았다.
+     * 재고가 없다는 뜻이 아니므로 판매 종료나 수량 부족과 구분한다. 화면은 500 이상의 응답을 결제 결과를 알 수 없는 경우로 안내하므로 409를 사용한다.
+     */
+    TRADE_WAIT_TIMEOUT(HttpStatus.CONFLICT, "요청이 많아 지금 처리하지 못했습니다. 잠시 뒤 다시 시도해 주세요.");
 
     /** 응답에 사용할 HTTP 상태 코드 */
     private final HttpStatus status;
