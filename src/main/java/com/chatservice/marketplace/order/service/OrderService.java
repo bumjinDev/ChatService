@@ -93,6 +93,7 @@ public class OrderService implements IOrderService {
      *           - {@code OFFER_QUANTITY_MISMATCH}: 구매 수량이 선택한 제안의 수량과 다르다
      *           - {@code VALIDATION_ERROR}: 총 결제액이 저장 가능한 범위를 넘는다
      *           - {@code INSUFFICIENT_BALANCE}: 잔액이 총 결제액보다 적다
+     *           - {@code TRADE_WAIT_TIMEOUT}: 최대 대기 시간 동안 락을 획득하지 못했다. 재고를 확인하지 않은 상태다
      */
     @Override
     public Long placeOrder(String buyerId, PlaceOrderRequest request) {
@@ -133,8 +134,18 @@ public class OrderService implements IOrderService {
                     "대기열", waiting.isEmpty() ? "-" : waiting.stream().map(Thread::getName).collect(Collectors.joining(",")),
                     "조회시간ns", queueQueryNanos);
         }
-        // 락을 획득한다. 다른 요청이 락을 보유하고 있으면 해제될 때까지 기다리며, 대기 시간 제한은 두지 않는다
-        productLock.lock();
+        // [최대 대기 시간 적용 2026-12-31] 변경: 변경 전에는 productLock.lock()으로 제한 없이 기다렸다
+        // 락을 획득한다. 다른 요청이 락을 보유하고 있으면 설정한 최대 대기 시간까지만 기다린다. 설정이 0이면 해제될 때까지 기다린다.
+        // 최대 대기 시간 동안 획득하지 못하면 재고를 확인하거나 데이터를 바꾸지 않고 거절한다. 이 요청은 락을 보유하지 않으므로, 락을 해제하는 아래 try 블록보다 먼저 예외를 던진다
+        long lockWaitStartedAt = System.nanoTime();
+        if (!productLockRegistry.acquireForTrade(productLock)) {
+            long lockWaitedMillis = (System.nanoTime() - lockWaitStartedAt) / 1_000_000;
+            TradeTestLog.event(logger, "결제", "OrderService.java", "placeOrder", "락대기시간초과로그",
+                    "상품ID", request.productId(), "구매자ID", buyerId, "요청수량", request.quantity(), "잠금모드", lockMode,
+                    "제한시간ms", productLockRegistry.maxWaitMillis(), "기다린시간ms", lockWaitedMillis,
+                    "보유스레드", productLock.ownerName(), "대기수", productLock.getQueueLength());
+            throw new BusinessException(ErrorCode.TRADE_WAIT_TIMEOUT);
+        }
         try {
             // 획득순번은 락을 획득한 직후, 락을 보유한 상태에서 부여하므로 번호의 순서가 실제 락 획득 순서와 같다. 획득시각은 획득순번을 부여한 시각이다
             // long acquiredSeq = TradeTestLog.isActive() ? productLockRegistry.nextAcquiredSequence(request.productId()) : 0;

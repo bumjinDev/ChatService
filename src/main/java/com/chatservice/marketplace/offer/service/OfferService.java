@@ -128,6 +128,7 @@ public class OfferService implements IOfferService {
      *           - {@code CONVERSATION_NOT_FOUND}, {@code NOT_CONVERSATION_MEMBER}: 수락하려는데 가격 제안의 대화가 없거나 요청한 회원이 그 대화의 참여자가 아니다
      *           - {@code RESERVATION_ALREADY_ACTIVE}: 수락하려는데 같은 구매 희망자에게 만료 전인 예약이 이미 있다
      *           - {@code RESERVATION_QUANTITY_EXCEEDED}: 수락하려는데 제안 수량이 더 걸 수 있는 예약 수량보다 많다
+     *           - {@code TRADE_WAIT_TIMEOUT}: 수락하려는데 최대 대기 시간 동안 락을 획득하지 못했다. 재고를 확인하지 않은 상태다
      */
     @Override
     public OfferResponse respond(String memberId, Long offerId, boolean accept) {
@@ -158,7 +159,7 @@ public class OfferService implements IOfferService {
         // 잠금 객체에 실제로 적용된 모드. 락 상태 로그 세 개에 기록한다
         String lockMode = productLock.isFair() ? "공정" : "비공정";
         // 잠금 객체로 락을 획득한 뒤에 트랜잭션을 시작하고, 커밋이나 롤백이 끝난 뒤에 락을 해제한다.
-        // 그래서 다음에 락을 획득하는 요청은 이 수락이 커밋한 예약이 반영된 수량으로 판단한다. 대기 시간 제한은 두지 않는다
+        // 그래서 다음에 락을 획득하는 요청은 이 수락이 커밋한 예약이 반영된 수량으로 판단한다
         // 트랜잭션의 결과. 락을 해제하고 상태 이벤트를 보낸 뒤에 반환한다
         OfferResponse response;
         // 트랜잭션이 커밋까지 끝났는지 여부. 락해제상태로그의 거래결과로 기록한다
@@ -180,7 +181,19 @@ public class OfferService implements IOfferService {
                     "대기열", waiting.isEmpty() ? "-" : waiting.stream().map(Thread::getName).collect(Collectors.joining(",")),
                     "조회시간ns", queueQueryNanos);
         }
-        productLock.lock();
+        // [최대 대기 시간 적용 2026-12-31] 변경: 변경 전에는 productLock.lock()으로 제한 없이 기다렸다
+        // 락을 획득한다. 다른 요청이 락을 보유하고 있으면 설정한 최대 대기 시간까지만 기다린다. 설정이 0이면 해제될 때까지 기다린다.
+        // 최대 대기 시간 동안 획득하지 못하면 가격 제안을 바꾸지 않고 거절하므로, 판매자는 같은 가격 제안을 다시 수락할 수 있다.
+        // 가격 제안을 거절하는 요청은 다른 요청과 함께 사용하지 않는 잠금 객체를 받으므로 기다리지 않고 획득한다
+        long lockWaitStartedAt = System.nanoTime();
+        if (!productLockRegistry.acquireForTrade(productLock)) {
+            long lockWaitedMillis = (System.nanoTime() - lockWaitStartedAt) / 1_000_000;
+            TradeTestLog.event(logger, "가격 제안 수락", "OfferService.java", "respond", "락대기시간초과로그",
+                    "상품ID", productId, "제안ID", offerId, "잠금모드", lockMode,
+                    "제한시간ms", productLockRegistry.maxWaitMillis(), "기다린시간ms", lockWaitedMillis,
+                    "보유스레드", productLock.ownerName(), "대기수", productLock.getQueueLength());
+            throw new BusinessException(ErrorCode.TRADE_WAIT_TIMEOUT);
+        }
         try {
             if (accept) {
                 // 획득순번은 락을 획득한 직후, 락을 보유한 상태에서 부여하므로 번호의 순서가 실제 락 획득 순서와 같다. 획득시각은 획득순번을 부여한 시각이다
