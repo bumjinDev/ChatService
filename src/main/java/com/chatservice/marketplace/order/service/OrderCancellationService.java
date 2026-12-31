@@ -1,6 +1,7 @@
 package com.chatservice.marketplace.order.service;
 
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Supplier;
@@ -27,6 +28,7 @@ import com.chatservice.marketplace.product.service.IProductService;
 import com.chatservice.marketplace.reservation.service.IReservationService;
 import com.chatservice.marketplace.testsupport.PausePoint;
 import com.chatservice.marketplace.testsupport.TestPause;
+import com.chatservice.marketplace.testsupport.TradeTestLog;
 import com.chatservice.marketplace.wallet.domain.BalanceTransactionType;
 import com.chatservice.marketplace.wallet.service.IWalletService;
 
@@ -181,12 +183,23 @@ public class OrderCancellationService implements IOrderCancellationService {
      */
     private boolean cancelWithProductLock(Long productId, Supplier<Boolean> cancellation) {
         ProductLock productLock = productLockRegistry.lockOf(productId);
-        boolean cancelled;
+        boolean cancelled = false;
+        // [주문 취소 락 로그 추가 2026-12-31] 락을 요청하기 직전, 획득한 직후, 해제하기 직전의 락 상태를 결제와 같은 형식으로 기록한다. 테스트 헤더가 있는 요청에만 기록한다
+        logLockState(productLock, productId, "락요청상태로그");
         productLock.lock();
         try {
+            logLockState(productLock, productId, "락획득상태로그");
             cancelled = Boolean.TRUE.equals(transactionTemplate.execute(status -> cancellation.get()));
+        } catch (RuntimeException e) {
+            TradeTestLog.recordFailure(e);   // 락해제상태로그의 거절사유로 기록한다
+            throw e;
         } finally {
-            productLock.unlock();
+            try {
+                logLockState(productLock, productId, "락해제상태로그",
+                        "거래결과", cancelled ? "성립" : "거절", "거절사유", cancelled ? "-" : TradeTestLog.failureReason());
+            } finally {
+                productLock.unlock();
+            }
         }
         if (cancelled) {
             // [주문 취소 상품 락 적용 2026-12-31] 이동: 변경 전에는 공통 취소 처리(cancel)의 마지막, 커밋 전에 실행했다
@@ -198,6 +211,30 @@ public class OrderCancellationService implements IOrderCancellationService {
             }
         }
         return cancelled;
+    }
+
+    // [주문 취소 락 로그 추가 2026-12-31] 추가: 락 상태 로그 한 줄을 기록한다
+    /**
+     * 현재 락 상태를 거래 정합성 테스트의 공통 형식으로 기록한다. 테스트 요청이 아니면 아무것도 하지 않는다.
+     *
+     * @param productLock 상품의 잠금 객체
+     * @param productId   상품 ID
+     * @param stage       단계. 락요청상태로그, 락획득상태로그, 락해제상태로그 가운데 하나
+     * @param extraItems  추가로 기록할 항목. 이름과 내용을 번갈아 넣는다
+     */
+    private void logLockState(ProductLock productLock, Long productId, String stage, Object... extraItems) {
+        if (!TradeTestLog.isActive()) {
+            return;
+        }
+        long stateQueryStartedAt = System.nanoTime();
+        String ownerName = productLock.ownerName();
+        int waitingCount = productLock.getQueueLength();
+        long stateQueryNanos = System.nanoTime() - stateQueryStartedAt;
+        List<Object> items = new ArrayList<>(List.of("상품ID", productId, "잠금모드", productLock.isFair() ? "공정" : "비공정",
+                "보유스레드", ownerName, "대기수", waitingCount));
+        items.addAll(List.of(extraItems));
+        items.addAll(List.of("조회시간ns", stateQueryNanos));
+        TradeTestLog.event(logger, "주문 취소", "OrderCancellationService.java", "cancelWithProductLock", stage, items.toArray());
     }
 
     /**
